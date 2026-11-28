@@ -424,8 +424,13 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   app is limited to this repository, which had to be added to its access list on GitHub). Added 404.html; data
   requests use a plain identifier. All site files on Cloudflare matched `cf-pages`; browser check on the live site
   1,184 pass, 1 fail: Cloudflare refuses Python's default identifier (noted on the Data page). GitHub Pages still
-  publishes until stage 7.
+  publishes until stage 7. Automatic publishing confirmed (merging PR #10 deployed on Cloudflare with no action there);
+  Excel "From Web" loads a CSV from the new address. STAGE 4 IS COMPLETE.
 - Watch: check that the scheduled "Refresh data" run of Mon 2026-11-30 reaches Cloudflare.
+- Watch: repository size. Each publish replaces `cf-pages`, and between two builds about 32 MB of its 44 MB was new,
+  almost all Excel files that differ in build-time stamps (and, in the pair compared, the new address). GitHub may keep
+  replaced snapshots for a while. Troy checks the size (command under Next steps) on Nov 28, Nov 30 and a week later.
+  Proposed fix, not built: stamp XLSX files from the data, not the build time, so unchanged files stay identical.
 - Watch: scheduled refreshes of Nov 25-27 saved their data about 8 hours after the scheduled times (cause not
   checked); consider starting "Refresh data" by hand on release mornings.
 
