@@ -128,7 +128,8 @@ pushing into `main`.
 | `src/site/downloads.py` | Data & Downloads page: writes every CSV / XLSX and bundle under `site/data/` (public licences only) |
 | `config/derived_columns.csv` | Descriptions of the columns we calculate in DOL files (used in download Columns sheets) |
 | `src/site/templates/`, `src/site/static/` | Templates (`base.html` = shared frame, `_macros.html` = chart card, `charts_page.html` = chart-grid pages) and the site's CSS / JavaScript (time control, dark mode, downloads) |
-| `site/` | Built website (not committed; rebuilt and published to GitHub Pages by the workflow) |
+| `site/` | Built website (not committed; rebuilt by the workflows, published to Cloudflare Pages and, until stage 7, GitHub Pages) |
+| `cf-pages` (branch) | Generated: the built site as a single commit, replaced at each publish by the `cloudflare` job (main only); Cloudflare Pages serves it with no build step. Never edit, merge or branch from it |
 | `src/checks/check_site.py` | Browser check of the built site (Playwright's headless Chromium; PC only, `requirements-dev.txt`) |
 | `docs/phase2_design.md` | Approved Phase 2 design (pages, charts, conventions, time control) |
 | `.github/workflows/refresh-data.yml` | Scheduled cloud refresh (weekday mornings + Thursday after claims), then the model step (tests, model inputs, `live.py --archive`, only with a new claims week or jobs report), then build + publish the site; manual runs have a "publish" box (untick for a branch test) |
@@ -418,12 +419,18 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 - 2026-11-28: Stage 3 step 3.6 done and merged (PR #6): the browser check runs in WSL, inside the sandbox, with
   Playwright's headless Chromium; 1,184 checks pass on the locally built site, 103 unit tests OK, 3 GB WSL cap
   unchanged. Also fixed: the States sorting check crashed on a value carrying its own date. STAGE 3 IS COMPLETE.
+- 2026-11-28: Stage 4 done (PRs #8, #9 and the address change): the site is published by Cloudflare Pages at
+  https://unemployment-watch.pages.dev/ from the `cf-pages` branch (preview deployments None; the Cloudflare GitHub
+  app is limited to this repository, which had to be added to its access list on GitHub). Added 404.html; data
+  requests use a plain identifier. All site files on Cloudflare matched `cf-pages`; browser check on the live site
+  1,184 pass, 1 fail: Cloudflare refuses Python's default identifier (noted on the Data page). GitHub Pages still
+  publishes until stage 7.
+- Watch: check that the scheduled "Refresh data" run of Mon 2026-11-30 reaches Cloudflare.
 - Watch: scheduled refreshes of Nov 25-27 saved their data about 8 hours after the scheduled times (cause not
   checked); consider starting "Refresh data" by hand on release mornings.
 
 ## Next steps, in order
-0. Secure-setup move, one stage at a time with Troy's approval (stages 1-3 done): stage 4 publish through Cloudflare
-   Pages; 5 protect main; 6 make the repository private; 7 redirect the old site; 8 test every workflow.
+0. Secure-setup move, one stage at a time with Troy's approval (stages 1-4 done): stage 5 protect main; 6 make the repository private; 7 redirect the old site; 8 test every workflow.
    No publishing or visibility changes near 2026-12-04, 2026-12-11 or 2027-01-15.
 
 Phase 4 and its review (Gates 1-4) are complete, merged and live; Troy ratified all delegated Phase 4 decisions on

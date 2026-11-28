@@ -30,6 +30,9 @@
     <p class="muted">Addresses look like <code>…/data/series/ICSA.csv</code> and never change.
       Each XLSX has an About sheet with the source, units and citation; DOL files also have a Columns sheet
       describing every column.</p>
+    <p class="muted">Downloading with a script: requests that use Python's default identifier are refused. Give
+      your script its own, for example
+      <code>pandas.read_csv(url, storage_options={"User-Agent": "my-analysis"})</code>.</p>
   </section>
 </div>
 

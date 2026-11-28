@@ -104,7 +104,7 @@ FLOWS_CITATION = ("U.S. Bureau of Labor Statistics, Current Population Survey (U
                   "U.S. Department of Labor, Employment and Training Administration (CCSA, ICSA); all retrieved from "
                   "FRED, Federal Reserve Bank of St. Louis. Calculated by Unemployment Watch: see the Columns sheet.")
 DOL_PAGE = "https://oui.doleta.gov/unemploy/DataDownloads.asp"
-SITE_URL = "https://eisenhourlabs.github.io/unemployment-early-warning/"   # where GitHub Pages publishes the site
+SITE_URL = "https://unemployment-watch.pages.dev/"   # where Cloudflare Pages publishes the site
 DOL_CLAIMS_PAGE = "https://oui.doleta.gov/unemploy/claims.asp"
 
 
