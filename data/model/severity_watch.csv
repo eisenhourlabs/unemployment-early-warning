@@ -10,12 +10,12 @@ median_up,amber,43,0.5116
 median_up,red,113,0.5664
 median_up,base_rate,661,0.1589
 duration_up,falling,214,0.0047
-duration_up,green,56,0.0536
+duration_up,green,57,0.0526
 duration_up,amber,12,0.0833
 duration_up,red,43,0.9535
-duration_up,base_rate,325,0.1415
+duration_up,base_rate,326,0.1411
 exhaustion_up,falling,214,0.0327
-exhaustion_up,green,50,0.14
+exhaustion_up,green,51,0.1373
 exhaustion_up,amber,12,0.5833
 exhaustion_up,red,43,0.8605
-exhaustion_up,base_rate,319,0.1818
+exhaustion_up,base_rate,320,0.1812
