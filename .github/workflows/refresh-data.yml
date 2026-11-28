@@ -1,8 +1,9 @@
 # Runs the data fetchers in GitHub's cloud on a schedule, runs the early-warning model when there is a new claims
 # week or jobs report, saves everything back to the repository, then rebuilds the Unemployment Watch website and
 # publishes it to GitHub Pages.
-# Three jobs run one after another: refresh (data) -> build (website) -> deploy (publish).
-# If the build fails, deploy is skipped and the previous website stays online.
+# Jobs run one after another: refresh (data) -> save (commit the data) -> build (website) -> deploy / cloudflare
+# (publish). If the build fails, publishing is skipped and the previous website stays online.
+# Only the save job can change main, and it installs no packages and runs no code from the repository.
 # Times are UTC. Central Time = UTC-6 in winter (UTC-5 in summer), so runs land about an hour
 # later in CT during daylight time; that is fine for these release times.
 name: Refresh data
@@ -20,7 +21,7 @@ on:
         default: true
 
 permissions:
-  contents: write             # lets the job commit the refreshed data files
+  contents: read              # jobs that need more say so themselves
 
 concurrency:                  # Thursdays have two runs 10 minutes apart: queue them, never run both at once
   group: refresh-data
@@ -121,15 +122,22 @@ jobs:
       - name: Record that the model could not run (the site then says so and keeps the last good values)
         if: ${{ !cancelled() && (steps.tests.outcome == 'failure' || steps.model_inputs.outcome == 'failure') }}
         run: python src/model/live.py --record-failure "model inputs could not be refreshed"
-      - name: Commit new data (if any)
-        id: commit
+      # This job cannot write to the repository. It hands the changed data to the "save" job as a patch file.
+      - name: Pack the new data for the save job
+        id: pack
         if: ${{ !cancelled() }}         # save whatever succeeded; the run still shows red if a step failed
         run: |
-          git config user.name "data-bot"
-          git config user.email "data-bot@users.noreply.github.com"
           git add data/ docs/data_revisions.md
-          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          git diff --cached --binary --no-renames > "$RUNNER_TEMP/data.patch"
+          ls -l "$RUNNER_TEMP/data.patch"
+      - name: Upload the data patch
+        id: upload_patch
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        uses: actions/upload-artifact@v7      # current major as of 2026-11-28
+        with:
+          name: data-patch
+          path: ${{ runner.temp }}/data.patch
+          retention-days: 3
       - name: Alert on a failed refresh (prints the message while alerts are off)
         if: ${{ failure() }}
         env:
@@ -138,10 +146,58 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python src/alerts/alerts.py --refresh-failed
 
+  # Commit the new data to main. This job holds the deploy key (the only thing allowed past main's protection), so it
+  # installs no packages and runs no code from the repository. It accepts only ordinary files under data/ and
+  # docs/data_revisions.md, never a change to the frozen model or to an already archived run.
+  # A test run on a branch saves nothing (the patch can be downloaded from the run page).
+  save:
+    needs: refresh
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: data-save          # holds SAVE_DEPLOY_KEY; only runs on main may use it
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          ssh-key: ${{ secrets.SAVE_DEPLOY_KEY }}
+      - name: Download the data patch
+        uses: actions/download-artifact@v8
+        with:
+          name: data-patch
+          path: ${{ runner.temp }}/patch
+      - name: Check, commit and push the new data (if any)
+        run: |
+          set -euo pipefail
+          PATCH="$RUNNER_TEMP/patch/data.patch"
+          if [ ! -s "$PATCH" ]; then echo "No new data."; exit 0; fi
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          MESSAGE="Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main     # start from the newest main (a pull request may have been merged)
+            git apply --index --whitespace=nowarn "$PATCH"
+            git diff --cached --raw --no-renames | awk -F'\t' '
+              { split($1, f, " "); mode = f[2]; status = f[5]; path = $2; why = ""
+                if (path !~ /^data\// && path != "docs/data_revisions.md") why = "not a data file"
+                else if (mode != "100644" && mode != "000000") why = "not an ordinary file"
+                else if (path ~ /^data\/model\/frozen\//) why = "changes the frozen model"
+                else if (path ~ /^data\/archive\// && status != "A") why = "changes or removes an archived run"
+                if (why != "") { print "REFUSED (" why "): " path; bad = 1 } }
+              END { exit bad }'
+            git commit -q -m "$MESSAGE"
+            if git push -q origin HEAD:main; then echo "Saved."; exit 0; fi
+            echo "Push rejected (attempt $attempt of 3); trying again from the newest main."
+            sleep 20
+          done
+          echo "Could not save the data."; exit 1
+
   # Build the website from the data just saved. Runs even if a data step failed (the site then shows
   # the stale-data badge), but not if the run was cancelled.
   build:
-    needs: refresh
+    needs: [refresh, save]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
@@ -198,6 +254,7 @@ jobs:
         run: |
           mkdir site
           tar -xf artifact.tar -C site
+          rm -rf site/.git          # the package comes from a job that installs packages: never reuse a .git inside it
           test -f site/index.html
           cd site
           git init -q -b cf-pages

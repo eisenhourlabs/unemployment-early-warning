@@ -71,6 +71,7 @@ jobs:
         run: |
           mkdir site
           tar -xf artifact.tar -C site
+          rm -rf site/.git          # the package comes from a job that installs packages: never reuse a .git inside it
           test -f site/index.html
           cd site
           git init -q -b cf-pages
