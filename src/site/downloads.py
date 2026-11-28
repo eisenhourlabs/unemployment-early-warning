@@ -12,14 +12,20 @@ What it writes (each file has a permanent address, so Excel's Data > From Web ca
 Each XLSX has an "About" sheet (source, units, link, citation); DOL files also get a "Columns" sheet
 with the description of every column (config/dol_columns.csv and config/derived_columns.csv).
 
+An XLSX file built twice from the same data is identical byte for byte: no build time is written inside it (see
+save_xlsx). Each publish stores every changed file again in the cf-pages branch, so this keeps the repository small.
+
 What it never writes: series whose catalog licence is not "public" (e.g. U. Michigan sentiment:
 citation-required; Chicago Fed Labor Market Indicators: restricted, local-only) and the state weights themselves.
 Called by build_site.py.
 """
 
 import csv
+import io
+import re
+import shutil
 import sys
-from datetime import date, datetime
+import zipfile
 
 import pandas as pd
 from openpyxl import Workbook
@@ -247,6 +253,31 @@ def excel_value(v):
     return v
 
 
+ZIP_TIME = (1980, 1, 1, 0, 0, 0)    # the same for every file inside the XLSX (the earliest time a zip can hold)
+# The 'created' and 'modified' document properties, which Excel files carry in docProps/core.xml (both optional)
+SAVE_TIMES = re.compile(rb"<(dcterms:(?:created|modified))\b[^>]*>[^<]*</\1>")
+
+
+def save_xlsx(wb: Workbook, path) -> None:
+    """Save a workbook with no trace of when it was saved.
+
+    An XLSX file is a zip archive of small XML files. openpyxl stamps the save time on each of them and in the
+    document properties, so we save to memory first, then copy the archive to disk with one fixed time and without
+    those two properties. The cells and sheets are copied unchanged."""
+    saved = io.BytesIO()
+    wb.save(saved)
+    with zipfile.ZipFile(saved) as source, zipfile.ZipFile(path, "w") as target:
+        for old in source.infolist():
+            new = zipfile.ZipInfo(old.filename, date_time=ZIP_TIME)
+            new.compress_type = zipfile.ZIP_DEFLATED
+            if old.filename == "docProps/core.xml":
+                target.writestr(new, SAVE_TIMES.sub(b"", source.read(old)))
+                continue
+            new.file_size = old.file_size       # lets zipfile handle very large sheets
+            with source.open(old) as read, target.open(new, "w") as write:
+                shutil.copyfileobj(read, write)      # in pieces: the largest sheets need a lot of memory otherwise
+
+
 def write_xlsx(path, sheets: list[tuple[str, pd.DataFrame | list[list]]]) -> None:
     """Write an Excel file with several sheets. Each sheet is a DataFrame (header + rows) or a list of rows.
     'write_only' mode streams rows to disk, so even the 88,000-row ar539 file stays fast."""
@@ -264,7 +295,17 @@ def write_xlsx(path, sheets: list[tuple[str, pd.DataFrame | list[list]]]) -> Non
         else:
             for row in content:
                 ws.append(row)
-    wb.save(path)
+    save_xlsx(wb, path)
+
+
+def latest_date_row(df: pd.DataFrame) -> list[list]:
+    """The About sheet's 'Latest date in file' row, from the table's first date column (none: no row).
+    It changes only when the data does, unlike a build or download-check time."""
+    column = next((c for c in df.columns if c in DATE_COLUMNS or c == "asof"), None)
+    if column is None:
+        return []
+    newest = pd.to_datetime(df[column], errors="coerce").max()
+    return [] if pd.isna(newest) else [["Latest date in file", newest.strftime("%Y-%m-%d")]]
 
 
 # ===========================================================================
@@ -368,27 +409,31 @@ def model_files() -> list[dict]:
     return out
 
 
-def write_model_files(out, built: datetime) -> list[dict]:
+def write_model_files(out) -> list[dict]:
     """Write data/model/<stem>.csv and .xlsx (Data + About sheets) for each model file; returns the page rows."""
     mdir = out / "data" / "model"
     mdir.mkdir(parents=True, exist_ok=True)
     rows = []
     for e in model_files():
         e["df"].to_csv(mdir / f"{e['stem']}.csv", index=False)
-        about = [["Unemployment Watch download", e["name"]], ["Note", MODEL_NOTE], ["Contents", e["contents"]],
-                 ["File built (UTC)", built.strftime("%Y-%m-%d %H:%M")], ["", ""], ["Column", "Meaning"]] + e["columns"]
+        about = ([["Unemployment Watch download", e["name"]], ["Note", MODEL_NOTE], ["Contents", e["contents"]]]
+                 + latest_date_row(e["df"]) + [["", ""], ["Column", "Meaning"]] + e["columns"])
         write_xlsx(mdir / f"{e['stem']}.xlsx", [("Data", e["df"]), ("About", about)])
         rows.append({"name": e["name"], "contents": e["contents"], "asof": e["asof_rule"], "rows": len(e["df"]),
                      "csv": f"data/model/{e['stem']}.csv", "xlsx": f"data/model/{e['stem']}.xlsx"})
     return rows
 
 
-def about_sheet(e: dict, built: datetime) -> list[list]:
+def about_sheet(e: dict, df: pd.DataFrame) -> list[list]:
     rows = [["Unemployment Watch download", ""],
             ["Series / file", e["id"]], ["Name", e["title"]], ["Source", e["source"]], ["Source link", e["source_url"]],
             ["Frequency", e["frequency"]], ["Units", e["units"]], ["Seasonal adjustment", e["sa"]],
-            ["Source last updated", e["updated"]], ["File built (UTC)", built.strftime("%Y-%m-%d %H:%M")],
-            ["Permanent link (CSV)", SITE_URL + e["csv"]], ["", ""]]
+            *latest_date_row(df)]
+    # FRED says when a series last changed. For DOL files we only know when we last checked, which moves every day
+    # even when nothing changed, so that date stays on the Data page and out of the file.
+    if e["kind"] == "FRED":
+        rows.append(["Source last updated", e["updated"]])
+    rows += [["Permanent link (CSV)", SITE_URL + e["csv"]], ["", ""]]
     if e.get("citation"):
         rows.append(["Citation", e["citation"]])
     elif e["kind"] == "FRED":
@@ -401,7 +446,7 @@ def about_sheet(e: dict, built: datetime) -> list[list]:
     return rows
 
 
-def write_entry_files(e: dict, out, built: datetime) -> pd.DataFrame:
+def write_entry_files(e: dict, out) -> pd.DataFrame:
     """CSV + XLSX for one series or DOL file. Returns the data (for bundles and the page).
 
     The CSV is the source file's text, unchanged (only a FRED file's 'value' header becomes the series ID),
@@ -416,7 +461,7 @@ def write_entry_files(e: dict, out, built: datetime) -> pd.DataFrame:
         df["date"] = df["date"].astype(str)
     (out / e["csv"]).parent.mkdir(parents=True, exist_ok=True)
     text.to_csv(out / e["csv"], index=False)
-    sheets = [("Data", df), ("About", about_sheet(e, built))]
+    sheets = [("Data", df), ("About", about_sheet(e, df))]
     if e["kind"] == "DOL":
         sheets.insert(1, ("Columns", [["column", "description", "units", "DOL code", "how confirmed / calculated"]]
                           + column_descriptions(e["id"], e["report"], df.columns)))
@@ -450,13 +495,13 @@ def wide(entries, frames, freq, weekday: str | None = None) -> pd.DataFrame:
     return pd.concat(cols, axis=1).sort_index().rename_axis("date").reset_index() if cols else pd.DataFrame()
 
 
-def build(out, built: datetime) -> dict:
+def build(out) -> dict:
     """Write every file under out/data/ and return what the Data page needs."""
     fred = fred_entries()
     dol = dol_entries()
     frames = {}
     for e in fred + dol:
-        frames[e["id"]] = write_entry_files(e, out, built)
+        frames[e["id"]] = write_entry_files(e, out)
         e["latest_date"], e["latest_value"] = latest(e, frames[e["id"]])
 
     # Bundles
@@ -473,7 +518,7 @@ def build(out, built: datetime) -> dict:
         ("About", [["Unemployment Watch bundle", "DOL weekly claims (merged), from 1995"],
                    ["Contents", "national_weekly.csv joined with claims_rates_weekly.csv on week_ended"],
                    ["Source", f"U.S. Department of Labor, ETA 539 ({DOL_CLAIMS_PAGE}); preliminary weeks via FRED"],
-                   ["File built (UTC)", built.strftime("%Y-%m-%d %H:%M")]])])
+                   *latest_date_row(weekly)])])
     # Data dictionary: every column of every DOL file (and the merged bundle), one CSV linked from each DOL row
     dictionary_rows = []
     for e in dol:
@@ -521,6 +566,6 @@ def build(out, built: datetime) -> dict:
                                "state", "updated", "csv", "xlsx", "latest_date", "latest_value")}
             | {"dictionary": "data/data_dictionary.csv" if e["kind"] == "DOL" else ""}
             | {"page_label": PAGE_LABELS.get(e["page"], e["page"])} for e in dol + fred]
-    model = write_model_files(out, built)
+    model = write_model_files(out)
     return {"rows": rows, "bundles": bundles, "excluded": excluded(), "model_files": model,
             "n_files": len(fred) * 2 + len(dol) * 2 + 7 + len(model) * 2}

@@ -430,7 +430,9 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 - Watch: repository size. Each publish replaces `cf-pages`, and between two builds about 32 MB of its 44 MB was new,
   almost all Excel files that differ in build-time stamps (and, in the pair compared, the new address). GitHub may keep
   replaced snapshots for a while. Troy checks the size (command under Next steps) on Nov 28, Nov 30 and a week later.
-  Proposed fix, not built: stamp XLSX files from the data, not the build time, so unchanged files stay identical.
+  Fix built 2026-11-28 (branch claude/stable-xlsx): XLSX files are now identical when their data is identical
+  (about 23 of 35 MB still changes on a claims release). Once merged, the first publish rewrites every XLSX once.
+- Old github.io CSV addresses: not used by Troy or colleagues (2026-11-28), so stage 7 needs no forwarding for them.
 - Watch: scheduled refreshes of Nov 25-27 saved their data about 8 hours after the scheduled times (cause not
   checked); consider starting "Refresh data" by hand on release mornings.
 
