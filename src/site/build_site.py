@@ -202,7 +202,7 @@ def main() -> None:
     print(f"  assets/states.json {states.write_payload(OUT / 'assets')} KB")
 
     # Every download file (CSV / XLSX) and the Data page's table
-    dl = downloads.build(OUT, built)
+    dl = downloads.build(OUT)
     rows = dl["rows"]
     pages.append(("data.html", "data.html",
                   {**frame, **dl, "page": "data", "title": "Data & Downloads", "has_charts": False,
