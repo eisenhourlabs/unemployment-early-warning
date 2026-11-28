@@ -565,7 +565,7 @@ def write_status(status: dict) -> None:
 # ===================================================================================================
 # Alerts (built, off unless ALERTS_ENABLED=true): colour change under the hysteresis rule
 # ===================================================================================================
-SITE_URL = "https://eisenhourlabs.github.io/unemployment-early-warning"
+SITE_URL = "https://unemployment-watch.pages.dev"
 
 
 def colour_alert(result: dict) -> tuple[str, str] | None:

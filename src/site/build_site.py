@@ -18,8 +18,8 @@ What it does, step by step:
   3. Fills in the HTML templates in src/site/templates/ with Jinja2 (a fill-in-the-blanks tool:
      the template has {{ placeholders }} and Python supplies the values). Plotly charts are drawn in
      the reader's browser by plotly.js from the chart descriptions Python writes into each page.
-  4. Writes everything to the site/ folder, which GitHub Pages publishes. site/ is rebuilt from
-     scratch every time and is not stored in Git.
+  4. Writes everything to the site/ folder, which the workflows publish (to Cloudflare Pages through the
+     cf-pages branch). site/ is rebuilt from scratch every time and is not stored on main.
 
 If anything goes wrong, the script stops with an error (exit code 1). In the cloud that means the
 publish step is skipped and the previous version of the site stays online.
