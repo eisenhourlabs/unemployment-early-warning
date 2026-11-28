@@ -10,9 +10,7 @@ name: Re-fit model
 on:
   schedule:
     - cron: "0 15 15 1 *"     # 15 January, ~9:00 am CT (after the December jobs report and early-January data)
-  push:
-    branches: [refit-dry-run] # a TEST run: push a branch with this name to try the workflow before it is on main
-  workflow_dispatch:
+  workflow_dispatch:          # to test: "Run workflow", choose a branch other than main and tick "Test run"
     inputs:
       year:
         description: "Model year (blank = this year). The model uses everything known on 1 January of that year."
@@ -24,39 +22,61 @@ on:
         default: false
 
 permissions:
-  contents: write             # push the refit branch
-  pull-requests: write        # open the pull request
+  contents: read              # only the last job may write
 
 concurrency:                  # never at the same time as a data refresh
   group: refresh-data
   cancel-in-progress: false
 
+# Three jobs: settings (checks the year) -> refit (runs the model; cannot write) -> open-pr (writes; installs no
+# packages and runs no code from the repository).
 jobs:
-  refit:
+  settings:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      year: ${{ steps.cfg.outputs.year }}
+      branch: ${{ steps.cfg.outputs.branch }}
+      base: ${{ steps.cfg.outputs.base }}
+      title: ${{ steps.cfg.outputs.title }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref_name }}   # main for the real re-fit; the dry-run branch for a test
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.15"
-      - run: pip install -r requirements.txt
       - name: Settings for this run
         id: cfg
+        env:                    # values typed by a person reach the script as variables, never as part of its text
+          YEAR_INPUT: ${{ inputs.year }}
+          TEST_RUN: ${{ inputs.test_run }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          YEAR="${{ inputs.year }}"; [ -z "$YEAR" ] && YEAR=$(date -u +%Y)
-          # A test: the "test_run" box, or a push to the refit-dry-run branch. Its pull request goes to the branch it ran
-          # from (so it shows only the re-fit's changes) and is titled [TEST]; a real re-fit goes to main.
-          TEST=false; { [ "${{ inputs.test_run }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; } && TEST=true
+          YEAR="$YEAR_INPUT"; [ -z "$YEAR" ] && YEAR=$(date -u +%Y)
+          if ! [[ "$YEAR" =~ ^20[0-9]{2}$ ]]; then echo "The year must be blank or four digits such as 2027."; exit 1; fi
+          # A test ("Test run" ticked): the pull request goes to the branch the run started from (so it shows only the
+          # re-fit's changes) and is titled [TEST]; a real re-fit goes to main.
           SUFFIX=""; BASE=main; TITLE="Re-fit model $YEAR"
-          if [ "$TEST" = "true" ]; then SUFFIX="-test"; BASE="${{ github.ref_name }}"; TITLE="[TEST] Re-fit model $YEAR"; fi
+          if [ "$TEST_RUN" = "true" ]; then SUFFIX="-test"; BASE="$REF_NAME"; TITLE="[TEST] Re-fit model $YEAR"; fi
           echo "year=$YEAR" >> "$GITHUB_OUTPUT"
           echo "branch=refit-$YEAR$SUFFIX" >> "$GITHUB_OUTPUT"
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           echo "title=$TITLE" >> "$GITHUB_OUTPUT"
           echo "Re-fit year $YEAR on branch refit-$YEAR$SUFFIX, pull request into $BASE ($TITLE)"
+
+  refit:
+    needs: settings
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      start: ${{ steps.start.outputs.sha }}
+    env:
+      YEAR: ${{ needs.settings.outputs.year }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # main for the real re-fit; the chosen branch for a test
+      - name: Note which commit the re-fit starts from
+        id: start
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - run: pip install -r requirements.txt
       - name: Keep the current model and backtest results for the comparison
         run: |
           mkdir -p /tmp/old
@@ -93,21 +113,61 @@ jobs:
           python src/model/forecast_regimes.py
           python src/model/nowcast.py
       - name: Freeze the new model
-        run: python src/model/freeze_model.py ${{ steps.cfg.outputs.year }}
+        run: python src/model/freeze_model.py "$YEAR"
       - name: Summary of what changed
-        run: python src/model/refit_summary.py ${{ steps.cfg.outputs.year }} /tmp/old
-      - name: Push the branch and open the pull request
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python src/model/refit_summary.py "$YEAR" /tmp/old
+      - name: Pack the results for the pull request
         run: |
-          BRANCH="${{ steps.cfg.outputs.branch }}"
-          YEAR="${{ steps.cfg.outputs.year }}"
-          TITLE="${{ steps.cfg.outputs.title }}"
+          git add data/ "reports/refit_$YEAR.md"
+          git diff --cached --binary --no-renames > "$RUNNER_TEMP/refit.patch"
+          ls -l "$RUNNER_TEMP/refit.patch"
+      - name: Upload the re-fit patch
+        uses: actions/upload-artifact@v7      # current major as of 2026-11-28
+        with:
+          name: refit-patch
+          path: ${{ runner.temp }}/refit.patch
+          retention-days: 14
+
+  # Accepts only ordinary files under data/ (never the archive of live runs) and the year's summary.
+  open-pr:
+    needs: [settings, refit]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write             # push the refit branch
+      pull-requests: write        # open the pull request
+    env:
+      YEAR: ${{ needs.settings.outputs.year }}
+      BRANCH: ${{ needs.settings.outputs.branch }}
+      BASE: ${{ needs.settings.outputs.base }}
+      TITLE: ${{ needs.settings.outputs.title }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.refit.outputs.start }}   # the commit the re-fit ran on
+      - name: Download the re-fit patch
+        uses: actions/download-artifact@v8
+        with:
+          name: refit-patch
+          path: ${{ runner.temp }}/patch
+      - name: Check the changes, push the branch and open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PATCH="$RUNNER_TEMP/patch/refit.patch"
+          test -s "$PATCH"
           git config user.name "refit-bot"
           git config user.email "refit-bot@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add data/ reports/refit_$YEAR.md
-          git commit -m "$TITLE: frozen model, backtests and summary"
+          git checkout -q -b "$BRANCH"
+          git apply --index --whitespace=nowarn "$PATCH"
+          git diff --cached --raw --no-renames | awk -F'\t' -v summary="reports/refit_$YEAR.md" '
+            { split($1, f, " "); mode = f[2]; path = $2; why = ""
+              if (path !~ /^data\// && path != summary) why = "not a re-fit file"
+              else if (mode != "100644" && mode != "000000") why = "not an ordinary file"
+              else if (path ~ /^data\/archive\//) why = "touches the archive of live runs"
+              if (why != "") { print "REFUSED (" why "): " path; bad = 1 } }
+            END { exit bad }'
+          git commit -q -m "$TITLE: frozen model, backtests and summary"
           git push --force origin "$BRANCH"
           {
             echo "Automatic re-fit of the early-warning model (workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
@@ -116,4 +176,4 @@ jobs:
             echo
             cat "reports/refit_$YEAR.md"
           } > /tmp/pr_body.md
-          gh pr create --base "${{ steps.cfg.outputs.base }}" --head "$BRANCH" --title "$TITLE" --body-file /tmp/pr_body.md
+          gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file /tmp/pr_body.md
