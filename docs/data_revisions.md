@@ -16,3 +16,4 @@ history. When past periods change, the stored file is overwritten and one row is
 | 2026-11-24 | State ar218 | 1 | 2026-09-30 to 2026-09-30 | changes only in other columns |
 | 2026-11-25 | State ar539 | 2 | 2026-11-14 to 2026-11-14 | ic_state_ui +79 (2026-11-14 MS); cw_state_ui -273 (2026-11-14 RI) |
 | 2026-11-26 | State ar539 | 4 | 2026-10-31 to 2026-11-14 | cw_state_ui +19 (2026-11-14 HI) |
+| 2026-11-28 | State ar539 | 1 | 2026-11-21 to 2026-11-21 | ic_state_ui -9,612 (2026-11-21 HI) |
