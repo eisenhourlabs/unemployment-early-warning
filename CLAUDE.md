@@ -70,7 +70,7 @@ pushing into `main`.
   never approve your own pull request.** If `git push` or `gh` can't sign in from the sandbox, give Troy the
   commands to run.
 - Before pushing a branch, check that no workflow runs on that push. Never push the branches
-  `refit-dry-run`, `simulate-delay-dry-run` or `probe-shutdown-sources` unless Troy asks.
+  `simulate-delay-dry-run` or `probe-shutdown-sources` unless Troy asks.
 - Never read, print, copy or commit `config/.env` or any key. Never put anything from `internal/` into a
   committed file. If a diff would include a secret or private information, stop and tell Troy.
 - Never edit `.github/workflows/`, `.claude/settings*.json` or the credential lines in `.gitignore`;
@@ -132,8 +132,8 @@ pushing into `main`.
 | `cf-pages` (branch) | Generated: the built site as a single commit, replaced at each publish by the `cloudflare` job (main only); Cloudflare Pages serves it with no build step. Never edit, merge or branch from it |
 | `src/checks/check_site.py` | Browser check of the built site (Playwright's headless Chromium; PC only, `requirements-dev.txt`) |
 | `docs/phase2_design.md` | Approved Phase 2 design (pages, charts, conventions, time control) |
-| `.github/workflows/refresh-data.yml` | Scheduled cloud refresh (weekday mornings + Thursday after claims), then the model step (tests, model inputs, `live.py --archive`, only with a new claims week or jobs report), then build + publish the site; manual runs have a "publish" box (untick for a branch test) |
-| `.github/workflows/refit-model.yml` | January re-fit (15 Jan + manual; test = tick the box or push branch `refit-dry-run`): full modeling chain, `freeze_model.py`, `refit_summary.py` -> `reports/refit_<year>.md`, opens a pull request for review |
+| `.github/workflows/refresh-data.yml` | Scheduled cloud refresh (weekday mornings + Thursday after claims). Jobs: `refresh` (read only; fetches, then the model step: tests, model inputs, `live.py --archive`, only with a new claims week or jobs report; uploads the changed data as a patch) -> `save` (main only; the only job that writes to main, with a deploy key from environment `data-save`; installs nothing; accepts only ordinary files under `data/` and `docs/data_revisions.md`, never the frozen model or a changed or removed archive file; retries if main moves) -> `build` -> `deploy` (GitHub Pages) and `cloudflare`. Manual runs have a "publish" box: untick it for a branch test, which saves no data |
+| `.github/workflows/refit-model.yml` | January re-fit (15 Jan + manual; test = "Run workflow" on a branch other than main with "Test run" ticked). Jobs: `settings` (checks the year) -> `refit` (read only: full modeling chain, `freeze_model.py`, `refit_summary.py` -> `reports/refit_<year>.md`) -> `open-pr` (checks the changed files, pushes `refit-<year>` and opens a pull request for review) |
 | `data/archive/YYYY/` | Permanent record of every live run (one JSON per run, create-only: the run fails rather than overwrite) |
 | `tests/` | Unit tests (`.venv/bin/python -m unittest discover -s tests -v`); the refresh workflow runs them before the model step |
 | `.github/workflows/publish-site.yml` | Rebuild + publish the site (no data fetch) when site code, config or requirements change on main |
@@ -426,36 +426,55 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   1,184 pass, 1 fail: Cloudflare refuses Python's default identifier (noted on the Data page). GitHub Pages still
   publishes until stage 7. Automatic publishing confirmed (merging PR #10 deployed on Cloudflare with no action there);
   Excel "From Web" loads a CSV from the new address. STAGE 4 IS COMPLETE.
-- Watch: check that the scheduled "Refresh data" run of Mon 2026-11-30 reaches Cloudflare.
-- Watch: repository size. Each publish replaces `cf-pages`, and between two builds about 32 MB of its 44 MB was new,
-  almost all Excel files that differ in build-time stamps (and, in the pair compared, the new address). GitHub may keep
-  replaced snapshots for a while. Troy checks the size (command under Next steps) on Nov 28, Nov 30 and a week later.
-  Fix built 2026-11-28 (branch claude/stable-xlsx): XLSX files are now identical when their data is identical
-  (about 23 of 35 MB still changes on a claims release). Once merged, the first publish rewrites every XLSX once.
+- 2026-11-28: Excel downloads are identical when their data is identical, merged (PR #12) and confirmed: all 210
+  published files matched a build on Troy's PC byte for byte; a later publish with new DOL data changed only 4 of 210;
+  two opened in Excel with no repair message.
+- 2026-11-28: Stage 5 done (PR #13): Refresh data and Re-fit model split so that jobs which install packages cannot
+  write to the repository (see the layout table); both `cloudflare` jobs delete `site/.git` from the downloaded
+  package; the `refit-dry-run` push trigger is gone. GitHub settings: default workflow permissions read only (Actions
+  may still create pull requests), merged branches deleted automatically, ruleset `protect-main` (bypass: deploy keys
+  only; no deletion; no force push; pull request required, 0 approvals). 44 past data saves replayed and accepted, bad
+  changes refused; branch tests passed (the refresh test showed a publish error only because "publish" was ticked on a
+  branch; the re-fit test pull request was closed unmerged); a manual Refresh data on main was green before and after
+  the ruleset; a direct edit to main was refused. Merged branches deleted: only `main` and `cf-pages` remained.
+  STAGE 5 IS COMPLETE.
+- Watch: the first scheduled "Refresh data" runs under stage 5 (from Mon 2026-11-30) must pass, including `save` and
+  `cloudflare`. If `save` fails because the push is refused, Troy sets the `protect-main` ruleset to Disabled while it
+  is fixed. Alerts are off, so a failed save shows only as a red run.
+- Watch: repository size. Each publish replaces `cf-pages`; before the Excel fix, between two builds about 32 MB of its
+  44 MB was new, almost all Excel files that differ in build-time stamps (about 23 of 35 MB still changes on a claims
+  release). GitHub may keep replaced snapshots for a while. Troy's readings (command under Next steps): 21,962 KB on
+  2026-11-09; 67,236 KB on 2026-11-28, before the fix was merged. Take new readings now and about a week after Nov 28
+  to see whether growth has slowed.
 - Old github.io CSV addresses: not used by Troy or colleagues (2026-11-28), so stage 7 needs no forwarding for them.
 - Watch: scheduled refreshes of Nov 25-27 saved their data about 8 hours after the scheduled times (cause not
   checked); consider starting "Refresh data" by hand on release mornings.
 
 ## Next steps, in order
-0. Secure-setup move, one stage at a time with Troy's approval (stages 1-4 done): stage 5 protect main; 6 make the repository private; 7 redirect the old site; 8 test every workflow.
-   No publishing or visibility changes near 2026-12-04, 2026-12-11 or 2027-01-15.
+0. Secure-setup move, one stage at a time with Troy's approval (stages 1-5 done). End state: private repository, site
+   published by Cloudflare Pages, scheduled workflows running, Claude Code only inside WSL2, Troy merges every pull
+   request. No publishing or visibility changes near 2026-12-04, 2026-12-11 or 2027-01-15.
+   - Stage 6, planned for the week of 2026-12-14: make the repository private. Then check that the ruleset, the
+     `data-save` environment and its secret still apply, that Refresh data and publishing work, and that the Cloudflare
+     app still has access. Secret scanning and push protection will stop. GitHub Pro includes 3,000 Actions minutes a
+     month (estimate: about 1,100 at most, plus about 50 for the `save` job): check usage after a week. Runners drop to
+     2 CPU / 8 GB. GitHub Pages should stay publicly visible on Pro, so unpublish it by hand.
+   - Stage 7: replace the github.io site with a redirect, share the new link, turn Pages off after a few weeks, update
+     the addresses in this file. The `cloudflare` job reuses the `github-pages` package: keep that packaging step (or
+     replace it) when removing the GitHub Pages deploy.
+   - Stage 8: run each workflow once (re-fit as a test run) and make one pull request from Claude.
 
 Phase 4 and its review (Gates 1-4) are complete, merged and live; Troy ratified all delegated Phase 4 decisions on
 2026-11-09 (table at the end of docs/decisions.md). No new phase is designed yet.
 1. Watch (no build work):
-   - Thu 2026-11-12, 7:35 am CT "Refresh data": the model step should archive a second run and the panel should switch
-     from "First live run" to "vs. last week". Check the run log and the site.
-   - Thanksgiving week: claims come out Wed 2026-11-25; since Gate 1 the live nowcast uses the reference week (ending
-     Nov 14) as soon as it is on file. Check that the Nov 25/26 run shows the November nowcast in the Outlook forecast
-     table (it is no longer on the Overview).
    - Fri 2026-12-04 jobs report: the 7:45 am CT run should make a new live run (new unemployment month).
    - Dec 11, 2026 federal funding deadline (from Troy's review): if a shutdown starts, the shutdown fallback should
      estimate claims from state filings (ar539 kept updating in 2025, about a week behind); before it, run the
      "Simulate delay" workflow once more (Troy: Actions -> Simulate delay -> Run workflow, choosing a branch
      other than main) to confirm it still works.
    - Shutdown note on the States page switches itself off after the week ending Dec 12, 2026: check it has.
-   - Thu 2027-01-15 "Re-fit model": the first real re-fit opens a pull request into main for Troy's review.
-   - Repo size, monthly (Troy runs it; `gh api` is blocked for Claude): `gh api repos/eisenhourlabs/unemployment-early-warning -q .size` (KB; 21,962 on 2026-11-09).
+   - Fri 2027-01-15 "Re-fit model": the first real re-fit opens a pull request into main for Troy's review.
+   - Repo size, monthly (Troy runs it; `gh api` is blocked for Claude): `gh api repos/eisenhourlabs/unemployment-early-warning -q .size` (KB; 21,962 on 2026-11-09, 67,236 on 2026-11-28).
      Act at 500 MB: stop committing the derived state tables (data/processed/states/) and rebuild them in the workflow.
      GitHub recommends staying under 1 GB. site/assets/states.json is 4.2 MB (about 1.4 MB compressed).
 2. Gaps against docs/phase3_plan.md, to raise with Troy (not in the approved 3e brief): alerts on a red Layer 1 trigger
