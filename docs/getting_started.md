@@ -13,7 +13,7 @@ About 30 minutes, once. After this, GitHub refreshes the data on its own.
 ## 2. Run the fetcher on your PC (5 min)
 In PowerShell:
 ```
-cd "C:\Users\troye\Documents\Claude\Projects\Unemployment Dashboard"
+cd "C:\path\to\Unemployment Dashboard"
 python -m pip install -r requirements.txt
 python src\fetchers\fred_fetcher.py UNRATE ICSA CCSA
 ```
