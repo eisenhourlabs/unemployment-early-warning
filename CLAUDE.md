@@ -444,8 +444,8 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 - Watch: repository size. Each publish replaces `cf-pages`; before the Excel fix, between two builds about 32 MB of its
   44 MB was new, almost all Excel files that differ in build-time stamps (about 23 of 35 MB still changes on a claims
   release). GitHub may keep replaced snapshots for a while. Troy's readings (command under Next steps): 21,962 KB on
-  2026-11-09; 67,236 KB on 2026-11-28, before the fix was merged. Take new readings now and about a week after Nov 28
-  to see whether growth has slowed.
+  2026-11-09; 67,236 KB on 2026-11-28, before the fix was merged; 58,890 KB on 2026-11-30 (lower; cause not
+  checked). Take another reading about 2026-12-05 to see whether growth has slowed.
 - Old github.io CSV addresses: not used by Troy or colleagues (2026-11-28), so stage 7 needs no forwarding for them.
 - Watch: scheduled refreshes of Nov 25-27 saved their data about 8 hours after the scheduled times (cause not
   checked); consider starting "Refresh data" by hand on release mornings.
@@ -474,7 +474,7 @@ Phase 4 and its review (Gates 1-4) are complete, merged and live; Troy ratified 
      other than main) to confirm it still works.
    - Shutdown note on the States page switches itself off after the week ending Dec 12, 2026: check it has.
    - Fri 2027-01-15 "Re-fit model": the first real re-fit opens a pull request into main for Troy's review.
-   - Repo size, monthly (Troy runs it; `gh api` is blocked for Claude): `gh api repos/eisenhourlabs/unemployment-early-warning -q .size` (KB; 21,962 on 2026-11-09, 67,236 on 2026-11-28).
+   - Repo size, monthly (Troy runs it; `gh api` is blocked for Claude): `gh api repos/eisenhourlabs/unemployment-early-warning -q .size` (KB; 21,962 on 2026-11-09, 67,236 on 2026-11-28, 58,890 on 2026-11-30).
      Act at 500 MB: stop committing the derived state tables (data/processed/states/) and rebuild them in the workflow.
      GitHub recommends staying under 1 GB. site/assets/states.json is 4.2 MB (about 1.4 MB compressed).
 2. Gaps against docs/phase3_plan.md, to raise with Troy (not in the approved 3e brief): alerts on a red Layer 1 trigger
