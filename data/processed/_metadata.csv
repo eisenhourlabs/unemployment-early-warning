@@ -16,9 +16,9 @@ AZUR,Unemployment Rate in Arizona,Percent,Monthly,Seasonally Adjusted,2026-11-20
 CACCLAIMS,Continued Claims (Insured Unemployment) in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:46-06,1990-01-06,2026-11-14,328296.0
 CAICLAIMS,Initial Claims in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:40:01-06,1990-01-06,2026-11-21,48700.0
 CAUR,Unemployment Rate in California,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:38:47-06,1990-01-01,2026-10-01,5.0
-CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-11-25 07:34:06-06,1967-01-28,2026-11-14,1724750.0
-CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-25 07:33:55-06,1990-01-06,2026-11-14,1562814.0
-CCSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-11-25 07:34:05-06,1967-01-07,2026-11-14,1697000.0
+CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:31-06,1967-01-28,2026-11-21,1725250.0
+CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-03 09:07:31-06,1990-01-06,2026-11-21,1505466.0
+CCSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:30-06,1967-01-07,2026-11-21,1730000.0
 CFLMICONTRIBUTIONHIRINGRATEUWADVANCE,CFLMI Real-Time Hiring Contribution (Advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,0.012
 CFLMICONTRIBUTIONHIRINGRATEUWFINAL,CFLMI Real-Time Hiring Contribution (Final),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,-0.023
 CFLMICONTRIBUTIONLAYOFFSOTHERSEPSADVANCE,CFLMI Real-Time Layoffs Contribution (Advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,0.003
@@ -82,9 +82,9 @@ HIUR,Unemployment Rate in Hawaii,Percent,Monthly,Seasonally Adjusted,2026-11-20 
 IACCLAIMS,Continued Claims (Insured Unemployment) in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:52-06,1990-01-06,2026-11-14,6088.0
 IAICLAIMS,Initial Claims in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:55-06,1990-01-06,2026-11-21,1761.0
 IAUR,Unemployment Rate in Iowa,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:25-06,1990-01-01,2026-10-01,3.3
-IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-11-25 07:34:07-06,1967-01-28,2026-11-21,196000.0
-ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-25 07:34:01-06,1990-01-06,2026-11-21,212945.0
-ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-11-25 07:34:05-06,1967-01-07,2026-11-21,189000.0
+IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:30-06,1967-01-28,2026-11-28,194000.0
+ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-03 09:07:30-06,1990-01-06,2026-11-28,182427.0
+ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:29-06,1967-01-07,2026-11-28,181000.0
 IDCCLAIMS,Continued Claims (Insured Unemployment) in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:51-06,1990-01-06,2026-11-14,5159.0
 IDICLAIMS,Initial Claims in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:59-06,1990-01-06,2026-11-21,1373.0
 IDUR,Unemployment Rate in Idaho,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:31-06,1990-01-01,2026-10-01,3.7
@@ -94,8 +94,8 @@ ILUR,Unemployment Rate in Illinois,Percent,Monthly,Seasonally Adjusted,2026-11-2
 INCCLAIMS,Continued Claims (Insured Unemployment) in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:39-06,1990-01-06,2026-11-14,16823.0
 INICLAIMS,Initial Claims in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:48-06,1990-01-06,2026-11-21,2267.0
 INUR,Unemployment Rate in Indiana,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:57-06,1990-01-01,2026-10-01,3.4
-IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-25 07:34:06-06,1990-01-06,2026-11-14,1.0
-IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-11-25 07:34:05-06,1990-01-06,2026-11-14,1.1
+IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-03 09:07:30-06,1990-01-06,2026-11-21,1.0
+IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:29-06,1990-01-06,2026-11-21,1.1
 JTSHIR,Hires: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:10:54-06,2000-12-01,2026-10-01,3.4
 JTSJOL,Job Openings: Total Nonfarm,Level in Thousands,Monthly,Seasonally Adjusted,2026-12-01 09:10:42-06,2000-12-01,2026-10-01,7739.0
 JTSLDR,Layoffs and Discharges: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:11:06-06,2000-12-01,2026-10-01,1.0
@@ -146,8 +146,8 @@ NDUR,Unemployment Rate in North Dakota,Percent,Monthly,Seasonally Adjusted,2026-
 NECCLAIMS,Continued Claims (Insured Unemployment) in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:32-06,1990-01-06,2026-11-14,3959.0
 NEICLAIMS,Initial Claims in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:46-06,1990-01-06,2026-11-21,670.0
 NEUR,Unemployment Rate in Nebraska,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:47:45-06,1990-01-01,2026-10-01,2.8
-NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-11-25 07:38:37-06,1990-01-05,2026-11-20,-0.444
-NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-11-25 07:35:42-06,1990-01-05,2026-11-20,-0.01
+NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-02 07:36:30-06,1990-01-05,2026-11-27,-0.407
+NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-02 07:38:38-06,1990-01-05,2026-11-27,0.013
 NHCCLAIMS,Continued Claims (Insured Unemployment) in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:39-06,1990-01-06,2026-11-14,3315.0
 NHICLAIMS,Initial Claims in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:41-06,1990-01-06,2026-11-21,416.0
 NHUR,Unemployment Rate in New Hampshire,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:47:45-06,1990-01-01,2026-10-01,2.5
@@ -187,7 +187,7 @@ SCUR,Unemployment Rate in South Carolina,Percent,Monthly,Seasonally Adjusted,202
 SDCCLAIMS,Continued Claims (Insured Unemployment) in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:27-06,1990-01-06,2026-11-14,1279.0
 SDICLAIMS,Initial Claims in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:40-06,1990-01-06,2026-11-21,267.0
 SDUR,Unemployment Rate in South Dakota,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:49:39-06,1990-01-01,2026-10-01,2.0
-T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-11-30 16:04:38-06,1990-01-01,2026-11-30,0.61
+T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-02 16:02:41-06,1990-01-01,2026-12-02,0.74
 TEMPHELPS,"All Employees, Temporary Help Services",Thousands of Persons,Monthly,Seasonally Adjusted,2026-11-06 09:43:18-06,1990-01-01,2026-10-01,2526.0
 TNCCLAIMS,Continued Claims (Insured Unemployment) in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:31-06,1990-01-06,2026-11-14,12483.0
 TNICLAIMS,Initial Claims in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-11-27 07:39:37-06,1990-01-06,2026-11-21,2542.0
