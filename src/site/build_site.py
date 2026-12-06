@@ -53,6 +53,7 @@ from common import PROCESSED, ROOT, claims_weekly, fmt_date, fmt_month, fred, is
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "site"
 CENTRAL = ZoneInfo("America/Chicago")
+EASTERN = ZoneInfo("America/New_York")    # release times are published in Eastern Time
 
 # Page-wide time control. Recession views run from about a year before each NBER recession to about
 # two years after it ends (decision log, 2026-11-07).
@@ -116,8 +117,21 @@ def stale_badge() -> dict | None:
     return {"count": n, "text": f"{n} series stale", "list": f"Stale or missing: {names}"}
 
 
-def release_calendar() -> list[dict]:
-    path = PROCESSED / "release_calendar.csv"
+def upcoming_release(next_date: str, following_date: str, time_et: str, built: datetime) -> str:
+    """The first of the two scheduled dates whose release time is still ahead when the site is built ('' if none).
+
+    The fetcher lists dates from "today" onward, so on release day the file still names today after the release
+    is out. Here a date counts as passed once its release time (Eastern) has gone by.
+    """
+    for day in (next_date, following_date):
+        if day:
+            released = datetime.strptime(f"{day} {time_et}", "%Y-%m-%d %I:%M %p").replace(tzinfo=EASTERN)
+            if released > built:
+                return day
+    return ""
+
+
+def release_calendar(built: datetime, path: Path = PROCESSED / "release_calendar.csv") -> list[dict]:
     if not path.exists():
         return []
     cal = pd.read_csv(path, dtype=str).fillna("")
@@ -125,10 +139,17 @@ def release_calendar() -> list[dict]:
     cal = cal[~cal.release.str.startswith("Chicago Fed")]
     rows = []
     for r in cal.itertuples(index=False):
-        next_txt = (f"{pd.Timestamp(r.next_date):%a}, {fmt_date(r.next_date)}" if r.next_date
-                    else "date not available")
-        rows.append({"release": r.release, "next": next_txt, "time": r.time_et + " ET" if r.next_date else "",
-                     "detail": r.detail, "url": r.source_url, "sort": r.next_date or "9999"})
+        day = upcoming_release(r.next_date, r.following_date, r.time_et, built)
+        if day:
+            next_txt = f"{pd.Timestamp(day):%a}, {fmt_date(day)}"
+        # detail is filled only when the schedule was read. If it was, and it listed nothing later, say that;
+        # a failed read, or a file so old that both its dates have passed, is just "not available".
+        elif r.detail and not r.following_date:
+            next_txt = "next date not yet posted"
+        else:
+            next_txt = "date not available"
+        rows.append({"release": r.release, "next": next_txt, "time": r.time_et + " ET" if day else "",
+                     "detail": r.detail, "url": r.source_url, "sort": day or "9999"})
     return sorted(rows, key=lambda x: x["sort"])
 
 
@@ -167,7 +188,7 @@ def main() -> None:
     st = states.build(built)
     pages = [
         ("overview.html", "index.html",
-         {**frame, **ov, "page": "overview", "title": "Overview", "calendar": release_calendar(),
+         {**frame, **ov, "page": "overview", "title": "Overview", "calendar": release_calendar(built),
           "page_data": page_data(list(ov["charts"].values()), built)}, len(ov["charts"])),
         # The Outlook page opens on the full score history (since 1980): time control starts at Max.
         ("outlook.html", "outlook.html",
@@ -212,7 +233,7 @@ def main() -> None:
                    "page_data": page_data([], built)}, 0))
     pages.append(("about.html", "about.html",
                   {**frame, **about.build(), "page": "about", "title": "About", "has_charts": False,
-                   "calendar": release_calendar(), "page_data": page_data([], built)}, 0))
+                   "calendar": release_calendar(built), "page_data": page_data([], built)}, 0))
     print(f"  data/              {dl['n_files']} download files ({len(rows)} series / files, "
           f"{len(dl['excluded'])} excluded by licence)")
 

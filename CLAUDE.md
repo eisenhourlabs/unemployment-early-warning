@@ -438,17 +438,25 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   branch; the re-fit test pull request was closed unmerged); a manual Refresh data on main was green before and after
   the ruleset; a direct edit to main was refused. Merged branches deleted: only `main` and `cf-pages` remained.
   STAGE 5 IS COMPLETE.
-- Watch: the first scheduled "Refresh data" runs under stage 5 (from Mon 2026-11-30) must pass, including `save` and
-  `cloudflare`. If `save` fails because the push is refused, Troy sets the `protect-main` ruleset to Disabled while it
-  is fixed. Alerts are off, so a failed save shows only as a red run.
+- Week of 2026-11-30: the first scheduled "Refresh data" runs under stage 5 passed. 9 scheduled runs started between
+  Tue Dec 1 04:14 and Fri Dec 4 22:58 UTC, all successful, with data saved and `cf-pages` rebuilt (11 were scheduled
+  for Nov 30 - Dec 4; whether 2 were dropped or still pending on Dec 5 is not known). Claims of Dec 3 were saved at
+  16:14 UTC and the Dec 4 jobs report at 21:47 UTC, each with a new archived live run; November unemployment 4.0%,
+  score green; series health showed no failed series. If a later `save` fails because the push is refused, Troy sets
+  the `protect-main` ruleset to Disabled while it is fixed. Alerts are off, so a failed save shows only as a red run.
+- 2026-12-05: "Next releases" fix (branch claude/release-calendar): a release whose time has passed is no longer shown
+  as next, and a schedule that lists nothing later reads "next date not yet posted"
+  (tests/test_release_calendar.py; 115 unit tests OK, browser check 1,185 pass).
+- Watch: on Dec 4 FRED listed no jobs report date after Dec 4 and no further JOLTS date (cause not checked; check the
+  BLS schedule). The Chicago Fed schedule table has listed no future date since Dec 4 (not shown on the site).
 - Watch: repository size. Each publish replaces `cf-pages`; before the Excel fix, between two builds about 32 MB of its
   44 MB was new, almost all Excel files that differ in build-time stamps (about 23 of 35 MB still changes on a claims
   release). GitHub may keep replaced snapshots for a while. Troy's readings (command under Next steps): 21,962 KB on
   2026-11-09; 67,236 KB on 2026-11-28, before the fix was merged; 58,890 KB on 2026-11-30 (lower; cause not
   checked). Take another reading about 2026-12-05 to see whether growth has slowed.
 - Old github.io CSV addresses: not used by Troy or colleagues (2026-11-28), so stage 7 needs no forwarding for them.
-- Watch: scheduled refreshes of Nov 25-27 saved their data about 8 hours after the scheduled times (cause not
-  checked); consider starting "Refresh data" by hand on release mornings.
+- Watch: GitHub starts scheduled refreshes very late (about 8 hours on Nov 25-27; often much longer in the week of
+  Nov 30; cause not checked); consider starting "Refresh data" by hand on release mornings.
 
 ## Next steps, in order
 0. Secure-setup move, one stage at a time with Troy's approval (stages 1-5 done). End state: private repository, site
@@ -467,7 +475,6 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 Phase 4 and its review (Gates 1-4) are complete, merged and live; Troy ratified all delegated Phase 4 decisions on
 2026-11-09 (table at the end of docs/decisions.md). No new phase is designed yet.
 1. Watch (no build work):
-   - Fri 2026-12-04 jobs report: the 7:45 am CT run should make a new live run (new unemployment month).
    - Dec 11, 2026 federal funding deadline (from Troy's review): if a shutdown starts, the shutdown fallback should
      estimate claims from state filings (ar539 kept updating in 2025, about a week behind); before it, run the
      "Simulate delay" workflow once more (Troy: Actions -> Simulate delay -> Run workflow, choosing a branch
