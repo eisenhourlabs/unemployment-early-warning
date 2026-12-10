@@ -146,8 +146,8 @@ NDUR,Unemployment Rate in North Dakota,Percent,Monthly,Seasonally Adjusted,2026-
 NECCLAIMS,Continued Claims (Insured Unemployment) in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:39:12-06,1990-01-06,2026-11-21,4044.0
 NEICLAIMS,Initial Claims in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:39:14-06,1990-01-06,2026-11-28,815.0
 NEUR,Unemployment Rate in Nebraska,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:47:45-06,1990-01-01,2026-10-01,2.8
-NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-02 07:36:30-06,1990-01-05,2026-11-27,-0.407
-NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-02 07:38:38-06,1990-01-05,2026-11-27,0.013
+NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-09 09:58:28-06,1990-01-05,2026-12-04,-0.422
+NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-09 09:57:33-06,1990-01-05,2026-12-04,0.007
 NHCCLAIMS,Continued Claims (Insured Unemployment) in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:38-06,1990-01-06,2026-11-21,3275.0
 NHICLAIMS,Initial Claims in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:33-06,1990-01-06,2026-11-28,350.0
 NHUR,Unemployment Rate in New Hampshire,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:47:45-06,1990-01-01,2026-10-01,2.5
@@ -187,7 +187,7 @@ SCUR,Unemployment Rate in South Carolina,Percent,Monthly,Seasonally Adjusted,202
 SDCCLAIMS,Continued Claims (Insured Unemployment) in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:44-06,1990-01-06,2026-11-21,1342.0
 SDICLAIMS,Initial Claims in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:54-06,1990-01-06,2026-11-28,268.0
 SDUR,Unemployment Rate in South Dakota,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:49:39-06,1990-01-01,2026-10-01,2.0
-T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-08 16:02:29-06,1990-01-01,2026-12-08,0.64
+T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-09 16:02:42-06,1990-01-01,2026-12-09,0.54
 TEMPHELPS,"All Employees, Temporary Help Services",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:17-06,1990-01-01,2026-11-01,2510.1
 TNCCLAIMS,Continued Claims (Insured Unemployment) in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:40-06,1990-01-06,2026-11-21,12198.0
 TNICLAIMS,Initial Claims in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:57-06,1990-01-06,2026-11-28,2273.0
@@ -201,7 +201,7 @@ UEMPMED,Median Weeks Unemployed,Weeks,Monthly,Seasonally Adjusted,2026-12-04 07:
 UMCSENT,University of Michigan: Consumer Sentiment,Index 1966:Q1=100,Monthly,Not Seasonally Adjusted,2026-11-20 10:33:19-06,1990-01-01,2026-10-01,48.0
 UNEMPLOY,Unemployment Level,Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:17-06,1948-01-01,2026-11-01,6868.0
 UNRATE,Unemployment Rate,Percent,Monthly,Seasonally Adjusted,2026-12-04 07:50:37-06,1948-01-01,2026-11-01,4.0
-UNRATEMD,"FOMC Summary of Economic Projections for the Civilian Unemployment Rate, Median",Percent,Annual,Not Seasonally Adjusted,2026-09-16 14:09:23-05,2015-01-01,2029-01-01,4.1
+UNRATEMD,"FOMC Summary of Economic Projections for the Civilian Unemployment Rate, Median",Percent,Annual,Not Seasonally Adjusted,2026-12-09 14:09:30-06,2015-01-01,2029-01-01,4.2
 USPRIV,"All Employees, Total Private",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:37-06,1990-01-01,2026-11-01,135892.0
 USREC,NBER based Recession Indicators for the United States from the Period following the Peak through the Trough,+1 or 0,Monthly,Not Seasonally Adjusted,2026-12-01 18:02:58-06,1854-12-01,2026-11-01,0.0
 UTCCLAIMS,Continued Claims (Insured Unemployment) in Utah,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:39:04-06,1990-01-06,2026-11-21,11925.0
