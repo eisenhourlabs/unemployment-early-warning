@@ -189,10 +189,10 @@ LNS13026638,FRED,1,monthly,1994-01-01,2026-11-01,39,70,0,,-0.51,,ok,,OK
 LNS13023653,FRED,1,monthly,1967-01-01,2026-11-01,39,70,0,,-0.19,,ok,,OK
 LNS12032194,FRED,2,monthly,1955-05-01,2026-11-01,39,70,0,,-1.53,,ok,,OK
 DRTSCILM,FRED,2,quarterly,1990-04-01,2026-10-01,70,130,0,,,,ok,,OK
-DOL:national_weekly_eta539.csv:ic_nsa,DOL,1,weekly,1971-01-02,2026-11-07,33,42,0,,2.14,,ok,,OK
-DOL:national_weekly_eta539.csv:ic_sa,DOL,1,weekly,1971-01-02,2026-11-07,33,42,0,,1.24,,ok,,OK
-DOL:national_weekly_eta539.csv:cc_nsa,DOL,1,weekly,1971-01-02,2026-11-07,33,42,0,,1.78,,ok,,OK
-DOL:national_weekly_eta539.csv:cc_sa,DOL,1,weekly,1971-01-02,2026-11-07,33,42,0,,4.26,,ok,,OK
+DOL:national_weekly_eta539.csv:ic_nsa,DOL,1,weekly,1971-01-02,2026-11-14,26,42,0,,-0.61,,ok,,OK
+DOL:national_weekly_eta539.csv:ic_sa,DOL,1,weekly,1971-01-02,2026-11-14,26,42,0,,0.0,,ok,,OK
+DOL:national_weekly_eta539.csv:cc_nsa,DOL,1,weekly,1971-01-02,2026-11-14,26,42,0,,-0.04,,ok,,OK
+DOL:national_weekly_eta539.csv:cc_sa,DOL,1,weekly,1971-01-02,2026-11-14,26,42,0,,-4.38,,ok,,OK
 DOL:national_weekly.csv:ic_sa,DOL,1,weekly,1971-01-02,2026-11-28,12,14,0,,-1.12,,ok,,OK
 DOL:national_weekly.csv:cc_sa,DOL,1,weekly,1971-01-02,2026-11-21,19,21,0,,1.94,,ok,,OK
 DOL:claims_rates_weekly.csv:ic_rate_sa,DOL,1,weekly,1971-01-02,2026-11-28,12,14,0,,-1.12,,n/a,,OK
