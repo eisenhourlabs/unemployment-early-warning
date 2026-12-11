@@ -1,5 +1,5 @@
 release,next_date,following_date,detail,time_et,schedule_source,source_url
-Weekly jobless claims,2026-12-10,2026-12-17,Unemployment Insurance Weekly Claims Report,8:30 am,FRED release schedule,https://fred.stlouisfed.org/releases/calendar?rid=180
+Weekly jobless claims,2026-12-17,2026-12-24,Unemployment Insurance Weekly Claims Report,8:30 am,FRED release schedule,https://fred.stlouisfed.org/releases/calendar?rid=180
 "Jobs report (unemployment rate, payrolls)",,,Employment Situation,8:30 am,FRED release schedule,https://fred.stlouisfed.org/releases/calendar?rid=50
 "JOLTS (job openings, hires, layoffs)",,,Job Openings and Labor Turnover Survey,10:00 am,FRED release schedule,https://fred.stlouisfed.org/releases/calendar?rid=192
 Chicago Fed Labor Market Indicators,2026-12-30,2027-01-07,December 2026 advance,8:30 am,Chicago Fed release schedule,https://www.chicagofed.org/research/data/chicago-fed-labor-market-indicators/release-schedule

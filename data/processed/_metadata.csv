@@ -16,9 +16,9 @@ AZUR,Unemployment Rate in Arizona,Percent,Monthly,Seasonally Adjusted,2026-11-20
 CACCLAIMS,Continued Claims (Insured Unemployment) in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:49-06,1990-01-06,2026-11-21,288719.0
 CAICLAIMS,Initial Claims in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:55-06,1990-01-06,2026-11-28,34759.0
 CAUR,Unemployment Rate in California,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:38:47-06,1990-01-01,2026-10-01,5.0
-CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:31-06,1967-01-28,2026-11-21,1725250.0
-CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-03 09:07:31-06,1990-01-06,2026-11-21,1505466.0
-CCSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:30-06,1967-01-07,2026-11-21,1730000.0
+CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:33-06,1967-01-28,2026-11-28,1712750.0
+CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-10 07:34:33-06,1990-01-06,2026-11-28,1758676.0
+CCSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:32-06,1967-01-07,2026-11-28,1661000.0
 CFLMICONTRIBUTIONHIRINGRATEUWADVANCE,CFLMI Real-Time Hiring Contribution (Advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,0.012
 CFLMICONTRIBUTIONHIRINGRATEUWFINAL,CFLMI Real-Time Hiring Contribution (Final),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,-0.023
 CFLMICONTRIBUTIONLAYOFFSOTHERSEPSADVANCE,CFLMI Real-Time Layoffs Contribution (Advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,0.003
@@ -82,9 +82,9 @@ HIUR,Unemployment Rate in Hawaii,Percent,Monthly,Seasonally Adjusted,2026-11-20 
 IACCLAIMS,Continued Claims (Insured Unemployment) in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:40-06,1990-01-06,2026-11-21,6423.0
 IAICLAIMS,Initial Claims in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:49-06,1990-01-06,2026-11-28,2027.0
 IAUR,Unemployment Rate in Iowa,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:25-06,1990-01-01,2026-10-01,3.3
-IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:30-06,1967-01-28,2026-11-28,194000.0
-ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-03 09:07:30-06,1990-01-06,2026-11-28,182427.0
-ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:29-06,1967-01-07,2026-11-28,181000.0
+IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:32-06,1967-01-28,2026-12-05,191750.0
+ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-10 07:34:33-06,1990-01-06,2026-12-05,264267.0
+ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:33-06,1967-01-07,2026-12-05,193000.0
 IDCCLAIMS,Continued Claims (Insured Unemployment) in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:40-06,1990-01-06,2026-11-21,5762.0
 IDICLAIMS,Initial Claims in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:54-06,1990-01-06,2026-11-28,1406.0
 IDUR,Unemployment Rate in Idaho,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:31-06,1990-01-01,2026-10-01,3.7
@@ -94,8 +94,8 @@ ILUR,Unemployment Rate in Illinois,Percent,Monthly,Seasonally Adjusted,2026-11-2
 INCCLAIMS,Continued Claims (Insured Unemployment) in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:39:04-06,1990-01-06,2026-11-21,16482.0
 INICLAIMS,Initial Claims in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:39:17-06,1990-01-06,2026-11-28,1811.0
 INUR,Unemployment Rate in Indiana,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:57-06,1990-01-01,2026-10-01,3.4
-IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-03 09:07:30-06,1990-01-06,2026-11-21,1.0
-IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-03 09:07:29-06,1990-01-06,2026-11-21,1.1
+IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-10 07:34:32-06,1990-01-06,2026-11-28,1.1
+IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:32-06,1990-01-06,2026-11-28,1.1
 JTSHIR,Hires: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:10:54-06,2000-12-01,2026-10-01,3.4
 JTSJOL,Job Openings: Total Nonfarm,Level in Thousands,Monthly,Seasonally Adjusted,2026-12-01 09:10:42-06,2000-12-01,2026-10-01,7739.0
 JTSLDR,Layoffs and Discharges: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:11:06-06,2000-12-01,2026-10-01,1.0
@@ -187,7 +187,7 @@ SCUR,Unemployment Rate in South Carolina,Percent,Monthly,Seasonally Adjusted,202
 SDCCLAIMS,Continued Claims (Insured Unemployment) in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:44-06,1990-01-06,2026-11-21,1342.0
 SDICLAIMS,Initial Claims in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:54-06,1990-01-06,2026-11-28,268.0
 SDUR,Unemployment Rate in South Dakota,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:49:39-06,1990-01-01,2026-10-01,2.0
-T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-09 16:02:42-06,1990-01-01,2026-12-09,0.54
+T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-10 16:02:39-06,1990-01-01,2026-12-10,0.57
 TEMPHELPS,"All Employees, Temporary Help Services",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:17-06,1990-01-01,2026-11-01,2510.1
 TNCCLAIMS,Continued Claims (Insured Unemployment) in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:40-06,1990-01-06,2026-11-21,12198.0
 TNICLAIMS,Initial Claims in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-04 07:38:57-06,1990-01-06,2026-11-28,2273.0
