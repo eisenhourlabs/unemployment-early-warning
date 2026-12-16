@@ -146,8 +146,8 @@ NDUR,Unemployment Rate in North Dakota,Percent,Monthly,Seasonally Adjusted,2026-
 NECCLAIMS,Continued Claims (Insured Unemployment) in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:19-06,1990-01-06,2026-11-28,4505.0
 NEICLAIMS,Initial Claims in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:18-06,1990-01-06,2026-12-05,901.0
 NEUR,Unemployment Rate in Nebraska,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:47:45-06,1990-01-01,2026-10-01,2.8
-NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-09 09:58:28-06,1990-01-05,2026-12-04,-0.422
-NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-09 09:57:33-06,1990-01-05,2026-12-04,0.007
+NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-16 07:35:43-06,1990-01-05,2026-12-11,-0.433
+NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-16 07:36:28-06,1990-01-05,2026-12-11,0.008
 NHCCLAIMS,Continued Claims (Insured Unemployment) in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:36-06,1990-01-06,2026-11-28,3455.0
 NHICLAIMS,Initial Claims in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:34-06,1990-01-06,2026-12-05,502.0
 NHUR,Unemployment Rate in New Hampshire,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:47:45-06,1990-01-01,2026-10-01,2.5
