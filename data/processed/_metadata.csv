@@ -16,9 +16,9 @@ AZUR,Unemployment Rate in Arizona,Percent,Monthly,Seasonally Adjusted,2026-11-20
 CACCLAIMS,Continued Claims (Insured Unemployment) in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:59-06,1990-01-06,2026-11-28,379881.0
 CAICLAIMS,Initial Claims in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:03-06,1990-01-06,2026-12-05,50590.0
 CAUR,Unemployment Rate in California,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:38:47-06,1990-01-01,2026-10-01,5.0
-CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:33-06,1967-01-28,2026-11-28,1712750.0
-CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-10 07:34:33-06,1990-01-06,2026-11-28,1758676.0
-CCSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:32-06,1967-01-07,2026-11-28,1661000.0
+CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-17 07:34:26-06,1967-01-28,2026-12-05,1683500.0
+CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-17 07:34:28-06,1990-01-06,2026-12-05,1658055.0
+CCSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-17 07:34:25-06,1967-01-07,2026-12-05,1683000.0
 CFLMICONTRIBUTIONHIRINGRATEUWADVANCE,CFLMI Real-Time Hiring Contribution (Advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,0.012
 CFLMICONTRIBUTIONHIRINGRATEUWFINAL,CFLMI Real-Time Hiring Contribution (Final),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,-0.023
 CFLMICONTRIBUTIONLAYOFFSOTHERSEPSADVANCE,CFLMI Real-Time Layoffs Contribution (Advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,0.003
@@ -72,7 +72,7 @@ FLCCLAIMS,Continued Claims (Insured Unemployment) in Florida,Number,"Weekly, End
 FLICLAIMS,Initial Claims in Florida,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:21-06,1990-01-06,2026-12-05,5371.0
 FLUR,Unemployment Rate in Florida,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:44:02-06,1990-01-01,2026-10-01,4.3
 GACCLAIMS,Continued Claims (Insured Unemployment) in Georgia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:30-06,1990-01-06,2026-11-28,25825.0
-GACDFSA066MSFRBPHI,Current General Activity; Diffusion Index for Federal Reserve District 3: Philadelphia,Index,Monthly,Seasonally Adjusted,2026-11-19 07:48:23-06,1990-01-01,2026-11-01,6.3
+GACDFSA066MSFRBPHI,Current General Activity; Diffusion Index for Federal Reserve District 3: Philadelphia,Index,Monthly,Seasonally Adjusted,2026-12-17 07:48:34-06,1990-01-01,2026-12-01,2.3
 GACDISA066MSFRBNY,Current General Business Conditions; Diffusion Index for New York,Index,Monthly,Seasonally Adjusted,2026-12-15 07:33:29-06,2001-07-01,2026-12-01,15.9
 GAICLAIMS,Initial Claims in Georgia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:34-06,1990-01-06,2026-12-05,6456.0
 GAUR,Unemployment Rate in Georgia,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:45:14-06,1990-01-01,2026-10-01,3.3
@@ -82,9 +82,9 @@ HIUR,Unemployment Rate in Hawaii,Percent,Monthly,Seasonally Adjusted,2026-11-20 
 IACCLAIMS,Continued Claims (Insured Unemployment) in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:44-06,1990-01-06,2026-11-28,7599.0
 IAICLAIMS,Initial Claims in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:49-06,1990-01-06,2026-12-05,2839.0
 IAUR,Unemployment Rate in Iowa,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:25-06,1990-01-01,2026-10-01,3.3
-IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:32-06,1967-01-28,2026-12-05,191750.0
-ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-10 07:34:33-06,1990-01-06,2026-12-05,264267.0
-ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:33-06,1967-01-07,2026-12-05,193000.0
+IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-17 07:34:26-06,1967-01-28,2026-12-12,187000.0
+ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-17 07:34:27-06,1990-01-06,2026-12-12,208581.0
+ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-17 07:34:27-06,1967-01-07,2026-12-12,181000.0
 IDCCLAIMS,Continued Claims (Insured Unemployment) in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:56-06,1990-01-06,2026-11-28,7041.0
 IDICLAIMS,Initial Claims in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:55-06,1990-01-06,2026-12-05,1672.0
 IDUR,Unemployment Rate in Idaho,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:31-06,1990-01-01,2026-10-01,3.7
@@ -94,8 +94,8 @@ ILUR,Unemployment Rate in Illinois,Percent,Monthly,Seasonally Adjusted,2026-11-2
 INCCLAIMS,Continued Claims (Insured Unemployment) in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:05-06,1990-01-06,2026-11-28,18820.0
 INICLAIMS,Initial Claims in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:13-06,1990-01-06,2026-12-05,3539.0
 INUR,Unemployment Rate in Indiana,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:43:57-06,1990-01-01,2026-10-01,3.4
-IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-10 07:34:32-06,1990-01-06,2026-11-28,1.1
-IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-10 07:34:32-06,1990-01-06,2026-11-28,1.1
+IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-17 07:34:28-06,1990-01-06,2026-12-05,1.1
+IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-17 07:34:27-06,1990-01-06,2026-12-05,1.1
 JTSHIR,Hires: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:10:54-06,2000-12-01,2026-10-01,3.4
 JTSJOL,Job Openings: Total Nonfarm,Level in Thousands,Monthly,Seasonally Adjusted,2026-12-01 09:10:42-06,2000-12-01,2026-10-01,7739.0
 JTSLDR,Layoffs and Discharges: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:11:06-06,2000-12-01,2026-10-01,1.0
@@ -176,7 +176,7 @@ PACCLAIMS,Continued Claims (Insured Unemployment) in Pennsylvania,Number,"Weekly
 PAICLAIMS,Initial Claims in Pennsylvania,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:40:19-06,1990-01-06,2026-12-05,16422.0
 PAUR,Unemployment Rate in Pennsylvania,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:50:16-06,1990-01-01,2026-10-01,3.5
 PAYEMS,"All Employees, Total Nonfarm",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:38-06,1948-01-01,2026-11-01,159209.0
-PERMIT,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units,Thousands of Units,Monthly,Seasonally Adjusted Annual Rate,2026-11-25 09:03:26-06,1990-01-01,2026-10-01,1297.0
+PERMIT,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units,Thousands of Units,Monthly,Seasonally Adjusted Annual Rate,2026-12-17 07:33:32-06,1990-01-01,2026-11-01,1191.0
 RICCLAIMS,Continued Claims (Insured Unemployment) in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:31-06,1990-01-06,2026-11-28,8856.0
 RIICLAIMS,Initial Claims in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-11 07:39:36-06,1990-01-06,2026-12-05,1004.0
 RIUR,Unemployment Rate in Rhode Island,Percent,Monthly,Seasonally Adjusted,2026-11-20 09:49:17-06,1990-01-01,2026-10-01,3.5
