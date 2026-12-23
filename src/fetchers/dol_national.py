@@ -17,7 +17,8 @@ from datetime import date
 
 import pandas as pd
 
-from dol_common import OUI, NATIONAL_START_DATE, column_names, download, log_fetch, save_latest, update_metadata
+from dol_common import (OUI, NATIONAL_START_DATE, column_names, download, failure_code, log_fetch, may_ask,
+                        save_latest, update_metadata)
 
 SERIES_ID = "DOL_ETA539_NATIONAL"
 REPORT_URL = f"{OUI}/wkclaims/report.asp"
@@ -72,12 +73,14 @@ def fetch() -> pd.DataFrame:
 
 
 def main() -> int:
+    if not may_ask(SERIES_ID):
+        return 0
     try:
         df = fetch()
     except Exception as e:
         print(f"{SERIES_ID}: FAILED: {e}")
         log_fetch(SERIES_ID, f"FAILED: {e}")
-        return 1
+        return failure_code(SERIES_ID)
 
     # Weeks with actual data vs. future weeks that only have seasonal factors.
     has_data = df.ic_nsa.notna() | df.cc_nsa.notna()
@@ -90,7 +93,7 @@ def main() -> int:
         msg = f"FAILED: unexpected content ({len(weekly)} weeks, latest {latest.date()})"
         print(f"{SERIES_ID}: {msg}")
         log_fetch(SERIES_ID, msg)
-        return 1
+        return failure_code(SERIES_ID)
 
     status = save_latest(weekly, "national_weekly_eta539.csv", ["week_ended"], "week_ended",
                          ["ic_sa", "cc_sa", "ic_sf", "cc_sf"], "National weekly claims (ETA 539)")

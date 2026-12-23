@@ -49,6 +49,7 @@ PAUSE_SECONDS = 0.6         # FRED allows ~120 requests/minute; this keeps us we
 # When should a run count as failed (exit code 1, which turns the GitHub run red)?
 CRITICAL_TIER = "1"         # any failure in this tier fails the run
 MAX_FAIL_SHARE = 0.10       # ...or more than this share of all series failing
+MIN_FOR_SHARE = 20          # the share rule needs a list this long (on a release day only a few series are fetched)
 
 
 def load_api_key() -> str:
@@ -146,6 +147,27 @@ def fetch_one(sid: str, key: str, start: str = START_DATE) -> tuple[pd.DataFrame
     return df, info
 
 
+def release_id(sid: str, key: str, known: dict) -> int | str:
+    """The FRED release a series belongs to (refresh_plan.py uses it to see when new data is out). It never changes,
+    so it is asked once and then read from _metadata.csv. Blank if FRED doesn't say: the weekly refresh still works."""
+    if sid in known:
+        return known[sid]
+    try:
+        time.sleep(PAUSE_SECONDS)
+        return int(fred_get("series/release", {"series_id": sid}, key)["releases"][0]["id"])
+    except Exception as e:
+        print(f"  note: no release found for {sid}: {e}")
+        return ""
+
+
+def known_releases() -> dict[str, int]:
+    path = PROCESSED / "_metadata.csv"
+    meta = pd.read_csv(path) if path.exists() else pd.DataFrame()
+    if "release_id" not in meta:
+        return {}
+    return meta.dropna(subset=["release_id"]).set_index("series_id").release_id.astype(int).to_dict()
+
+
 def save(sid: str, df: pd.DataFrame) -> bool:
     """Save the latest copy, and a dated vintage only if something changed. Returns True if changed."""
     PROCESSED.mkdir(parents=True, exist_ok=True)
@@ -167,6 +189,7 @@ def main(only=None):
     tiers = series_to_fetch(only)
     ids = list(tiers)
     starts = history_starts()
+    releases = known_releases()
     print(f"Fetching {len(ids)} FRED series...")
     meta_rows, log_rows = [], []
     run_time = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -175,6 +198,7 @@ def main(only=None):
         try:
             df, info = fetch_one(sid, key, starts.get(sid, START_DATE))
             changed = save(sid, df)
+            info["release_id"] = release_id(sid, key, releases)
             meta_rows.append(info)
             status = "updated" if changed else "no change"
             print(f"  [{i}/{len(ids)}] {sid:<22} {status:<10} latest {info['last_date']} = {info['last_value']}")
@@ -190,6 +214,8 @@ def main(only=None):
     if meta_path.exists() and len(new_meta):
         old_meta = pd.read_csv(meta_path)
         new_meta = pd.concat([old_meta[~old_meta.series_id.isin(new_meta.series_id)], new_meta])
+    if "release_id" in new_meta:
+        new_meta["release_id"] = pd.to_numeric(new_meta.release_id, errors="coerce").astype("Int64")   # whole numbers
     if len(new_meta):
         new_meta.sort_values("series_id").to_csv(meta_path, index=False)
 
@@ -215,7 +241,7 @@ def run_verdict(failed: pd.DataFrame, total: int, tiers: dict) -> int:
     reasons = []
     if critical:
         reasons.append(f"Tier {CRITICAL_TIER} series failed: {', '.join(critical)}")
-    if share > MAX_FAIL_SHARE:
+    if share > MAX_FAIL_SHARE and total >= MIN_FOR_SHARE:
         reasons.append(f"{len(failed)} of {total} series failed ({share:.1%}; limit {MAX_FAIL_SHARE:.0%})")
 
     if reasons:

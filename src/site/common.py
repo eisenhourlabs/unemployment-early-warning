@@ -56,6 +56,25 @@ def fred(series_id: str) -> pd.Series:
     return with_estimates(series_id, s) if series_id in ESTIMATED_FRED else s
 
 
+def dol_note(source: str, what: str = "This chart", log: pd.DataFrame | None = None,
+             now: pd.Timestamp | None = None) -> str | None:
+    """A dated sentence when DOL's website has stopped giving us a file (`source`, e.g. "DOL_AR539"); None normally.
+    Shown once the file has not been updated for 10 days and the last try failed, so one bad day stays silent."""
+    sys.path.insert(0, str(ROOT / "src" / "fetchers"))
+    import refresh_plan as rp
+    log = rp.read_log(ROOT / "data" / "fetch_log.csv") if log is None else log
+    now = pd.Timestamp.now(tz="UTC") if now is None else now
+    tries = log[log.series_id.isin(rp.DOL_SOURCES)].sort_values("run_utc")
+    mine, last = tries[tries.series_id == source], rp.last_success(log, source)
+    if mine.empty or last is None or (now - last).days < 10:
+        return None
+    # After one refusal the other files are not requested that week, so the newest refusal counts for all of them.
+    if not (mine.status.iloc[-1].startswith("FAILED") or rp.is_refusal(tries.status.iloc[-1])):
+        return None
+    return (f"{what}: last updated {fmt_date(last.tz_convert('America/Chicago'))}. The U.S. Department of Labor's website is "
+            "not providing the file to us at the moment. National claims elsewhere on the site are current.")
+
+
 # ---------------------------------------------------------------------------
 # Shutdown fallback (Phase 4 stage 4c): while DOL's weekly release is delayed, the claims charts and tiles show the
 # weeks after the latest official week as estimates from the state filings (src/fetchers/dol_state_fallback.py),

@@ -62,9 +62,11 @@ class NonXmlReply(unittest.TestCase):
     def test_failure_is_logged_and_nothing_is_saved(self):
         with mock.patch.object(dol_national, "log_fetch") as log_fetch, \
                 mock.patch.object(dol_national, "save_latest") as save_latest, \
+                mock.patch.object(dol_national, "may_ask", return_value=True), \
+                mock.patch.object(dol_national, "failure_code", return_value=0), \
                 mock.patch.object(dol_national, "update_metadata") as update_metadata:
             code, _, _ = self.run_with([PLAIN_TEXT] * 3, dol_national.main)
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 0)      # a warning at first; tests/test_refresh_plan.py covers when it fails the run
         self.assertTrue(log_fetch.call_args.args[1].startswith("FAILED: "))
         self.assertIn("Service temporarily unavailable", log_fetch.call_args.args[1])
         save_latest.assert_not_called()

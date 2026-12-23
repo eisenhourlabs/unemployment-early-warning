@@ -8,12 +8,16 @@ to docs/data_revisions.md if any past period changed. A revision never fails the
 
 import csv
 import io
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import refresh_plan  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DOL_DIR = ROOT / "data" / "processed" / "dol"
@@ -31,10 +35,14 @@ START_DATE = "1995-01-01"   # DOL state files start here (decision 2026-11-07)
 NATIONAL_START_DATE = "1971-01-01"
 OUI = "https://oui.doleta.gov/unemploy"
 HEADERS = {"User-Agent": "unemployment-early-warning"}
+REFUSED = (401, 403, 429)     # "you may not" or "too many requests": asking again at once only makes it worse
+# A run fails (red, with an email) only once DOL has given us nothing for this long. Until then the site shows a dated
+# note. The monthly and quarterly files are asked for once a month, so they get longer.
+UNAVAILABLE_DAYS = {"DOL_ETA539_NATIONAL": 21, "DOL_AR539": 21, "DOL_AR5159": 75, "DOL_AR218": 75}
 
 
 def download(url: str, data: dict | None = None, tries: int = 3) -> bytes:
-    """GET (or POST, if `data` is given) a URL and return the body. Retries on network errors."""
+    """GET (or POST, if `data` is given) a URL and return the body. Retries on network errors, never after a refusal."""
     for attempt in range(1, tries + 1):
         try:
             if data is None:
@@ -43,8 +51,9 @@ def download(url: str, data: dict | None = None, tries: int = 3) -> bytes:
                 r = requests.post(url, data=data, headers=HEADERS, timeout=120)
             r.raise_for_status()
             return r.content
-        except requests.RequestException:
-            if attempt == tries:
+        except requests.RequestException as e:
+            refused = e.response is not None and e.response.status_code in REFUSED
+            if refused or attempt == tries:
                 raise
             time.sleep(5 * attempt)
 
@@ -131,6 +140,27 @@ def log_fetch(series_id: str, status: str) -> None:
     run_time = datetime.now(timezone.utc).isoformat(timespec="seconds")
     row = pd.DataFrame([{"run_utc": run_time, "series_id": series_id, "status": status}])
     row.to_csv(FETCH_LOG, mode="a", header=not FETCH_LOG.exists(), index=False)
+
+
+def may_ask(series_id: str) -> bool:
+    """Is it time to ask DOL for this file? (Weekly files: once per Thursday release. See refresh_plan.py.)"""
+    ok, why = refresh_plan.may_ask_dol(refresh_plan.read_log(FETCH_LOG), series_id, datetime.now(timezone.utc))
+    if not ok:
+        print(f"{series_id}: not requested ({why}). Keeping the stored data.")
+    return ok
+
+
+def failure_code(series_id: str) -> int:
+    """Exit code after a failed download: 0 with a warning at first, 1 once DOL has been unavailable for too long."""
+    last = refresh_plan.last_success(refresh_plan.read_log(FETCH_LOG), series_id)
+    days = (datetime.now(timezone.utc) - last).days if last is not None else None
+    limit = UNAVAILABLE_DAYS[series_id]
+    if days is not None and days < limit:
+        print(f"::warning::{series_id}: DOL data not available; last updated {days} days ago (the run fails from "
+              f"{limit} days). The site keeps the stored data and says so.")
+        return 0
+    print(f"::error::{series_id}: no data from DOL for {'any run' if days is None else f'{days} days'}.")
+    return 1
 
 
 def update_metadata(filename: str, description: str, source: str, df: pd.DataFrame, date_col: str) -> None:

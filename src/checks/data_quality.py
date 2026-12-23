@@ -13,7 +13,8 @@ For DOL state files it also reports how many areas reported in the latest period
 the latest period in which every area reported, and a min_areas rule flags a latest period with too few areas.
 It also warns when DOL's published seasonal factors are running out (min_future_weeks rule).
 
-Status per series: FAIL = a Tier 1 series is stale or missing (the only thing that fails the run);
+Status per series: FAIL = a Tier 1 series is missing, or a Tier 1 FRED series is stale (the only things that fail the
+run; a stale DOL file is a WARN here, because the DOL fetchers fail the run themselves once DOL has been away too long);
 WARN = any other flag; OK = no flags. Output: data/processed/series_health.csv (plus a printed summary).
 
 Run:  python src/checks/data_quality.py
@@ -232,7 +233,8 @@ def check(item: dict, rules, log) -> dict:
     if out["last_fetch"] == "FAILED":
         flags.append("last fetch FAILED")
 
-    critical = any(f.startswith(("stale", "no data")) for f in flags) and tier == "1"
+    fatal = ("stale", "no data") if item["source"] == "FRED" else ("no data",)
+    critical = any(f.startswith(fatal) for f in flags) and tier == "1"
     out["status"] = "FAIL" if critical else ("WARN" if flags else "OK")
     out["flags"] = "; ".join(flags)
     return out
