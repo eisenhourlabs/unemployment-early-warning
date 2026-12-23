@@ -363,8 +363,9 @@ def tail_shown() -> dict[int, float]:
 T2_PASSED = True
 
 
-# Duration watch (review WP5 / WP7): the band of continuing claims vs. a year ago (trigger 4's value v).
-# A falling reading shows green with the word "Falling" (Troy's decision 6).
+# Benefit-claims part of the Duration watch (review WP5 / WP7): the band of continuing claims vs. a year ago (trigger 4's value v).
+# A falling reading shows green with the word "Falling" (Troy's decision 6). It is never the overall duration status:
+# that also uses the household survey (status_rules.duration_status).
 def duration_watch(v: float) -> dict:
     """{'word': 'Falling' | 'Steady' | 'Rising' | 'Rising fast', 'colour': green / amber / red} for a value v
     (0.10 = continuing claims' 4-week average 10% above the same average 52 weeks earlier)."""

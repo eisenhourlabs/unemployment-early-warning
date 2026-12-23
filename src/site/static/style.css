@@ -298,7 +298,8 @@ table.state-table { min-width: 1180px; }
 
 /* ---- Review WP7: "Where things stand" panel, tile groups, chart caveats ---- */
 .stand { margin-bottom: 16px; }
-.stand-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.stand-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+@media (max-width: 1099px) { .stand-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 759px) { .stand-cells { grid-template-columns: 1fr; } }
 .stand-cell { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-width: 0; }
 .stand-cell h3 { font-size: 0.9rem; color: var(--text); margin-bottom: 6px; }

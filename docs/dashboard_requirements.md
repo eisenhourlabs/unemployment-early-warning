@@ -29,7 +29,8 @@ The data files keep percent.
 
 ## Overview first screen (added 2026-11-12, review WP7)
 - The Overview opens with "Where things stand": claim frequency (new claims vs. their low of the past year),
-  claim severity (people on benefits vs. a year ago, with the Duration watch word) and the early warning, each with
+  hiring (payrolls, hires rate), claim severity (the household survey's time out of work together with people on
+  benefits vs. a year ago; the overall status is never "Falling") and the early warning, each with
   a status word, the level at which it would turn amber / red, "What it means" and "What to watch".
 - Tiles are grouped by frequency and severity; no Sahm tile. "What changed this week" puts unusual moves first and
   merges ordinary ones into one line.

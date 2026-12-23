@@ -388,7 +388,7 @@ def colour_guide() -> dict | None:
              "of recession"),
             ("New claims amber or red (Job Losses)", "The thing the score warns about has begun",
              "Expect more new unemployment claims within 1 to 3 months"),
-            ("Duration watch amber or red", "Durations have usually lengthened within a year",
+            ("Benefit claims amber or red (Duration watch)", "Durations have usually lengthened within a year",
              "Expect longer claims, peaking a year or more after layoffs peak"),
             ("Confirmation triggers red", "The event has started",
              "The what-if paths on each chart show how 2001 and 2008 unfolded from today's level"),

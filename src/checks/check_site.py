@@ -1034,6 +1034,16 @@ def wp7_expected() -> dict:
     return {"claims": f"{amber_ic:,}", "cont": f"{amber_cc:.2f} million", "sahm": f"{ur3.iloc[-13:-1].min() + 0.30:.2f}%"}
 
 
+def front_page_expected() -> list[str]:
+    """Redesign stage 2: the hiring and time-out-of-work figures, read here straight from the FRED files."""
+    import pandas as pd
+    read = lambda s: pd.read_csv(ROOT / "data" / "processed" / f"{s}.csv").value.dropna()
+    p = read("PAYEMS")
+    last, avg = p.iloc[-1] - p.iloc[-2], (p.iloc[-1] - p.iloc[-4]) / 3
+    return [f"{abs(last) * 1000:,.0f}", f"{abs(round(avg)) * 1000:,.0f} a month", f"{read('JTSHIR').iloc[-1]:.1f}% of jobs",
+            f"{read('UEMPMED').iloc[-1]:.1f} weeks", f"{read('LNS13025703').iloc[-1]:.1f}%"]
+
+
 def check_wp7(browser, base) -> None:
     """Review WP7: the 'Where things stand' panel, tiles, 'What changed', chart caveats and the Outlook cards."""
     import re
@@ -1048,11 +1058,19 @@ def check_wp7(browser, base) -> None:
         cells = page.locator("#card-stand .stand-cell").count()
         watch = page.locator("#card-stand .stand-watch li").count()
         meaning = page.locator("#card-stand .stand-meaning").count()
-        check(cells == 3 and meaning == 1 and 1 <= watch <= 3,
-              f"{width} px: panel has 3 cells ({cells}), a 'What it means' line ({meaning}) and 1-3 watch items ({watch})")
+        check(cells == 4 and meaning == 1 and 1 <= watch <= 3,
+              f"{width} px: panel has 4 cells ({cells}), a 'What it means' line ({meaning}) and 1-3 watch items ({watch})")
         text = page.locator("#card-stand").inner_text()
-        for v in want.values():
+        for v in list(want.values()) + front_page_expected():
             check(v in text, f"{width} px: panel shows the warning level {v}")
+        duration = page.locator("#card-stand .stand-cell").nth(2).locator(".stand-badge").inner_text()
+        check("Falling" not in duration, f"{width} px: the overall Duration status never says 'Falling' ({duration!r})")
+        badges = [b.get_attribute("class") for b in page.locator("#card-stand .stand-badge").all()]
+        check("Nothing here points" not in text or all("signal-green" in b for b in badges),
+              f"{width} px: the all-clear shows only when all four statuses are green")
+        words = len(page.locator("main").inner_text().split())
+        # 1,129 words before redesign stage 2; the count moves a little from week to week with the sentences shown
+        check(words <= 1170, f"{width} px: front page has at most 1,170 words ({words})")
         overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(overflow <= 0, f"{width} px: no horizontal scroll ({overflow} px)")
         box_meaning = page.locator("#card-stand .stand-meaning").bounding_box()
@@ -1065,8 +1083,8 @@ def check_wp7(browser, base) -> None:
                   f"progress bars have role=img and an aria-label {meters}")
             tiles = page.locator(".overview-tiles .tile").all_inner_texts()
             check(len(tiles) == 5, f"Overview: 5 tiles ({len(tiles)})")
-            check(sum("vs. a year ago" in t.split("\n")[0] and re.search(r"Falling|Steady|Rising", t) is not None
-                      for t in tiles) == 1, "Overview: one tile is 'vs. a year ago' with a Duration watch word")
+            check(sum("vs. a year ago" in t.split("\n")[0] and "Benefit claims only" in t for t in tiles) == 1,
+                  "Overview: one tile is 'vs. a year ago', labelled as benefit claims only")
             bad = [t.split("\n")[0] for t in tiles if "percentile since 1967" in t or "Sahm" in t]
             check(not bad, f"Overview: no tile says 'percentile since 1967' or 'Sahm' {bad}")
             labels = page.locator(".tile-group-label").all_inner_texts()
@@ -1074,6 +1092,7 @@ def check_wp7(browser, base) -> None:
                   f"Overview: tile group labels {labels}")
             n_changes = page.locator(".changes li").count()
             check(2 <= n_changes <= 4, f"Overview: 'What changed this week' has 2-4 items ({n_changes})")
+            check("payrolls" in page.locator(".changes").inner_text(), "Overview: 'What changed this week' mentions payrolls")
             cav = page.locator("#card-unemployment-rate .chart-caveat").count()
             check(cav == 1, "Overview: unemployment chart has its caveat")
         else:
@@ -1110,6 +1129,7 @@ def check_wp7(browser, base) -> None:
 
 def check_wp5(browser, base) -> None:
     """Review WP5: Duration watch card, three new Duration charts (data = source file), labour-flows download."""
+    import re
     import pandas as pd
     print("\n=== Review WP5: Duration watch and labour flows ===")
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
@@ -1118,7 +1138,11 @@ def check_wp5(browser, base) -> None:
     card = page.locator("#card-duration-watch")
     check(card.count() == 1 and "Duration watch" in card.inner_text(), "Duration: 'Duration watch' card present")
     badge = card.locator(".signal").inner_text().strip() if card.count() else ""
-    check(any(w in badge for w in ("Falling", "Steady", "Rising")), f"Duration watch: badge with a band word ({badge!r})")
+    check(re.search(r"Lengthening|Shortening|Steady|Claims (steady|rising)", badge) is not None and "Falling" not in badge,
+          f"Duration watch: badge with an overall status word, never 'Falling' ({badge!r})")
+    claims_line = card.locator(".watch-claims").inner_text() if card.count() else ""
+    check(re.match(r"Benefit claims: (Falling|Steady|Rising|Rising fast)\.", claims_line) is not None,
+          f"Duration watch: the tested band is labelled as benefit claims ({claims_line[:40]!r})")
     check("staying on benefits longer" not in page.inner_text("main"), "Duration: never says 'staying on benefits longer'")
     # Review WP8 T2: once the real-time test passed, the card shows the band table (= severity_watch.csv) and its
     # headline uses the wording with fractions; before that, words only and no table
@@ -1133,7 +1157,7 @@ def check_wp5(browser, base) -> None:
             for b in ("falling", "green", "amber", "red")]
     check(([r[1:] for r in rows] == want) if T2_PASSED else not rows,
           f"Duration watch: band table {'matches severity_watch.csv' if T2_PASSED else 'absent'} ({[r[1:] for r in rows]})")
-    head = card.locator(".watch-headline").inner_text() if card.count() else ""
+    head = claims_line
     fractions = ("1 month in 100", "1 time in 6", "more than half the time", "5 times in 6")
     check(any(f in head for f in fractions) == T2_PASSED,
           f"Duration watch: headline {'with' if T2_PASSED else 'without'} fractions ({head!r})")

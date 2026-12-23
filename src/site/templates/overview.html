@@ -29,7 +29,9 @@
       {{- w.text }}</li>
     {%- endfor %}
   </ol>
+  {%- if stand.closing %}
   <p class="stand-small">{{ stand.closing }}</p>
+  {%- endif %}
 </section>
 {%- endif %}
 
@@ -109,8 +111,7 @@
   </div>
   {%- endfor %}
 </div>
-<p class="note">Tiles and percentiles use full history whatever the time setting: the share of all past
-  observations at or below the latest value.</p>
+<p class="note">Percentile: share of all past observations at or below the latest value.</p>
 
 <div class="grid charts-grid">
   {{ chart_card(charts.unemployment) }}
