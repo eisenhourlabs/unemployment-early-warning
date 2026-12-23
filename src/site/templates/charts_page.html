@@ -15,11 +15,12 @@
   </div>
   <p class="score-line"><span class="signal signal-{{ watch.signal.colour }}"><span aria-hidden="true">{{ watch.signal.icon }}</span> {{ watch.signal.label }}</span></p>
   <p class="watch-headline">{{ watch.headline }}</p>
+  <p class="watch-claims"><strong>Benefit claims: {{ watch.claims_word }}.</strong> {{ watch.claims_text }}</p>
   <p class="why">{{ watch.why }}</p>
   {%- if watch.table %}
   <div class="table-scroll">
   <table class="model-table compact">
-    <thead><tr><th>Continuing claims vs. a year ago</th><th class="num">Months since 1968</th><th class="num">Long-term share up 3+ points within a year</th><th class="num">Median weeks up 1.5+ within a year</th></tr></thead>
+    <thead><tr><th>Benefit claims only: continuing claims vs. a year ago</th><th class="num">Months since 1968</th><th class="num">Long-term share up 3+ points within a year</th><th class="num">Median weeks up 1.5+ within a year</th></tr></thead>
     <tbody>
       {%- for r in watch.table %}
       <tr{% if r.current %} class="current"{% endif %}><td>{{ r.band }}</td><td class="num">{{ r.months }}</td><td class="num">{{ r.lt }}</td><td class="num">{{ r.median }}</td></tr>

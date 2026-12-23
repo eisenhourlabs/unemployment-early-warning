@@ -127,6 +127,7 @@ pushing into `main`.
 | `src/site/build_site.py` | Builds the "Unemployment Watch" website (Plotly + Jinja2) into `site/`: shared frame, renders each page |
 | `src/site/common.py` | Shared site pieces: data reading, formats, statistics, recession shading, chart builders |
 | `src/site/overview.py`, `outlook.py`, `job_losses.py`, `duration.py`, `leading.py` | One module per page: its charts, tiles, tables and text (Overview opens with `stand_panel`, "Where things stand", review WP7; Outlook = early-warning score in full, with "Three things to know" and "How to use the colours"; Leading table sorted by "Reading vs. history", `risk_pct`, review WP6) |
+| `src/site/status_rules.py` | Fixed rules for the Hiring and Duration status words (front page, Duration page, replay); thresholds and reasons in decisions.md 2026-12-23 |
 | `src/site/states.py` | States page (Phase 4b): diffusion chart, weighted-vs-national charts (Weighted view only, no download), and `site/assets/states.json` (per-state history for the map, tiles, table); browser side in `static/states.js`, map outline `static/usa_110m.json` |
 | `src/site/about.py` | About page: definitions, sources (from the catalog), updates, revisions, method notes, model card (from the model files), disclaimer |
 | `src/site/downloads.py` | Data & Downloads page: writes every CSV / XLSX and bundle under `site/data/` (public licences only) |
@@ -161,6 +162,7 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   `.venv/bin/python src/model/forecast_regimes.py`; T2 `.venv/bin/python src/model/severity_watch_realtime.py`; T3
   `.venv/bin/python src/model/forecast.py --from 1985 --option ipnoise` then `.venv/bin/python src/model/in_progress_noise_test.py`;
   T4 `.venv/bin/python src/model/material_target.py`
+- Replay of the front page status rules over past downturns: `.venv/bin/python src/model/front_page_replay.py`
 - Real-time event state check: `.venv/bin/python src/model/realtime_events.py`; live scorecard (refresh, after live.py): `.venv/bin/python src/model/live_scorecard.py`
 - Preview the 'deterioration under way' banner: `UW_PREVIEW_EVENT=2026-09 .venv/bin/python src/site/build_site.py` (the setting applies to that command only)
 - After refreshing the private branch counts: `.venv/bin/python src/transforms/make_state_weights.py`
@@ -453,8 +455,13 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   (tests/test_release_calendar.py; 115 unit tests OK, browser check 1,185 pass).
 - 2026-12-23: redesign plan approved (decisions.md, same date), built in stages, one pull request each: 1 refresh fixes,
   2 quick corrections, 3 new data, 4 Summary page, 5 FP&A tools, 6 new pages, 7 reader test. Stage 1 built on branch
-  claude/refresh-by-release (NOT merged). After the merge Troy pastes the new `refresh-data.yml` on the GitHub website.
-- Watch: DOL refuses our downloads (403) since Dec 16; the Thursday run fails again from Jan 7 if nothing has arrived by then.
+  claude/refresh-by-release, merged 2026-12-23 (PR #18, and the new `refresh-data.yml` in PR #19); the manual test run
+  passed. Not yet seen working: the first scheduled Thursday run (Dec 24) and the first "only what's new" weekday check.
+- 2026-12-23: redesign stage 2 (quick corrections) built on branch claude/front-page-corrections (NOT merged): Hiring cell,
+  Duration status that also uses the household survey, no all-clear while hiring is weak or time out of work lengthens
+  (rules `src/site/status_rules.py`, replay `src/model/front_page_replay.py`, decisions.md same date). Next: stage 3.
+- Watch: DOL refuses our downloads (403) since Dec 16, but its data page opens in Troy's normal browser (2026-12-23), so
+  automated requests are being blocked, not the connection; the Thursday run fails again from Jan 7 if nothing has arrived by then.
   If three Thursdays pass without success, bring Troy the options. FRED has state claims and covered employment, but no
   source was found for exhaustion or benefit duration.
 - Watch: on Dec 4 FRED listed no jobs report date after Dec 4 and no further JOLTS date (cause not checked; check the

@@ -1,5 +1,5 @@
 """
-Overview page ("Where are we this week?"): five tiles, "What changed this week", and three charts.
+Overview page ("Where are we this week?"): the status panel, five tiles, "What changed this week", and three charts.
 Called by build_site.py.
 """
 
@@ -13,7 +13,8 @@ import plotly.graph_objects as go
 from common import (ACCENT, GREYS, MODEL, PROVISIONAL_FAN, WHATIF_FOOTER, event_banner, fan_is_provisional, add_colour_band, add_fan, add_whatif, whatif_table, asof_line, with_outlook, base_layout, card, claims_weekly, dates, duration_watch, model_csv,
                     model_output, pre_recession_averages, fmt_change, fmt_claims, fmt_date, fmt_month, fred,
                     fred_metadata, is_estimate, is_preliminary, last_time_as_extreme, line_chart, ordinal, percentile_text, plain,
-                    prelim_label, signal, streak, value_on_or_before, vs_month, weekly_claims_chart, T2_PASSED)
+                    prelim_label, signal, streak, value_on_or_before, vs_month, weekly_claims_chart)
+from status_rules import duration_status, hiring_status, survey_status
 
 # How far back a value must last have been matched before a sentence says "the highest since ..."
 HIGHEST_SINCE_MIN_WEEKS = 13
@@ -139,27 +140,19 @@ MEANING = {
                     "followed by a claims jump or unemployment rise within six months. Watch the weekly claims figures."),
     "all_green": "Nothing here points to more claims or longer claims in the months ahead. Routine weekly monitoring.",
 }
+# Hiring and time out of work (redesign stage 2): used alone, or after the claims and score sentences above.
+MEANING_JOBS = {
+    ("Slow", True): "Hiring is slow and people out of work are taking longer to find jobs, so new claims may last longer.",
+    ("Slow", False): "Hiring is slow, so people who lose a job may take longer to find another.",
+    ("Shrinking", True): "Payrolls are shrinking and people out of work are taking longer to find jobs: expect longer "
+                         "claims, and more of them if this continues.",
+    ("Shrinking", False): "Payrolls are shrinking. If this continues, expect more claims and longer ones.",
+    ("Solid", True): "People out of work are taking longer to find jobs, so new claims may last longer.",
+}
 
-# Small line under the Duration cell (review WP7). With fractions once WP8 test T2 passed (common.T2_PASSED); the
-# bracketed words-only wording otherwise.
-DURATION_SMALL_FRACTIONS = {
-    "falling": "From here, durations have almost never lengthened within a year. Would turn amber at about {amber} "
-               "million (10% above a year ago).",
-    "green": "From here, durations have lengthened within a year about 1 time in 6. Amber at about {amber} million.",
-    "amber": "From here, long-term unemployment has risen sharply within a year more than half the time. Red at about "
-             "{red} million.",
-    "red": "From here, long-term unemployment has risen sharply within a year about 5 times in 6, and durations kept "
-           "rising for one to two years after layoffs peaked.",
-}
-DURATION_SMALL_WORDS = {
-    "falling": "From here, durations have almost never lengthened within a year. Would turn amber at about {amber} "
-               "million (10% above a year ago).",
-    "green": "From here, durations have lengthened within a year occasionally. Amber at about {amber} million.",
-    "amber": "From here, long-term unemployment has usually risen sharply within a year. Red at about {red} million.",
-    "red": "From here, long-term unemployment has risen sharply within a year in most cases, and durations kept "
-           "rising for one to two years after layoffs peaked.",
-}
-DURATION_SMALL = DURATION_SMALL_FRACTIONS if T2_PASSED else DURATION_SMALL_WORDS
+JOBS_SERIES = ("PAYEMS", "JTSHIR", "UEMPMED", "LNS13025703")      # payrolls, hires rate, median weeks, 27+ week share
+
+
 WORST = {"green": 0, "amber": 1, "red": 2}
 
 
@@ -176,6 +169,45 @@ def claims_status(v: float) -> dict:
     return {"word": "Low" if v < 0.05 else "Normal", "colour": "green"}
 
 
+def jobs_data(jobs: dict | None = None) -> dict:
+    """The four monthly series behind the Hiring and Duration statuses (jobs: made-up series, for tests)."""
+    return jobs if jobs is not None else {k: fred(k) for k in JOBS_SERIES}
+
+
+def latest_vs_year_ago(s: pd.Series, fmt: str) -> str:
+    """'12.2 weeks (9.8 a year ago)'; without the bracket when that month was not collected."""
+    then = s.get(s.index[-1] - pd.DateOffset(years=1))
+    return fmt.format(s.iloc[-1]) + (f" ({fmt.format(then).removesuffix(' weeks')} a year ago)" if then is not None and pd.notna(then) else "")
+
+
+def job_moves(x: float) -> str:
+    """'fell 6,000' / 'rose 144,000' for a monthly payroll change in thousands."""
+    return "were unchanged" if round(x) == 0 else f"{'rose' if x > 0 else 'fell'} {fmt_claims(abs(x) * 1000)}"
+
+
+def hiring_cell(h: dict) -> dict:
+    avg = round(h["avg3"]) * 1000
+    return {"heading": "Hiring", "sub": "how easily people find work", "colour": h["colour"], "badge": h["word"],
+            "main": f"Payrolls {'grew' if avg >= 0 else 'shrank'} {fmt_claims(abs(avg))} a month on average over three "
+                    f"months{' but' if (avg >= 0) != (h['last'] >= 0) else ' and'} {job_moves(h['last'])} in "
+                    f"{h['month']:%B}.",
+            "small": f"Hires rate: {h['hires']:.1f}% of jobs in {h['hires_month']:%B}.",
+            "link": ("job-losses.html#card-payrolls", "Payrolls →")}
+
+
+def duration_sentence(v_cc: float, survey: dict | None) -> str:
+    """Benefit claims and the household survey in one sentence; when they disagree it says so."""
+    fewer = v_cc < 0
+    if survey is None:
+        return f"{'Fewer' if fewer else 'More'} people are on benefits than a year ago. No recent household survey."
+    if survey["colour"] != "green":
+        return ("Fewer people are on benefits, but those out of work are taking longer to find jobs." if fewer else
+                "More people are on benefits than a year ago, and those out of work are taking longer to find jobs.")
+    time = {"Shortening": "shorter than", "Steady": "little changed from"}[survey["word"]]
+    joint = "and" if fewer else "but"
+    return f"{'Fewer' if fewer else 'More'} people are on benefits, {joint} time out of work is {time} a year ago."
+
+
 def trigger_value(live: dict, tid: str) -> float:
     row = next((r for r in live["triggers"]["rows"] if r["id"] == tid), None)
     return 0.0 if row is None or row.get("value") is None else float(row["value"])
@@ -190,7 +222,7 @@ def event_under_way(live: dict) -> tuple[bool, str | None]:
 def stand_numbers(live: dict, claims: pd.DataFrame, ur: pd.Series) -> dict:
     """The levels the panel quotes, from the same data the triggers used (cut at the live run's claims weeks):
     A = initial claims 4-week average, L = its lowest over the previous 52 weeks (current week excluded, as in
-    src/model/triggers.py claims_vs_low_of), s = usual weekly move of A, C / C52 = continuing claims 4-week average
+    src/model/triggers.py claims_vs_low_of), C / C52 = continuing claims 4-week average
     now and 52 weeks earlier, ur3 / ur_low = the unemployment rate's 3-month average and its lowest over the
     previous 12 months."""
     i = live["inputs"]
@@ -201,14 +233,13 @@ def stand_numbers(live: dict, claims: pd.DataFrame, ur: pd.Series) -> dict:
     ur = ur[ur.index <= pd.Timestamp(i["unemployment_month"])]
     ur3 = ur.rolling(3).mean().dropna()
     return {"A": float(ic4.iloc[-1]), "L": float(ic4.iloc[-53:-1].min()),
-            "s": float(ic4.diff().iloc[-104:].std()),
             "C": float(cc4.iloc[-1]), "C52": float(cc4.get(cc4.index[-1] - pd.Timedelta(weeks=52), float("nan"))),
             "cc_week": cc4.index[-1],
             "ur3": float(ur3.iloc[-1]), "ur_low": float(ur3.iloc[-13:-1].min())}
 
 
 def watch_list(live: dict, n: dict, v_sahm: float, v_ic: float, v_cc: float) -> tuple[list[dict], str]:
-    """'What to watch': at most three items, then the closing small line."""
+    """'What to watch': at most three items, then a small line naming any measure past its warning level."""
     items = []
     s = live["score"]
     up = [c for c in s.get("contributions", []) if c.get("contribution", 0) > 0]
@@ -220,17 +251,14 @@ def watch_list(live: dict, n: dict, v_sahm: float, v_ic: float, v_cc: float) -> 
         if sentence:
             items.append({"bold": name, "text": f" {verb} the main input pushing risk up: "
                                                 f"{sentence[0].lower() + sentence[1:]}.", "meter": None})
-    usual = max(1000, round_to(n["s"], 1000))
     sahm_amber = n["ur_low"] + SAHM_AMBER
     measures = [
         ("Unemployment rate, 3-month average", max(v_sahm / SAHM_AMBER, 0),
          f"{n['ur3']:.2f}%", f"Amber at {sahm_amber:.2f}%"
-         + (f", which would take about three monthly readings near {n['ur_low'] + 0.4:.1f}%" if v_sahm <= 0 else "")
          + "."),
         ("New claims, 4-week average", max(v_ic / CLAIMS_AMBER, 0),
          fmt_claims(round_to(n["A"], 250)),
-         f"Amber at about {fmt_claims(round_to((1 + CLAIMS_AMBER) * n['L'], 500))}. "
-         f"A normal week moves the average by about {fmt_claims(usual)}."),
+         f"Amber at about {fmt_claims(round_to((1 + CLAIMS_AMBER) * n['L'], 500))}."),
         ("People on benefits, 4-week average", max(v_cc / CONT_AMBER, 0),
          f"{n['C'] / 1e6:.2f} million", f"Amber at about {(1 + CONT_AMBER) * n['C52'] / 1e6:.2f} million."),
     ]
@@ -242,25 +270,20 @@ def watch_list(live: dict, n: dict, v_sahm: float, v_ic: float, v_cc: float) -> 
         filled = min(p, 1)
         items.append({"bold": f"{name}: {level}.", "text": " " + after, "meter": round(filled * 100),
                       "label": f"{round(filled * 100)}% of the way to amber"})
-    ps = [m[1] for m in measures]
-    closing = ""
-    if all(p < 0.5 for p in ps):
-        closing = "No measure is more than half-way to a warning level. "
     past = [m[0] for m in measures if m[1] >= 1]
-    if past:
-        closing = " ".join(f"{name} is past its warning level." for name in past) + " "
-    closing += ("Levels are worked out from this week's data and move as the past year's low and the year-ago "
-                "figure move.")
+    closing = " ".join(f"{name} is past its warning level." for name in past)
     return items, closing
 
 
-def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = None) -> dict | None:
+def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = None,
+                jobs: dict | None = None) -> dict | None:
     """Everything the 'Where things stand' panel shows (None when there is no model output: no panel)."""
     if live is None:
         return None
     n = stand_numbers(live, claims, fred("UNRATE") if ur is None else ur)
     v_sahm, v_ic, v_cc = (trigger_value(live, t) for t in ("sahm", "claims_vs_low", "cont_claims_yoy"))
     on, since = event_under_way(live)
+    jobs = jobs_data(jobs)
 
     # Cell 1: new job losses (frequency)
     st1 = claims_status(v_ic)
@@ -275,17 +298,21 @@ def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = 
         elif st1["colour"] == "red":
             main1 += (" A claims jump of this size is what the early-warning score warns about; it is now under way.")
     amber1, red1 = (fmt_claims(round_to((1 + t) * n["L"], 500)) for t in (CLAIMS_AMBER, CLAIMS_RED))
-    small1 = {"green": f"Would turn amber at about {amber1} a week (15% above the past year's low) and red at about "
-                       f"{red1}.",
+    small1 = {"green": f"Amber at about {amber1} a week, red at about {red1}.",
               "amber": f"Red at about {red1} a week.", "red": ""}[st1["colour"]]
 
     # Cell 2: duration (severity)
     dw = duration_watch(v_cc)
-    y = round(abs(v_cc) * 100)
-    main2 = (f"{n['C'] / 1e6:.2f} million people are on benefits, {y}% {'fewer' if v_cc < 0 else 'more'} than a "
-             "year ago.")
-    small2 = DURATION_SMALL[dw["band"]].format(amber=f"{(1 + CONT_AMBER) * n['C52'] / 1e6:.2f}",
-                                               red=f"{(1 + CONT_RED) * n['C52'] / 1e6:.2f}")
+    survey = survey_status(jobs["UEMPMED"], jobs["LNS13025703"], live["asof"])
+    ds = duration_status(dw["colour"], survey)
+    level, bar = ("red", CONT_RED) if dw["colour"] == "amber" else ("amber", CONT_AMBER)
+    small2 = "" if survey is None else (
+        f"Median time out of work: {latest_vs_year_ago(jobs['UEMPMED'], '{:.1f} weeks')}. Out 27+ weeks: "
+        f"{latest_vs_year_ago(jobs['LNS13025703'], '{:.1f}%')}. ")
+    small2 += (f"Benefit claims are {round(abs(v_cc) * 100)}% above a year ago." if dw["colour"] == "red" else
+               f"Benefit claims turn {level} at {(1 + bar) * n['C52'] / 1e6:.2f} million.")
+
+    hs = hiring_status(jobs["PAYEMS"], jobs["JTSHIR"])
 
     # Cell 3: next 6 to 12 months (early warning)
     s = live["score"]
@@ -302,8 +329,9 @@ def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = 
     cells = [
         {"heading": "New job losses", "sub": "how often claims start", "colour": st1["colour"],
          "badge": st1["word"], "main": main1, "small": small1, "link": ("job-losses.html", "Job Losses →")},
-        {"heading": "Duration", "sub": "how long claims last", "colour": dw["colour"], "badge": dw["word"],
-         "main": main2, "small": small2, "link": ("duration.html", "Duration →")},
+        hiring_cell(hs),
+        {"heading": "Duration", "sub": "how long claims last", "colour": ds["colour"], "badge": ds["word"],
+         "main": duration_sentence(v_cc, survey), "small": small2, "link": ("duration.html", "Duration →")},
         {"heading": "Next 6 to 12 months", "sub": "early warning", "colour": s["colour"],
          "badge": f"{signal(s['colour'])['label']} · {d6['text']}", "main": main3, "small": small3,
          "link": ("outlook.html", "Outlook →")},
@@ -311,7 +339,8 @@ def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = 
     for c in cells:
         c["icon"] = signal(c["colour"])["icon"]
 
-    # "What it means": frequency and severity rows first; otherwise the score rows; otherwise all green
+    # "What it means": claims rows first, otherwise the score rows; then hiring and time out of work. The all-clear
+    # needs new claims, hiring, duration and the score all green (rules: docs/decisions.md 2026-12-23).
     parts = []
     if st1["colour"] == "red" or on:
         parts.append(MEANING["freq_red"])
@@ -321,9 +350,15 @@ def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = 
         parts.append(MEANING["sev_red"])
     elif dw["colour"] == "amber":
         parts.append(MEANING["sev_amber"])
+    if not parts and s["colour"] in ("red", "amber"):
+        parts.append(MEANING[f"score_{s['colour']}"])
+    longer = survey is not None and survey["colour"] != "green"
+    if (hs["word"], longer) in MEANING_JOBS:
+        if not parts:
+            parts.append("New claims are low." if st1["word"] == "Low" else "New claims are in their normal range.")
+        parts.append(MEANING_JOBS[(hs["word"], longer)])
     if not parts:
-        parts.append(MEANING["score_red"] if s["colour"] == "red" else
-                     MEANING["score_amber"] if s["colour"] == "amber" else MEANING["all_green"])
+        parts.append(MEANING["all_green"])
     worst = max((c["colour"] for c in cells), key=lambda col: WORST.get(col, 0))
 
     items, closing = watch_list(live, n, v_sahm, v_ic, v_cc)
@@ -538,17 +573,19 @@ def build_tiles(claims: pd.DataFrame, live: dict | None = None) -> list[dict]:
                              w.index[0].year, prelim_label(w["source_initial"].iloc[-1])
                              if is_preliminary(w["source_initial"].iloc[-1]) else "", is_rate=True))
 
-    # 4. People on benefits vs. a year ago (trigger 4's value) with the Duration watch word and colour
+    # 4. People on benefits vs. a year ago (trigger 4's value) with the overall duration status
     c4 = claims.dropna(subset=["cc_sa_4wk"]).set_index("week_ended")["cc_sa_4wk"]
     if live is not None:
         v = trigger_value(live, "cont_claims_yoy")
         c4 = c4[c4.index <= pd.Timestamp(live["inputs"]["continuing_claims_week"])]
-        dw = duration_watch(v)
+        jobs = jobs_data()
+        ds = duration_status(duration_watch(v)["colour"],
+                             survey_status(jobs["UEMPMED"], jobs["LNS13025703"], live["asof"]))
         r = round(v * 100)
         tiles.append({"name": "People on benefits vs. a year ago",
                       "value": ("+" if r > 0 else "−" if r < 0 else "") + f"{abs(r)}%",
                       "as_of": f"{c4.iloc[-1] / 1e6:.2f} million, week ending {fmt_date(c4.index[-1])}",
-                      "changes": [], "percentile": f"Duration watch: {dw['word']}", "edge": dw["colour"],
+                      "changes": [], "percentile": f"Benefit claims only. Duration overall: {ds['word']}", "edge": ds["colour"],
                       "group": "Duration (severity)"})
 
     # 5. SA continuing claims rate, 4-week average, percent (DOL, from 1971)
@@ -633,7 +670,7 @@ def previous_run(live: dict | None) -> dict | None:
 
 
 def colour_changes(live: dict | None, prev: dict | None) -> list[str]:
-    """(a) colour changes since the previous live run: score, Duration watch, the Sahm indicator, new claims and
+    """(a) colour changes since the previous live run: score, benefit claims band, the Sahm indicator, new claims and
     continuing claims triggers, and the event flag."""
     if live is None:
         return []
@@ -650,7 +687,7 @@ def colour_changes(live: dict | None, prev: dict | None) -> list[str]:
         now_w = duration_watch(trigger_value(live, "cont_claims_yoy"))["word"]
         then_w = duration_watch(float(old["cont_claims_yoy"]["value"]))["word"]
         if now_w != then_w:
-            out.append(f"Duration watch moved to {now_w} (from {then_w}).")
+            out.append(f"Benefit claims vs. a year ago moved to {now_w} (from {then_w}).")
     for tid, name in TRIGGER_NAMES.items():
         if tid in rows and tid in old and rows[tid]["colour"] != old[tid]["colour"]:
             out.append(f"The confirmation trigger for {name} turned {rows[tid]['colour']} "
@@ -661,6 +698,19 @@ def colour_changes(live: dict | None, prev: dict | None) -> list[str]:
         out.append("A deterioration is now flagged as under way (provisional).")
     elif on_then and not on_now:
         out.append("The provisional flag for a deterioration under way has been lifted.")
+    return out
+
+
+def jobs_status_changes(jobs: dict, today) -> list[str]:
+    """Hiring and time-out-of-work status words that the latest jobs report changed (latest month vs. without it)."""
+    before = {k: s if k == "JTSHIR" else s.iloc[:-1] for k, s in jobs.items()}
+    out = []
+    now, then = (hiring_status(j["PAYEMS"], j["JTSHIR"])["word"] for j in (jobs, before))
+    if now != then:
+        out.append(f"Hiring moved to {now} (from {then}).")
+    now, then = (survey_status(j["UEMPMED"], j["LNS13025703"], today) for j in (jobs, before))
+    if now and then and now["word"] != then["word"]:
+        out.append(f"Time out of work moved to {now['word']} (from {then['word']}).")
     return out
 
 
@@ -675,7 +725,9 @@ def what_changed(claims: pd.DataFrame, built: datetime, live: dict | None = None
     """'What changed this week' (review WP7, Part D), in this order, at most four bullets:
       (a) colour changes since the previous live run; (b) a score move of 5 points or more;
       (c) claims moves larger than usual, in the usual wording plus "(a larger move than usual)";
-      (d) one merged line for the ordinary moves; (e) the unemployment rate, only within 7 days of the jobs report.
+      (d) one merged line for the ordinary moves; (e) always last: the jobs report (unemployment and payrolls) within
+      7 days of its release, otherwise one line saying there is no new one. A Hiring or time-out-of-work status word
+      changed by that report counts as unusual.
     If nothing in (a)-(c) applies, the first bullet is "Nothing unusual this week." The score sentence follows the
     unusual items (it is itself item (b) when the score moved 5 points or more).
     prev / series / ur_news: for tests (default: the archive, the FRED files and FRED's update time)."""
@@ -685,6 +737,12 @@ def what_changed(claims: pd.DataFrame, built: datetime, live: dict | None = None
     if prev is None and series is None:
         prev = previous_run(live)
     unusual = colour_changes(live, prev)
+    if ur_news is None:
+        updated = pd.Timestamp(fred_metadata().loc["UNRATE", "last_updated"]).tz_convert("UTC")
+        ur_news = (pd.Timestamp(built) - updated).days < MONTHLY_NEWS_DAYS
+    jobs = {k: get(k) for k in JOBS_SERIES}
+    if ur_news:
+        unusual += jobs_status_changes(jobs, built.date())
     score_line = score_sentence(live)
     if score_line and live is not None and abs(live["score"]["change_pt"]) >= SCORE_MOVE_PT \
             and not live["score"].get("first_live_run"):
@@ -703,7 +761,7 @@ def what_changed(claims: pd.DataFrame, built: datetime, live: dict | None = None
     if big["ic4"]:
         n = streak(ic4)
         streak_txt = (f", its {ordinal(abs(n))} straight weekly {'rise' if n > 0 else 'decline'}" if abs(n) >= 3 else "")
-        unusual.append(f"The SA initial claims 4-week average, which smooths out weekly noise, {moved(d4)} "
+        unusual.append(f"The SA initial claims 4-week average {moved(d4)} "
                        f"{fmt_claims(abs(d4))} to {fmt_claims(ic4.iloc[-1])}{streak_txt}{larger}")
     if big["cc"]:
         unusual.append(f"SA continuing claims {moved(dc)} {fmt_claims(abs(dc))} to {fmt_claims(cc.iloc[-1])} in the "
@@ -729,16 +787,17 @@ def what_changed(claims: pd.DataFrame, built: datetime, live: dict | None = None
     if pieces:
         out.append("Weekly claims moved within their normal range: " + "; ".join(pieces) + ".")
 
-    # (e) the unemployment rate, only if the jobs report came out in the past 7 days
-    if ur_news is None:
-        updated = pd.Timestamp(fred_metadata().loc["UNRATE", "last_updated"]).tz_convert("UTC")
-        ur_news = (pd.Timestamp(built) - updated).days < MONTHLY_NEWS_DAYS
+    # (e) the jobs report
+    p = hiring_status(jobs["PAYEMS"], jobs["JTSHIR"])
     if ur_news:
         ur = get("UNRATE")
         du = round(ur.iloc[-1] - ur.iloc[-2], 1)
         change = "unchanged" if du == 0 else f"{'up' if du > 0 else 'down'} {abs(du):.1f} point"
-        out.append(f"The unemployment rate was {ur.iloc[-1]:.1f}% in {ur.index[-1]:%B}, {change}.")
-    return out[:4]
+        last = (f"{ur.index[-1]:%B} jobs report: unemployment {ur.iloc[-1]:.1f}%, {change}; payrolls "
+                f"{job_moves(p['last'])}.")
+    else:
+        last = f"No new jobs report this week. Latest ({p['month']:%B}): payrolls {job_moves(p['last'])}."
+    return out[:3] + [last]
 
 
 # ===========================================================================

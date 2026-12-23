@@ -12,7 +12,8 @@ import plotly.graph_objects as go
 from common import (DOL, MODEL, PROCESSED, PROVISIONAL_FAN, WHATIF_FOOTER, fan_is_provisional, add_fan, add_marker, add_whatif, whatif_table, claims_weekly,
                     dol_note, duration_watch, fmt_date, fred, line_chart, line_with_comparison, model_output, signal,
                     weekly_claims_chart, with_outlook, T2_PASSED)
-from overview import cc_rate_chart
+from overview import cc_rate_chart, duration_sentence, jobs_data, latest_vs_year_ago
+from status_rules import duration_status, survey_status
 
 INTRO = ("How long unemployment lasts. State UI continuing claims show it weekly; exhaustion and benefit duration "
          "come monthly and quarterly from DOL's state UI reports; the household survey and JOLTS hiring add the "
@@ -72,13 +73,14 @@ def cc_outlook(c: dict, live: dict) -> dict:
 
 
 # ===========================================================================
-# Duration watch (review WP5, Part C): an early read on claim severity from continuing claims vs. a year ago
+# Duration watch (review WP5, Part C; redesign stage 2): the household survey's time out of work together with the
+# tested early read from continuing claims vs. a year ago. The bands and their test are about benefit claims only.
 # ===========================================================================
 # With fractions and the small table once WP8 test T2 passed (common.T2_PASSED); otherwise the spec's wording in
 # square brackets (no percentages) and no table.
 WATCH_HEADLINE_FRACTIONS = {
-    "falling": "Continuing claims are {x}% below a year ago. In the past, durations have almost never lengthened in "
-               "the following year from here (1 month in 100).",
+    "falling": "Continuing claims are {x}% below a year ago. From here, long-term unemployment has rarely risen sharply "
+               "within a year (1 month in 100).",
     "green": "Continuing claims are {x}% above a year ago. Durations have lengthened within a year about 1 time in 6 "
              "from here.",
     "amber": "Continuing claims are {x}% above a year ago. Long-term unemployment has risen sharply within a year more "
@@ -87,8 +89,8 @@ WATCH_HEADLINE_FRACTIONS = {
            "times in 6 from here, and benefit durations have lengthened for one to two years after layoffs peaked.",
 }
 WATCH_HEADLINE_WORDS = {
-    "falling": "Continuing claims are {x}% below a year ago. In the past, durations have almost never lengthened in "
-               "the following year from here.",
+    "falling": "Continuing claims are {x}% below a year ago. From here, long-term unemployment has rarely risen sharply "
+               "within a year.",
     "green": "Continuing claims are {x}% above a year ago. Durations have occasionally lengthened within a year from "
              "here.",
     "amber": "Continuing claims are {x}% above a year ago. Long-term unemployment has usually risen sharply within a "
@@ -97,9 +99,12 @@ WATCH_HEADLINE_WORDS = {
            "most cases from here, and benefit durations have lengthened for one to two years after layoffs peaked.",
 }
 WATCH_HEADLINE = WATCH_HEADLINE_FRACTIONS if T2_PASSED else WATCH_HEADLINE_WORDS
-WATCH_WHY = ("For involuntary unemployment insurance, this is the early read on claim severity: the official duration "
-             "measures below move 6 to 18 months later.")
-WATCH_FOOTER = ("Rule: 4-week average of SA continuing claims vs. the same weeks a year earlier; amber from +10%, red "
+WATCH_SURVEY_AHEAD = " That record offers little comfort now: the survey measures have already lengthened."
+WATCH_WHY = ("For involuntary unemployment insurance, this is the guide to claim severity. The survey shows how long "
+             "people have been out of work, including those who used up benefits or never had them.")
+WATCH_FOOTER = ("Overall status: the worse of the two parts. Survey rule: 3-month averages vs. a year earlier. "
+                "Lengthening = both measures up, and the median by 0.75 week or the 27+ week share by 1.5 points; "
+                "fast = up 1.5 weeks and 3 points. Benefit-claims rule: 4-week average of SA continuing claims vs. the same weeks a year earlier; amber from +10%, red "
                 "from +20% (the same thresholds as the continuing-claims confirmation trigger on the Outlook page). \u2018Risen sharply\u2019 = "
                 "share of unemployed out of work 27+ weeks up 3 points or more within 12 months; 1968–2026 excluding "
                 "2019–21; today's revised data. Continuing claims rise when more people start claiming as well as "
@@ -118,10 +123,20 @@ def watch_card(live: dict | None) -> dict | None:
         return None
     v = float(row["value"])
     dw = duration_watch(v)
-    out = {"signal": {**signal(dw["colour"]), "label": dw["word"]},
-           "headline": WATCH_HEADLINE[dw["band"]].format(x=round(abs(v) * 100)),
+    jobs = jobs_data()
+    survey = survey_status(jobs["UEMPMED"], jobs["LNS13025703"], live["asof"])
+    ds = duration_status(dw["colour"], survey)
+    headline = duration_sentence(v, survey)
+    claims_text = WATCH_HEADLINE[dw["band"]].format(x=round(abs(v) * 100))
+    if survey is not None:
+        headline += (f" The median is {latest_vs_year_ago(jobs['UEMPMED'], '{:.1f} weeks')}; "
+                     f"{latest_vs_year_ago(jobs['LNS13025703'], '{:.1f}%')} have been out of work 27 weeks or more.")
+        if survey["colour"] != "green" and dw["colour"] == "green":
+            claims_text += WATCH_SURVEY_AHEAD
+    out = {"signal": {**signal(ds["colour"]), "label": ds["word"]},
+           "headline": headline, "claims_word": dw["word"], "claims_text": claims_text,
            "why": WATCH_WHY, "footer": WATCH_FOOTER, "table": None,
-           "asof": f"Continuing claims through the week ending {fmt_date(live['inputs']['continuing_claims_week'])}"}
+           "asof": f"Survey through {jobs['UEMPMED'].index[-1]:%b %Y}; continuing claims through the week ending {fmt_date(live['inputs']['continuing_claims_week'])}"}
     if T2_PASSED:      # the backtest table, once the real-time check (WP8 T2) has passed
         sw = pd.read_csv(MODEL / "severity_watch.csv")
         pick = lambda o, b: sw[(sw.outcome == o) & (sw.band == b)].iloc[0]

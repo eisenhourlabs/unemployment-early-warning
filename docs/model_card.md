@@ -18,8 +18,8 @@ Next re-fit: January 2027 (`.github/workflows/refit-model.yml`, reviewed through
   8 were tied to a recession and 6 were short scares that faded.
 - **It covers new job losses (claim frequency), not how long unemployment lasts (claim severity).** Continued
   claims had a weight of 0 in all 27 re-fits. Severity is followed separately by the Duration watch (continuing
-  claims against a year ago; `docs/model.md` section 9). This is a banded indicator with a tested history, not a
-  probability.
+  claims against a year ago; `docs/model.md` section 9), a banded indicator with a tested history, not a
+  probability. Since 2026-12-23 the site's overall Duration status also uses the household survey's time out of work.
 - **Colours:**
   - green below 20%;
   - amber from 20%, until the score falls below 15%;
