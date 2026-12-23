@@ -146,8 +146,8 @@ NDUR,Unemployment Rate in North Dakota,Percent,Monthly,Seasonally Adjusted,2026-
 NECCLAIMS,Continued Claims (Insured Unemployment) in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:03-06,1990-01-06,2026-12-05,4564.0
 NEICLAIMS,Initial Claims in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:02-06,1990-01-06,2026-12-12,974.0
 NEUR,Unemployment Rate in Nebraska,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:03-06,1990-01-01,2026-11-01,2.8
-NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-16 07:35:43-06,1990-01-05,2026-12-11,-0.433
-NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-16 07:36:28-06,1990-01-05,2026-12-11,0.008
+NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-23 07:37:16-06,1990-01-05,2026-12-18,-0.438
+NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-23 07:37:48-06,1990-01-05,2026-12-18,0.009
 NHCCLAIMS,Continued Claims (Insured Unemployment) in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:26-06,1990-01-06,2026-12-05,3554.0
 NHICLAIMS,Initial Claims in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:26-06,1990-01-06,2026-12-12,437.0
 NHUR,Unemployment Rate in New Hampshire,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:07-06,1990-01-01,2026-11-01,2.3
@@ -176,7 +176,7 @@ PACCLAIMS,Continued Claims (Insured Unemployment) in Pennsylvania,Number,"Weekly
 PAICLAIMS,Initial Claims in Pennsylvania,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:02-06,1990-01-06,2026-12-12,11145.0
 PAUR,Unemployment Rate in Pennsylvania,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:59-06,1990-01-01,2026-11-01,3.4
 PAYEMS,"All Employees, Total Nonfarm",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:38-06,1948-01-01,2026-11-01,159209.0
-PERMIT,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units,Thousands of Units,Monthly,Seasonally Adjusted Annual Rate,2026-12-17 07:33:32-06,1990-01-01,2026-11-01,1191.0
+PERMIT,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units,Thousands of Units,Monthly,Seasonally Adjusted Annual Rate,2026-12-23 09:03:32-06,1990-01-01,2026-11-01,1214.0
 RICCLAIMS,Continued Claims (Insured Unemployment) in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:31-06,1990-01-06,2026-12-05,8682.0
 RIICLAIMS,Initial Claims in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:29-06,1990-01-06,2026-12-12,1064.0
 RIUR,Unemployment Rate in Rhode Island,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:08-06,1990-01-01,2026-11-01,3.4
@@ -187,7 +187,7 @@ SCUR,Unemployment Rate in South Carolina,Percent,Monthly,Seasonally Adjusted,202
 SDCCLAIMS,Continued Claims (Insured Unemployment) in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:37-06,1990-01-06,2026-12-05,1723.0
 SDICLAIMS,Initial Claims in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:39-06,1990-01-06,2026-12-12,396.0
 SDUR,Unemployment Rate in South Dakota,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:55:06-06,1990-01-01,2026-11-01,2.0
-T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-21 16:02:55-06,1990-01-01,2026-12-21,0.57
+T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-22 16:02:31-06,1990-01-01,2026-12-22,0.57
 TEMPHELPS,"All Employees, Temporary Help Services",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:17-06,1990-01-01,2026-11-01,2510.1
 TNCCLAIMS,Continued Claims (Insured Unemployment) in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:43-06,1990-01-06,2026-12-05,12708.0
 TNICLAIMS,Initial Claims in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:44-06,1990-01-06,2026-12-12,4668.0
