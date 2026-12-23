@@ -46,7 +46,10 @@ uncertainty) but NEW to Python, Git, GitHub and VS Code. So:
   company-specific stays in `internal/`.
 - The word "footprint" NEVER appears on site pages, nor weights, ranks or a count of weighted states (O1). The
   site calls it the "Weighted" view. The browser check tests this.
-- Consumer credit stress (Tier 5) and any company data are deferred to a future phase. Don't build them.
+- Company data is deferred to a future phase. Don't build it. Public consumer-credit series (Tier 5) are allowed since
+  2026-12-23 (approved redesign plan).
+- DOL's website (oui.doleta.gov) is asked at most once a week, and never again before the next Thursday after a refusal
+  (`refresh_plan.py`). Never disguise our requests as a browser. Don't run the DOL fetchers just to test.
 - Alerts exist but stay OFF (`ALERTS_ENABLED=false`) unless Troy says otherwise.
 - Add indicators by adding rows to `config/series_catalog.csv`, not by hard-coding series in scripts.
 - Keep data vintages (`data/vintages/`); backtests must use data as it was known at the time.
@@ -100,6 +103,7 @@ pushing into `main`.
 | `config/dol_columns.csv` | DOL coded column names -> plain names, with how each was confirmed (verified / label / inferred / unclear) |
 | `src/fetchers/fred_fetcher.py` | Downloads all active FRED series (incl. per-state series) to `data/processed/` |
 | `src/fetchers/dol_*.py` | DOL pipeline: `dol_national.py` (ETA 539), `dol_state.py` (ar539/ar5159/ar218), `dol_recent_weeks.py` (merged table + preliminary weeks), `dol_common.py` (shared) |
+| `src/fetchers/refresh_plan.py` | Decides what is due: FRED in full once a week after the Thursday claims release, otherwise only series with a new release; when DOL may be asked. Reads `data/fetch_log.csv` |
 | `src/fetchers/wait_for_claims.py` | Thursday run: waits up to 60 min for the claims release on FRED; never fails |
 | `src/fetchers/dol_state_fallback.py` | Shutdown fallback (4c): estimates national claims from ar539 state filings only when DOL's weekly release is overdue -> `data/processed/dol/claims_estimates.csv`; `--simulate-delay N` = PC preview (with `UW_PREVIEW_DELAY=N`) |
 | `src/fetchers/release_calendar.py` | Next release dates (FRED schedules + Chicago Fed schedule page) -> `data/processed/release_calendar.csv`; never fails |
@@ -165,7 +169,7 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 - Build the site: `.venv/bin/python src/site/build_site.py`; preview: `.venv/bin/python -m http.server 8000 --directory site`,
   then open http://localhost:8000 (Ctrl+C stops the server; run the server in Troy's terminal, because one started
   in the sandbox cannot be reached)
-- Check the built site in a browser (build it first): `.venv/bin/python src/checks/check_site.py`. Setup once, in Troy's
+- Check the built site in a browser (build it first): `.venv/bin/python src/checks/check_site.py` (`--part 1/2` and `--part 2/2` can run side by side). Setup once, in Troy's
   terminal: see "Setup once" at the top of the script (pip packages, Playwright's headless Chromium, four Ubuntu packages)
 - Phase 3 modeling data, in order (the fetchers and `benchmarks.py` are (key)): `.venv/bin/python src/model/build_claims_history.py`, `.venv/bin/python src/model/alfred_fetcher.py`
   (~3 min), `.venv/bin/python src/model/current_fetcher.py`, `.venv/bin/python src/model/realtime.py` (Sahm check), `.venv/bin/python src/model/events.py`,
@@ -447,6 +451,12 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 - 2026-12-05: "Next releases" fix (branch claude/release-calendar): a release whose time has passed is no longer shown
   as next, and a schedule that lists nothing later reads "next date not yet posted"
   (tests/test_release_calendar.py; 115 unit tests OK, browser check 1,185 pass).
+- 2026-12-23: redesign plan approved (decisions.md, same date), built in stages, one pull request each: 1 refresh fixes,
+  2 quick corrections, 3 new data, 4 Summary page, 5 FP&A tools, 6 new pages, 7 reader test. Stage 1 built on branch
+  claude/refresh-by-release (NOT merged). After the merge Troy pastes the new `refresh-data.yml` on the GitHub website.
+- Watch: DOL refuses our downloads (403) since Dec 16; the Thursday run fails again from Jan 7 if nothing has arrived by then.
+  If three Thursdays pass without success, bring Troy the options. FRED has state claims and covered employment, but no
+  source was found for exhaustion or benefit duration.
 - Watch: on Dec 4 FRED listed no jobs report date after Dec 4 and no further JOLTS date (cause not checked; check the
   BLS schedule). The Chicago Fed schedule table has listed no future date since Dec 4 (not shown on the site).
 - Watch: repository size. Each publish replaces `cf-pages`; before the Excel fix, between two builds about 32 MB of its
@@ -497,7 +507,7 @@ Phase 4 and its review (Gates 1-4) are complete, merged and live; Troy ratified 
    - For an internal version (needs permission / company data; deferred): whether these indicators lead the book's
      own claim counts and durations; who receives an amber alert and what they do; single points of failure (one
      FRED key, one GitHub account, DOL file formats).
-4. Deferred to a later phase (do not build): consumer credit stress (Tier 5) and any company data.
+4. Deferred to a later phase (do not build): any company data.
 5. Old branches deleted on 2026-11-09 with Troy's permission (phase2-review-fixes, phase3a, phase4a-e, phase4-review).
 Open items to watch: ETA 539 allowed age (42 days); DOL certificate glitch seen once on 2026-11-08; GitHub moving
 ubuntu-latest to Ubuntu 26.

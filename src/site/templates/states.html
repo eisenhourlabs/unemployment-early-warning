@@ -19,6 +19,7 @@
   </div>
   <p class="states-asof" id="states-asof" aria-live="polite">Loading state data…</p>
 </div>
+{% if dol_note %}<p class="model-note" id="dol-note" role="note">{{ dol_note }}</p>{% endif %}
 <p class="weighted-note" data-view-only="weighted" hidden>{{ weighted_sentence }}</p>
 <p class="model-note" id="shutdown-note" role="note" hidden></p>
 <noscript><p class="model-note">The map, tiles, lists and state table need JavaScript.</p></noscript>

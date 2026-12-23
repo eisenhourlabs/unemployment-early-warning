@@ -17,8 +17,8 @@ import sys
 
 import pandas as pd
 
-from dol_common import (OUI, START_DATE, catalog_rows, column_names, download, log_fetch,
-                        save_latest, update_metadata)
+from dol_common import (OUI, START_DATE, catalog_rows, column_names, download, failure_code,
+                        log_fetch, may_ask, save_latest, update_metadata)
 
 # Columns whose largest revision is written to docs/data_revisions.md, per report.
 REVISION_COLUMNS = {
@@ -54,6 +54,8 @@ def main(only=None) -> int:
     failures = 0
     for report in reports:
         series_id = f"DOL_{report.upper()}"
+        if not may_ask(series_id):
+            continue
         try:
             df, date_col = fetch_report(report)
             status = save_latest(df, f"{report}.csv", ["state", date_col], date_col,
@@ -62,9 +64,9 @@ def main(only=None) -> int:
             print(f"{series_id}: {status}; {df.state.nunique()} areas; latest {df[date_col].max()}")
             log_fetch(series_id, "updated: " + status)
         except Exception as e:
-            failures += 1
             print(f"{series_id}: FAILED: {e}")
             log_fetch(series_id, f"FAILED: {e}")
+            failures += failure_code(series_id)
     return 1 if failures else 0
 
 

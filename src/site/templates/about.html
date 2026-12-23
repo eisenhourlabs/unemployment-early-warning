@@ -7,7 +7,7 @@
   <p>An early-warning view of US unemployment built from public data (one series is shown under its publisher's
     citation terms). It follows two things:
     <strong>new job losses</strong> (how often people start claiming state UI benefits) and <strong>how long
-    unemployment lasts</strong> (how long they keep claiming). It refreshes itself every weekday morning.</p>
+    unemployment lasts</strong> (how long they keep claiming). It refreshes itself when new figures are published.</p>
   <p class="intended-use">Intended use: a regular briefing on labour-market conditions that affect unemployment, from
     public data. The early-warning score and forecast ranges are experimental model output with a short live record.
     They are a monitoring aid, not a basis on their own for pricing, reserving or risk limits.</p>
@@ -135,9 +135,12 @@
   <section class="card prose" id="updates" aria-labelledby="upd-title">
     <h2 id="upd-title">How often it updates</h2>
     <ul>
-      <li>The site rebuilds itself on weekday mornings at about 7:45 and 10:00 am Central Time, after the morning
-        releases.</li>
-      <li>On Thursdays an extra run starts at about 7:35 am CT and waits up to an hour for the weekly claims release.</li>
+      <li>Everything is refreshed once a week, on Thursday, after the weekly claims release (8:30 am Eastern Time).</li>
+      <li>On other weekdays one check looks for new releases, such as the monthly jobs report, and downloads only what
+        is new. If nothing is new, nothing changes. Runs can start several hours late.</li>
+      <li>State claims come from the U.S. Department of Labor's (DOL) website once a week; benefit exhaustion and benefit
+        duration once a month. If DOL's website does not provide a file, the affected charts show the date of their last
+        update.</li>
       <li>The early-warning score and forecast ranges are recomputed automatically by the first refresh after each
         Thursday claims release and each jobs report (other days the last run stays), with weights fixed for the year.
         Two steps are manual: the January re-fit of the weights is reviewed before it is used, and a new event

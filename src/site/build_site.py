@@ -98,7 +98,7 @@ def freshness(built: datetime) -> dict:
                   + latest_week("cc_rate_sa", "source_continued", "continuing claims"),
         "unemployment": f"unemployment rate {fmt_month(ur.index[-1])}",
         "updated": f"site updated {fmt_date(local)} {local:%I:%M %p}".replace(" 0", " ")
-                   + " CT (data refreshed weekday mornings; also rebuilt when the site changes)",
+                   + " CT (refreshed when new figures are published; also rebuilt when the site changes)",
     }
 
 

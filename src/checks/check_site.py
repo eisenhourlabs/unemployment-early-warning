@@ -38,6 +38,12 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
+# --part 1/2 and --part 2/2 split the checks between two runs that can go side by side; without it everything runs.
+PART = (1, 1)
+if "--part" in sys.argv:
+    at = sys.argv.index("--part")
+    PART = tuple(int(n) for n in sys.argv[at + 1].split("/"))
+    del sys.argv[at:at + 2]
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / "site_check"
 
 failures = []
@@ -1307,24 +1313,23 @@ def main() -> int:
         links = nav.eval_on_selector_all(".pages a[href]", "els => els.map(e => e.getAttribute('href'))")
         nav.close()
         check(len(links) >= 1, f"top bar links: {links}")
-        check_wording()
-        check_estimates(browser, base)
+        # The checks don't depend on each other, so each one goes to exactly one part (see PART at the top).
+        jobs = [check_wording, lambda: check_estimates(browser, base)]
         if "outlook.html" in links:
-            check_phase3(browser, base)
-            check_wp7(browser, base)
-            check_wp5(browser, base)
-            check_wp4(browser, base)
-            check_wp6(browser, base)
-            check_wp9b(browser, base)
+            jobs += [lambda f=f: f(browser, base)
+                     for f in (check_phase3, check_wp7, check_wp5, check_wp4, check_wp6, check_wp9b)]
         for i, href in enumerate(links):
             if href == "data.html":
-                check_data_page(browser, base + href, base)
+                jobs.append(lambda h=href: check_data_page(browser, base + h, base))
             elif href == "about.html":
-                check_text_page(browser, base + href, href)
+                jobs.append(lambda h=href: check_text_page(browser, base + h, h))
             else:
-                check_page(browser, base + href, href, Path(href).stem, first_page=(i == 0))
+                jobs.append(lambda h=href, first=(i == 0): check_page(browser, base + h, h, Path(h).stem,
+                                                                      first_page=first))
                 if href == "states.html":
-                    check_states(browser, base)
+                    jobs.append(lambda: check_states(browser, base))
+        for job in jobs[PART[0] - 1::PART[1]]:
+            job()
         browser.close()
 
     print(f"\nScreenshots in {SHOTS}")

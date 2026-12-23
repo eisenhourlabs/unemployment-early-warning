@@ -27,7 +27,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from common import (ACCENT, DOL, GREYS, PROCESSED, ROOT, add_recession_shading, add_zero_line, base_layout, card,
-                    dates, fmt_date, plain)
+                    dates, dol_note, fmt_date, plain)
 
 STATES = PROCESSED / "states"
 THRESHOLD = 20          # % rise in the 4-week claims rate vs. a year earlier (diffusion; fixed in the Phase 4 brief)
@@ -310,7 +310,8 @@ def build(built: datetime) -> dict:
                        wmon, "month", "national_ur_gap_pp", "weighted_ur_gap_pp", "Percentage points", "%{y:+.2f}",
                        zero=True, monthly=True),
     ]
-    return {"intro": INTRO, "weighted_sentence": WEIGHTED_SENTENCE, "basis": BASIS, "severity_note": SEVERITY_NOTE,
+    return {"intro": INTRO, "weighted_sentence": WEIGHTED_SENTENCE, "basis": BASIS,
+            "dol_note": dol_note("DOL_AR539", "State claims data"), "severity_note": SEVERITY_NOTE,
             "breadth": breadth, "weighted_charts": weighted, "charts": [breadth] + weighted,
             "measures": MAP_MEASURES, "threshold": THRESHOLD, "gap_threshold": GAP_THRESHOLD,
             "normal_threshold": NORMAL_THRESHOLD}

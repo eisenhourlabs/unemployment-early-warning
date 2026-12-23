@@ -10,7 +10,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from common import (DOL, MODEL, PROCESSED, PROVISIONAL_FAN, WHATIF_FOOTER, fan_is_provisional, add_fan, add_marker, add_whatif, whatif_table, claims_weekly,
-                    duration_watch, fmt_date, fred, line_chart, line_with_comparison, model_output, signal,
+                    dol_note, duration_watch, fmt_date, fred, line_chart, line_with_comparison, model_output, signal,
                     weekly_claims_chart, with_outlook, T2_PASSED)
 from overview import cc_rate_chart
 
@@ -190,6 +190,7 @@ def build(built: datetime) -> dict:
         "slightly from DOL's published US figure: 0.08 pp in 2026 Q2). Monthly, dated at month end.",
         monthly["exhaustion_rate_12m"], "Exhaustion rate", "Percent of claimants", "%{y:.1f}%",
         "exhaustion_rate_12m_pct", freq="ME"))
+    charts[-1]["caveat"] = dol_note("DOL_AR5159")      # None unless DOL has stopped providing the file
 
     # 4. Average benefit duration: all claimants (monthly) vs. weeks entitled (quarterly ETA 218)
     quarterly = us_rows("benefit_duration_quarterly.csv", "quarter_ended")
@@ -207,6 +208,7 @@ def build(built: datetime) -> dict:
         "Weeks", "%{y:.1f} weeks",
         ["date", "avg_weeks_paid_all_claimants_12m", "avg_potential_weeks_eta218", "avg_weeks_exhaustees_eta218"],
         extra=quarterly["actual_avg_weeks"]))
+    charts[-1]["caveat"] = dol_note("DOL_AR5159")
 
     # 5. Median weeks unemployed (household survey)
     charts.append(line_chart(
