@@ -457,9 +457,11 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   2 quick corrections, 3 new data, 4 Summary page, 5 FP&A tools, 6 new pages, 7 reader test. Stage 1 built on branch
   claude/refresh-by-release, merged 2026-12-23 (PR #18, and the new `refresh-data.yml` in PR #19); the manual test run
   passed. Not yet seen working: the first scheduled Thursday run (Dec 24) and the first "only what's new" weekday check.
-- 2026-12-23: redesign stage 2 (quick corrections) built on branch claude/front-page-corrections (NOT merged): Hiring cell,
+- 2026-12-23: redesign stage 2 (quick corrections) merged (PR #20, branch claude/front-page-corrections): Hiring cell,
   Duration status that also uses the household survey, no all-clear while hiring is weak or time out of work lengthens
-  (rules `src/site/status_rules.py`, replay `src/model/front_page_replay.py`, decisions.md same date). Next: stage 3.
+  (rules `src/site/status_rules.py`, replay `src/model/front_page_replay.py`, decisions.md same date). Troy kept both rules after the
+  replay: Duration may be red on the survey alone, and a low hires rate alone means "Slow". Next: stage 3 (new data),
+  branch claude/new-data.
 - Watch: DOL refuses our downloads (403) since Dec 16, but its data page opens in Troy's normal browser (2026-12-23), so
   automated requests are being blocked, not the connection; the Thursday run fails again from Jan 7 if nothing has arrived by then.
   If three Thursdays pass without success, bring Troy the options. FRED has state claims and covered employment, but no
