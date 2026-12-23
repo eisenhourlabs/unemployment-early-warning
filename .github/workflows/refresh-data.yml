@@ -1,7 +1,9 @@
 # Runs the data fetchers in GitHub's cloud on a schedule, runs the early-warning model when there is a new claims
 # week or jobs report, saves everything back to the repository, then rebuilds the Unemployment Watch website and
 # publishes it to GitHub Pages.
-# Jobs run one after another: refresh (data) -> save (commit the data) -> build (website) -> deploy / cloudflare
+# The plan job first decides whether anything is due (src/fetchers/refresh_plan.py): everything once a week after the
+# Thursday claims release, and on other weekdays only series with a new release. If nothing is due, the run stops there.
+# Jobs run one after another: plan -> refresh (data) -> save (commit the data) -> build (website) -> deploy / cloudflare
 # (publish). If the build fails, publishing is skipped and the previous website stays online.
 # Only the save job can change main, and it installs no packages and runs no code from the repository.
 # Times are UTC. Central Time = UTC-6 in winter (UTC-5 in summer), so runs land about an hour
@@ -10,9 +12,8 @@ name: Refresh data
 
 on:
   schedule:
-    - cron: "45 13 * * 1-5"   # weekdays ~7:45 am CT (after 7:30 am CT releases)
-    - cron: "0 16 * * 1-5"    # weekdays ~10:00 am CT (catches 9:00 am CT releases)
-    - cron: "35 13 * * 4"     # Thursday ~7:35 am CT, right after weekly jobless claims
+    - cron: "35 13 * * 4"         # Thursday ~7:35 am CT, right after weekly jobless claims: the full weekly refresh
+    - cron: "10 16 * * 1,2,3,5"   # other weekdays ~10:10 am CT (after the 9:00 am CT releases): only what is new
   workflow_dispatch:          # adds a "Run workflow" button for manual runs
     inputs:
       publish:
@@ -23,12 +24,40 @@ on:
 permissions:
   contents: read              # jobs that need more say so themselves
 
-concurrency:                  # Thursdays have two runs 10 minutes apart: queue them, never run both at once
+concurrency:                  # a late run and the next one: queue them, never run both at once
   group: refresh-data
   cancel-in-progress: false
 
 jobs:
+  # Is anything due? A manual run always refreshes everything.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.plan.outputs.due }}
+      series: ${{ steps.plan.outputs.series }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - run: pip install -r requirements.txt
+      - name: Wait for the weekly claims release (Thursday run only; never fails)
+        if: github.event.schedule == '35 13 * * 4'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python src/fetchers/wait_for_claims.py 5 60
+      - name: Decide what is due
+        id: plan
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' && '--all' || '' }}
+        run: python src/fetchers/refresh_plan.py $ALL
+
   refresh:
+    needs: plan
+    if: needs.plan.outputs.due == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7       # current major as of 2026-11-07 (Node 24)
@@ -38,16 +67,12 @@ jobs:
         with:
           python-version: "3.15"        # matches the local .venv (3.15.x); newest 3.15 patch is used
       - run: pip install -r requirements.txt
-      - name: Wait for the weekly claims release (Thursday claims run only; never fails)
-        if: github.event.schedule == '35 13 * * 4'
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python src/fetchers/wait_for_claims.py 5 60
       - name: Fetch FRED series
         id: fetch_fred
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python src/fetchers/fred_fetcher.py
+          SERIES: ${{ needs.plan.outputs.series }}
+        run: python src/fetchers/fred_fetcher.py $SERIES
       # The Chicago Fed Labor Market Indicators are fetched on Troy's PC only (licence; Phase 4 decision P3).
       # DOL steps run even if an earlier step failed (!cancelled), so one outage doesn't block the rest.
       - name: Fetch DOL national weekly claims (ETA 539)
@@ -88,7 +113,7 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python src/fetchers/release_calendar.py
-      - name: Data-quality checks and series-health summary (fails only if a Tier 1 series is stale or missing)
+      - name: Data-quality checks and series-health summary (fails only if a Tier 1 FRED series is stale or missing)
         id: data_quality
         if: ${{ !cancelled() }}
         run: python src/checks/data_quality.py
@@ -152,7 +177,7 @@ jobs:
   # A test run on a branch saves nothing (the patch can be downloaded from the run page).
   save:
     needs: refresh
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.refresh.result != 'skipped' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     environment: data-save          # holds SAVE_DEPLOY_KEY; only runs on main may use it
     permissions:
@@ -198,7 +223,7 @@ jobs:
   # the stale-data badge), but not if the run was cancelled.
   build:
     needs: [refresh, save]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.refresh.result != 'skipped' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
