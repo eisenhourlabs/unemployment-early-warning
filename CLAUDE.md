@@ -469,10 +469,10 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   replay: Duration may be red on the survey alone, and a low hires rate alone means "Slow". Next: stage 3 (new data),
   branch claude/new-data.
 - 2026-12-23: redesign stage 3 (new data) merged (PR #21, and the `other_sources.py` step of `refresh-data.yml` in PR #22): 29 FRED series and 4 other sources, all with status `collected`, so the site does not change (list, licences and reasons in decisions.md, same date). WARN stays manual. The refresh of 2026-12-24 01:15 UTC ran with them: every new series and all four other sources saved, none stale.
-- 2026-12-23: redesign stage 4 (Summary page) built and approved by Troy on branch claude/summary-page (not yet merged): new front page (`summary.py`), score moved to
+- 2026-12-23: redesign stage 4 (Summary page) merged (PR #23, branch claude/summary-page) and the live page checked: new front page (`summary.py`), score moved to
   Outlook as experimental with the recession test, three new status rules replayed (Job losses and Recession risk failed their own tests; kept
   as Troy decided, and the page says so). 176 unit tests OK, browser check 1,263 pass. Model unchanged. Not claimed to be easier to read: that is stage 7.
-  Merge before about 2027-01-08 or after the January 15 re-fit is merged. Next: stage 5 (FP&A tools).
+  Next: stage 5 (FP&A tools).
 - Watch: DOL refuses our downloads (403) since Dec 16, but its data page opens in Troy's normal browser (2026-12-23), so
   automated requests are being blocked, not the connection; the Thursday run fails again from Jan 7 if nothing has arrived by then.
   If three Thursdays pass without success, bring Troy the options. FRED has state claims and covered employment, but no
