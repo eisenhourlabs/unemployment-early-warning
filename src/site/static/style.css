@@ -386,3 +386,31 @@ svg.tile-spark polyline { vector-effect: non-scaling-stroke; }
   .quarter-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; color: var(--text-2); }
   .quarter-table .sofar.first { border-left: 0; grid-column-start: 1; }
 }
+
+/* ---- New pages (redesign stage 6): status card, sections, caution, tables that stack on phones ---- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.status-card, .caution-card, .fed-card, .industries { margin-bottom: 16px; }
+.status-line { margin: 6px 0 8px; }
+.status-text { margin: 0 0 8px; max-width: 95ch; }
+.caution-card { border-left: 4px solid var(--sig-amber); }
+.caution-card p { margin: 4px 0 0; max-width: 85ch; }
+.section-title { margin-top: 22px; }
+.section-why { margin: 0 0 12px; color: var(--text-2); max-width: 75ch; }
+.change-bar { position: relative; display: block; height: 12px; min-width: 110px; margin-top: 4px; background: var(--chip); }
+.change-bar i { position: absolute; top: 0; bottom: 0; left: 50%; background: var(--accent); }
+.change-bar.down i { left: auto; right: 50%; background: var(--muted); }
+.grid.fill > :last-child:nth-child(odd) { grid-column: 1 / -1; }   /* no empty half row */
+.sum-more > .card { margin: 12px 0 0; }
+.sum-more + .sum-more { margin-top: 12px; }
+@media (max-width: 759px) {
+  table.model-table.stack { min-width: 0; }
+  .stack thead { display: none; }
+  .stack, .stack tbody { display: block; }
+  .stack tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .stack td { display: block; border: 0; padding: 2px 0; }
+  table.model-table.stack td.num { text-align: left; padding-right: 0; white-space: normal; }
+  .stack td:empty { display: none; }
+  .stack-head { font-weight: 600; }
+  .stack-head .block { font-weight: 400; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--text-2); font-weight: 400; }
+}

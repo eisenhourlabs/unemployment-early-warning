@@ -1,0 +1,26 @@
+{#- Forecasts table (outlook.forecast_rows). On phones each row becomes a small block (class stack) -#}
+<section class="card outlook-section" aria-labelledby="fc-title">
+  <h2 id="fc-title">Forecasts</h2>
+  <p class="why">Middle value and ranges that held 50% and 80% of outcomes in testing. Shown only for the targets and
+    horizons that passed the test (bands about right and more accurate than assuming no change).</p>
+  <div class="table-scroll">
+  <table class="model-table stack">
+    <thead><tr><th>Target</th><th>Horizon</th><th class="num">Middle</th><th class="num">50% range</th><th class="num">80% range</th>{% if tail_horizons %}<th>Chance of a rise of 0.5 pt or more</th>{% endif %}<th>Benchmark</th></tr></thead>
+    <tbody>
+      {%- for r in forecasts %}
+      <tr><td class="stack-head">{{ r.target }}</td><td class="stack-head">{{ r.horizon }}</td><td data-label="Middle" class="num{% if r.median_muted %} muted{% endif %}">{{ r.median }}</td><td class="num" data-label="50% range">{{ r.b50 }}</td>
+        <td class="num" data-label="80% range">{{ r.b80 }}</td>{% if tail_horizons %}<td class="tail-chance" data-label="Chance of a rise of 0.5 pt or more">{% if r.tail_base %}{{ r.tail }} <span class="muted small">({{ r.tail_base }})</span>{% else %}{{ r.tail or "" }}{% endif %}</td>{% endif %}<td class="small" data-label="Benchmark">{{ r.bench }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="chart-footer">Professional forecasters' consensus has been a better single-number forecast than our middle
+    value; the value of these ranges is their width and their tilt toward downturns. Since 2022 the middle line has run
+    0.1–0.3 pt below what happened. Not shown: initial-claims forecasts (no more accurate than assuming no change in
+    testing) and 52-week continuing-claims ranges (too narrow in testing). FOMC median: FRED series
+    <a href="https://fred.stlouisfed.org/series/UNRATEMD">UNRATEMD</a>, for comparison only.{% if tail_horizons %}
+    Chance of a rise of 0.5 pt or more: the share of the forecast's simulated outcomes at least half a point above the
+    latest rate, shown at {{ tail_horizons | join(" and ") }} months, where in testing (2000–2026, excluding 2020) the
+    stated chances matched how often it happened; "usual" = how often it happened across all those forecasts. Not shown
+    at other horizons: there the stated chances did not match closely enough in testing.{% endif %}</p>
+</section>

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{#- Recession & Fed: four published gauges, what the Fed expects, then our own forecast ranges (recession.py). -#}
+{% from "_macros.html" import chart_card, number_tiles, status_card %}
+
+{% block content %}
+<div class="page-intro">
+  <h1>Recession and the Fed</h1>
+  <p>{{ intro }}</p>
+</div>
+{%- if event %}
+<p class="model-note event-note" role="status">⚠ {{ event }}</p>
+{%- endif %}
+{% call status_card(status) %}
+  <table class="model-table stack" id="gauges">
+    <thead><tr><th>Gauge</th><th class="num">Latest</th><th>Warning level</th><th>Now</th><th>How it has done</th></tr></thead>
+    <tbody>
+      {%- for g in status.gauges %}
+      <tr><td class="stack-head"><a href="{{ g.link }}">{{ g.name }}</a><span class="block muted">{{ g.says }} · {{ g.asof }}</span></td>
+        <td class="num" data-label="Latest">{{ g.value }}</td><td data-label="Warning level">{{ g.level }}</td>
+        <td data-label="Now">{{ g.state }}</td><td class="small">{{ g.record }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {#- The two counts are the replay as first judged (docs/decisions.md 2026-12-23); one gauge alone has had no colour since -#}
+  <p class="chart-footer">False alarm: no recession then, and none within 12 months. Judged at the month each figure came out, mostly on
+    today's revised data, which flatters the record. The rule behind this status failed its own test: 74 of its 114 warning months
+    were false alarms (64 of 83 when only one gauge was on), so one gauge alone gets no alarm colour. Two or more have mostly
+    confirmed a recession, not warned of one.</p>
+{% endcall %}
+<div class="grid fill">
+  {%- for c in gauge_charts %}
+  {{ chart_card(c) }}
+  {%- endfor %}
+</div>
+
+<h2 class="section-title">The Fed and interest rates</h2>
+<p class="section-why">Where rates are, and where the people who set them expect them to go.</p>
+{%- if fed %}
+<section class="card fed-card" id="fed-projections" aria-labelledby="fed-title">
+  <h2 id="fed-title">What the Fed expects</h2>
+  <p class="why">{{ fed.target }} Middle projections of its policymakers, published {{ fed.published }}:</p>
+  <table class="model-table compact">
+    <thead><tr><th><span class="visually-hidden">Projection</span></th>{% for y in fed.years %}<th class="num">{{ y }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {%- for name, cells in fed.rows %}
+      <tr><td>{{ name }}</td>{% for v in cells %}<td class="num">{{ v }}</td>{% endfor %}</tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <p class="chart-footer">Source: Federal Reserve Board, Summary of Economic Projections, via FRED (UNRATEMD, FEDTARMD). For reference
+    only, not a download. A projection is not a promise.</p>
+</section>
+{%- endif %}
+<div class="grid fill">
+  {%- for c in fed_charts %}
+  {{ chart_card(c) }}
+  {%- endfor %}
+</div>
+
+<h2 class="section-title" id="forecast-ranges">Our forecast ranges</h2>
+<p class="section-why">Model output, not an official forecast. Professional forecasters have been the better guide to the middle; read
+  ours for how wide the range is.</p>
+{%- if note %}
+<p class="model-note" role="status">⚠ {{ note }}</p>
+{%- endif %}
+{%- if available %}
+{{ number_tiles(tiles) }}
+{%- endif %}
+<div class="grid fill">
+  {%- for c in forecast_charts %}
+  {{ chart_card(c) }}
+  {%- endfor %}
+</div>
+{%- if available %}
+{% include "parts/forecasts.html" %}
+
+<details class="card sum-more" id="ranges">
+  <summary>What the forecast ranges can and can't do</summary>
+  <div class="why">{% include "parts/ranges_limits.html" %}</div>
+</details>
+<details class="card sum-more" id="triggers-box">
+  <summary>Warning levels and triggers</summary>
+  {% include "parts/warning_levels.html" %}
+  {% include "parts/triggers.html" %}
+  {% include "parts/trigger_detail.html" %}
+</details>
+{%- endif %}
+<details class="card sum-more" id="indicators">
+  <summary>All leading indicators in one table</summary>
+  <p class="why">Indicators often cited as moving before layoffs. In our own tests most gave little or no extra warning beyond jobless
+    claims; the yield curve and financial conditions gave the longest.</p>
+  {% include "parts/leading_table.html" %}
+</details>
+{% endblock %}

@@ -47,42 +47,42 @@ DOL_AR218,State quarterly benefit rights and duration (ETA 218),DOL,dol_csv,quar
 DOL_NATIONAL_WEEKLY,Merged national weekly table (ETA 539 + preliminary news-release weeks via FRED),DOL,dol_derived,weekly,1,coincident,job_losses,0-3 mo,,,public,,Built by src/fetchers/dol_recent_weeks.py; source columns mark preliminary weeks,active
 DOL_CLAIMS_RATES,SA/NSA initial and continuing claims rates (claims / covered employment),DOL (derived),dol_derived,weekly,1,coincident,overview,0-3 mo,,,public,,Built by src/transforms/dol_rates.py; from 1995,active
 DOL_EXHAUSTION_DURATION,12-month exhaustion rate and average benefit duration (national + state),DOL (derived),dol_derived,monthly,2,lagging,duration,lagging,,,public,,Built by src/transforms/dol_rates.py from ETA 5159 and ETA 218,active
-DRCCLACBS,Credit card delinquency rate,Federal Reserve,fred,quarterly,5,coincident,economy_credit,coincident,,,public,1991-01-01,ID verified 2026-12-23,summary
-NYFED_HHDC,New serious delinquency (90+ days late): credit cards and auto loans,New York Fed Consumer Credit Panel / Equifax,other,quarterly,5,leading,economy_credit,leading,,,attribution-required,,Built by src/fetchers/nyfed_household_debt.py; Household Debt and Credit Report; verified 2026-12-23,summary
-PSAVERT,Personal saving rate,BEA,fred,monthly,5,leading,economy_credit,leading,,,public,1959-01-01,ID verified 2026-12-23,collected
-DSPIC96,Real disposable personal income,BEA,fred,monthly,5,coincident,economy_credit,coincident,,,public,1959-01-01,ID verified 2026-12-23,collected
-DRTSCLCC,Net % banks tightening card standards,Federal Reserve SLOOS,fred,quarterly,5,leading,economy_credit,2-4 qtrs,,,public,1996-01-01,ID verified 2026-12-23,collected
+DRCCLACBS,Credit card delinquency rate,Federal Reserve,fred,quarterly,5,coincident,economy_credit,coincident,,,public,1991-01-01,ID verified 2026-12-23,active
+NYFED_HHDC,New serious delinquency (90+ days late): credit cards and auto loans,New York Fed Consumer Credit Panel / Equifax,other,quarterly,5,leading,economy_credit,leading,,,attribution-required,,Built by src/fetchers/nyfed_household_debt.py; Household Debt and Credit Report; verified 2026-12-23,active
+PSAVERT,Personal saving rate,BEA,fred,monthly,5,leading,economy_credit,leading,,,public,1959-01-01,ID verified 2026-12-23,active
+DSPIC96,Real disposable personal income,BEA,fred,monthly,5,coincident,economy_credit,coincident,,,public,1959-01-01,ID verified 2026-12-23,active
+DRTSCLCC,Net % banks tightening card standards,Federal Reserve SLOOS,fred,quarterly,5,leading,economy_credit,2-4 qtrs,,,public,1996-01-01,ID verified 2026-12-23,active
 UNRATEMD,"FOMC median projection, unemployment rate (Q4 average)",Federal Reserve Board (FOMC Summary of Economic Projections),fred,annual,4,benchmark,overview,,,,reference-only,2015-01-01,"Median of FOMC participants' projections for the Q4-average unemployment rate, updated with each SEP (four a year). Shown as a marker on the unemployment-rate chart and in the Outlook forecast table, with its release date; not offered as a download (Phase 3e design brief)",active
 STATE_DIFFUSION,State claims diffusion index (share of covered jobs in states with initial claims up 20%+ vs. a year earlier),DOL (derived),derived,weekly,4,leading,states,not yet tested,tested: adds nothing beyond national claims,up,public,,"Built by src/transforms/state_measures.py from ar539 (50 states + DC); headline = covered-employment weighted; model candidate C1 (Phase 4 stage 4e). Active since stage 4b (States page; Leading table row as context, no colour)",active
 LNS13026638,Unemployed: permanent job losers,BLS,fred,monthly,1,leading,job_losses,not tested,,up,public,1994-01-01,FRED title: Unemployment Level - Permanent Job Losers; verified 2026-11-11,active
 LNS13023653,Unemployed: job losers on temporary layoff,BLS,fred,monthly,1,coincident,job_losses,coincident,,,public,1967-01-01,FRED title: Unemployment Level - Job Losers on Layoff; comparison line; verified 2026-11-11,active
 LNS12032194,Part-time for economic reasons,BLS,fred,monthly,2,leading,leading,not tested,,up,public,1955-05-01,"FRED title: Employment Level - Part-Time for Economic Reasons, All Industries; verified 2026-11-11",active
 DRTSCILM,Banks tightening standards for business loans (net %),Federal Reserve Board,fred,quarterly,2,leading,leading,not tested,,up,public,1990-04-01,"Senior Loan Officer Opinion Survey; FRED title: Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms; business credit, not the deferred consumer-credit tier; verified 2026-11-11",active
-RECPROUSM156N,Recession probability from current data (Chauvet-Piger),Chauvet and Piger,fred,monthly,4,gauge,recession_fed,,,,public,1967-06-01,Percent; smoothed; about two months behind; history revised; verified 2026-12-23,summary
-NYFED_RECPROB,"Recession probability 12 months ahead, from the yield curve",New York Fed,other,monthly,4,gauge,recession_fed,,,,attribution-required,,Built by src/fetchers/nyfed_recession.py; dated by the month of the yields (target_month = month it is for); verified 2026-12-23,summary
-FED_EBP,Excess bond premium and its 12-month recession probability,"Federal Reserve Board (staff, FEDS Notes)",other,monthly,4,gauge,recession_fed,,,,public,,Built by src/fetchers/fed_ebp.py; staff research product; whole history can be revised; verified 2026-12-23,summary
-DFEDTARU,"Federal funds target range, upper limit",Federal Reserve Board,fred,daily,4,policy,recession_fed,,,,public,2008-12-16,The Fed set a range from 2008-12-16; verified 2026-12-23,collected
-DFEDTARL,"Federal funds target range, lower limit",Federal Reserve Board,fred,daily,4,policy,recession_fed,,,,public,2008-12-16,As DFEDTARU; verified 2026-12-23,collected
-DGS2,2-year Treasury yield,Federal Reserve Board,fred,daily,4,rates,recession_fed,,,,public,1990-01-01,verified 2026-12-23,collected
-DGS10,10-year Treasury yield,Federal Reserve Board,fred,daily,4,rates,recession_fed,,,,public,1990-01-01,verified 2026-12-23,collected
-FEDTARMD,"FOMC median projection, federal funds rate (year end)",Federal Reserve Board (FOMC Summary of Economic Projections),fred,annual,4,benchmark,recession_fed,,,,reference-only,2015-01-01,"One value per projection year, replaced four times a year; handled like UNRATEMD; verified 2026-12-23",collected
+RECPROUSM156N,Recession probability from current data (Chauvet-Piger),Chauvet and Piger,fred,monthly,4,gauge,recession_fed,,,,public,1967-06-01,Percent; smoothed; about two months behind; history revised; verified 2026-12-23,active
+NYFED_RECPROB,"Recession probability 12 months ahead, from the yield curve",New York Fed,other,monthly,4,gauge,recession_fed,,,,attribution-required,,Built by src/fetchers/nyfed_recession.py; dated by the month of the yields (target_month = month it is for); verified 2026-12-23,active
+FED_EBP,Excess bond premium and its 12-month recession probability,"Federal Reserve Board (staff, FEDS Notes)",other,monthly,4,gauge,recession_fed,,,,public,,Built by src/fetchers/fed_ebp.py; staff research product; whole history can be revised; verified 2026-12-23,active
+DFEDTARU,"Federal funds target range, upper limit",Federal Reserve Board,fred,daily,4,policy,recession_fed,,,,public,2008-12-16,The Fed set a range from 2008-12-16; verified 2026-12-23,active
+DFEDTARL,"Federal funds target range, lower limit",Federal Reserve Board,fred,daily,4,policy,recession_fed,,,,public,2008-12-16,As DFEDTARU; verified 2026-12-23,active
+DGS2,2-year Treasury yield,Federal Reserve Board,fred,daily,4,rates,recession_fed,,,,public,1990-01-01,verified 2026-12-23,active
+DGS10,10-year Treasury yield,Federal Reserve Board,fred,daily,4,rates,recession_fed,,,,public,1990-01-01,verified 2026-12-23,active
+FEDTARMD,"FOMC median projection, federal funds rate (year end)",Federal Reserve Board (FOMC Summary of Economic Projections),fred,annual,4,benchmark,recession_fed,,,,reference-only,2015-01-01,"One value per projection year, replaced four times a year; handled like UNRATEMD; verified 2026-12-23",active
 UEMPMEAN,Average weeks unemployed,BLS,fred,monthly,4,lagging,hiring,,,,public,1948-01-01,Compare UEMPMED (median); verified 2026-12-23,collected
-LNS11300060,"Labour force participation rate, ages 25-54",BLS,fred,monthly,4,coincident,hiring,,,,public,1948-01-01,"Used instead of the overall rate (CIVPART), which ageing pulls down; verified 2026-12-23",collected
-MANEMP,Jobs: manufacturing,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; the eight industries do not add up to the total; verified 2026-12-23,collected
-USCONS,Jobs: construction,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,collected
-USTRADE,Jobs: retail trade,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,collected
-USLAH,Jobs: leisure and hospitality,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,collected
-CES6562000001,Jobs: health care and social assistance,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,collected
-USGOVT,Jobs: government,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,collected
-USPBS,Jobs: professional and business services,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; also for the AI & Work page; verified 2026-12-23,collected
-USINFO,Jobs: information,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; also for the AI & Work page; verified 2026-12-23,collected
-CENSUS_AI_USE,Businesses using AI in the last two weeks,Census Bureau (Business Trends and Outlook Survey),other,every two weeks,4,context,ai_work,,,,check-terms,,Built by src/fetchers/census_ai.py; from the Nov 17-30 2025 round (new question wording); terms of use not found; verified 2026-12-23,collected
-LNS14027662,"Unemployment rate, bachelor's degree or higher, ages 25+",BLS,fred,monthly,4,coincident,ai_work,,,,public,1992-01-01,verified 2026-12-23,collected
-LNS14000036,"Unemployment rate, ages 20-24",BLS,fred,monthly,4,coincident,ai_work,,,,public,1990-01-01,verified 2026-12-23,collected
-CES6054150001,Jobs: computer systems design,BLS,fred,monthly,4,coincident,ai_work,,,,public,1990-01-01,Part of USPBS; verified 2026-12-23,collected
-JTS540099HIR,"Hires rate, professional and business services",BLS,fred,monthly,4,leading,ai_work,,,,public,2000-12-01,No seasonally adjusted information-sector rate found on FRED; verified 2026-12-23,collected
-GDPC1,Real GDP,BEA,fred,quarterly,4,context,economy_credit,,,,public,1947-01-01,Calculate growth from this level; verified 2026-12-23,collected
-GDPNOW,GDPNow: estimate of current-quarter GDP growth,Atlanta Fed,fred,quarterly,4,nowcast,economy_credit,,,,citation-required,,Copyrighted: chart with citation and no download; terms exclude commercial gain; verified 2026-12-23,collected
-CPIAUCSL,"Consumer prices (CPI), all items",BLS,fred,monthly,4,context,economy_credit,,,,public,1959-01-01,No October 2025 value (shutdown); verified 2026-12-23,collected
-PCEPILFE,Core PCE prices (excluding food and energy),BEA,fred,monthly,4,context,economy_credit,,,,public,1959-01-01,verified 2026-12-23,collected
+LNS11300060,"Labour force participation rate, ages 25-54",BLS,fred,monthly,4,coincident,hiring,,,,public,1948-01-01,"Used instead of the overall rate (CIVPART), which ageing pulls down; verified 2026-12-23",active
+MANEMP,Jobs: manufacturing,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; the eight industries do not add up to the total; verified 2026-12-23,active
+USCONS,Jobs: construction,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,active
+USTRADE,Jobs: retail trade,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,active
+USLAH,Jobs: leisure and hospitality,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,active
+CES6562000001,Jobs: health care and social assistance,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,active
+USGOVT,Jobs: government,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; verified 2026-12-23,active
+USPBS,Jobs: professional and business services,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; also for the AI & Work page; verified 2026-12-23,active
+USINFO,Jobs: information,BLS,fred,monthly,4,coincident,hiring,,,,public,1990-01-01,Part of PAYEMS; also for the AI & Work page; verified 2026-12-23,active
+CENSUS_AI_USE,Businesses using AI in the last two weeks,Census Bureau (Business Trends and Outlook Survey),other,every two weeks,4,context,ai_work,,,,check-terms,,Built by src/fetchers/census_ai.py; from the Nov 17-30 2025 round (new question wording); terms of use not found; verified 2026-12-23,active
+LNS14027662,"Unemployment rate, bachelor's degree or higher, ages 25+",BLS,fred,monthly,4,coincident,ai_work,,,,public,1992-01-01,verified 2026-12-23,active
+LNS14000036,"Unemployment rate, ages 20-24",BLS,fred,monthly,4,coincident,ai_work,,,,public,1990-01-01,verified 2026-12-23,active
+CES6054150001,Jobs: computer systems design,BLS,fred,monthly,4,coincident,ai_work,,,,public,1990-01-01,Part of USPBS; verified 2026-12-23,active
+JTS540099HIR,"Hires rate, professional and business services",BLS,fred,monthly,4,leading,ai_work,,,,public,2000-12-01,No seasonally adjusted information-sector rate found on FRED; verified 2026-12-23,active
+GDPC1,Real GDP,BEA,fred,quarterly,4,context,economy_credit,,,,public,1947-01-01,Calculate growth from this level; verified 2026-12-23,active
+GDPNOW,GDPNow: estimate of current-quarter GDP growth,Atlanta Fed,fred,quarterly,4,nowcast,economy_credit,,,,citation-required,,Copyrighted: chart with citation and no download; terms exclude commercial gain; verified 2026-12-23,active
+CPIAUCSL,"Consumer prices (CPI), all items",BLS,fred,monthly,4,context,economy_credit,,,,public,1959-01-01,No October 2025 value (shutdown); verified 2026-12-23,active
+PCEPILFE,Core PCE prices (excluding food and energy),BEA,fred,monthly,4,context,economy_credit,,,,public,1959-01-01,verified 2026-12-23,active
 RSAFS,Retail and food services sales,Census,fred,monthly,4,context,economy_credit,,,,public,1992-01-01,Not adjusted for prices; verified 2026-12-23,collected

@@ -1,0 +1,9 @@
+{#- Confirmation triggers: the rule and the overall status. score_link: where the early-warning score is shown -#}
+  <section class="card" id="triggers" aria-labelledby="tr-title">
+    <h2 id="tr-title">Confirmation triggers</h2>
+    <p class="why">Has deterioration already begun? {{ triggers.rule }} These are simple, well-known rules. Red on the
+      Sahm indicator or new claims means the event the score warns about has started; in past recessions red came in the
+      month the event started or 1–3 months after. {% if score_link %}The <a href="{{ score_link }}">early-warning score</a>{% else %}The score above{% endif %} is the early warning; these confirm it.
+      <span class="muted">Confirmation status:</span>
+      <span class="signal signal-sm signal-{{ triggers.overall.colour }}"><span aria-hidden="true">{{ triggers.overall.icon }}</span> {{ triggers.overall.label }}</span></p>
+  </section>

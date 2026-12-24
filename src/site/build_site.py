@@ -8,6 +8,10 @@ What it does, step by step:
        job_losses.py  -> job-losses.html   ("What changed this week", claims tiles, charts)
        duration.py    -> duration.html     (Duration watch, benefit tiles, charts)
      overview.py holds the pieces of the earlier front page that outlook, job_losses and duration now show.
+       hiring.py      -> hiring.html       (status, hires / quits / layoffs, industries, early signs)
+       recession.py   -> recession.html    (four gauges, the Fed, our forecast ranges)
+       economy.py     -> economy.html      (late payments, income, growth, prices)
+       ai_work.py     -> ai-work.html      (what to watch; caution first, no status)
        states.py      -> states.html       (map, tiles, state table, 3 charts) + assets/states.json
        leading.py     -> leading.html      (summary table + 8 charts)
        downloads.py   -> data.html + every CSV / XLSX under site/data/
@@ -42,13 +46,17 @@ import plotly
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import about
+import ai_work
 import compare
 import downloads
 import duration
+import economy
+import hiring
 import job_losses
 import leading
 import outlook
 import quarterly
+import recession
 import states
 import summary
 from common import PROCESSED, ROOT, claims_weekly, fmt_date, fmt_month, fred, is_estimate, is_preliminary
@@ -215,7 +223,8 @@ def main() -> None:
     st = states.build(built)
     # Quarterly figures (redesign stage 5): the Level / QoQ / YoY view of the charts, the Data page table and the file
     quarters = quarterly.build_table(charts_too=True)
-    for page in (ou, jl, du, le):
+    hi, re, ec, ai = hiring.build(built), recession.build(built, ou), economy.build(built), ai_work.build(built)
+    for page in (ou, jl, du, le, hi, re, ec, ai):
         page["show_control"] = quarterly.add_to_charts(page["charts"], quarters) > 0
     pages = [
         ("summary.html", "index.html",
@@ -242,6 +251,14 @@ def main() -> None:
           "heading": "Leading indicators: what tends to move first",
           "page_data": page_data(le["charts"], built)}, len(le["charts"])),
     ]
+
+    for template, out_name, key, title, heading, content in (
+            ("topic.html", "hiring.html", "hiring", "Hiring", "Hiring: how easy it is to find a job", hi),
+            ("recession.html", "recession.html", "recession", "Recession & Fed", "", re),
+            ("topic.html", "economy.html", "economy", "Economy & Credit", "Economy and credit", ec),
+            ("topic.html", "ai-work.html", "ai-work", "AI & Work", "AI and work: what to watch", ai)):
+        pages.append((template, out_name, {**frame, **content, "page": key, "title": title, "heading": heading,
+                                           "page_data": page_data(content["charts"], built)}, len(content["charts"])))
 
     # Start from an empty site/ folder so nothing old lingers.
     if OUT.exists():

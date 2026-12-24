@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{#- Hiring, Economy & Credit and AI & Work: a question, the Summary tile's status if there is one, then charts in sections. -#}
+{% from "_macros.html" import chart_card, status_card %}
+
+{% block content %}
+<div class="page-intro">
+  <h1>{{ heading }}</h1>
+  <p>{{ intro }}</p>
+</div>
+{%- if caution %}
+<section class="card caution-card" id="caution" aria-labelledby="caution-title">
+  <h2 id="caution-title">Read this first</h2>
+  <p>{{ caution.text }} <a href="{{ caution.link[0] }}">{{ caution.link[1] }}</a></p>
+</section>
+{%- endif %}
+{%- if status %}
+{% call status_card(status) %}
+  {%- if credit %}
+  <table class="model-table stack">
+    <thead><tr><th>Measure</th><th class="num">Latest</th><th class="num">A year earlier</th><th>Against its history</th></tr></thead>
+    <tbody>
+      {%- for c in credit %}
+      <tr><td class="stack-head"><a href="{{ c.link }}">{{ c.name }}</a></td><td class="num" data-label="Latest">{{ c.value }}</td>
+        <td class="num" data-label="A year earlier">{{ c.before }}</td><td>{{ c.rank }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <p class="chart-footer">{{ credit_note }}</p>
+  {%- endif %}
+{% endcall %}
+{%- endif %}
+{%- for s in sections %}
+{%- if s.title %}
+<h2 class="section-title">{{ s.title }}</h2>
+<p class="section-why">{{ s.why }}</p>
+{%- endif %}
+{%- if s.industries %}
+<section class="card industries" id="industries" aria-labelledby="industries-title">
+  <h2 id="industries-title">Which industries are adding jobs</h2>
+  <p class="why">{{ industries.why }}</p>
+  <table class="model-table stack">
+    <thead><tr><th>Industry</th><th class="num">Past 12 months</th><th><span class="visually-hidden">Bar</span></th><th class="num">Last 3 months, a month</th><th class="num">Jobs now</th></tr></thead>
+    <tbody>
+      {%- for r in industries.rows %}
+      <tr><td class="stack-head">{{ r.name }}</td><td class="num" data-label="Past 12 months">{{ r.year }}</td>
+        <td aria-hidden="true"><span class="change-bar{% if r.down %} down{% endif %}"><i style="width:{{ r.bar }}%"></i></span></td>
+        <td class="num" data-label="Last 3 months, a month">{{ r.quarter }}</td><td class="num" data-label="Jobs now">{{ r.level }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <p class="chart-footer">Source: BLS Current Employment Statistics via FRED. To {{ industries.asof }}, seasonally adjusted. Eight large industries;
+    they do not add up to the total. Full history: <a href="data.html#files-title">the data page</a>.</p>
+</section>
+{%- endif %}
+<div class="grid fill">
+  {%- for c in s.charts %}
+  {{ chart_card(c) }}
+  {%- endfor %}
+</div>
+{%- endfor %}
+{% endblock %}

@@ -7,6 +7,7 @@ src/model/front_page_replay.py and src/model/summary_replay.py. This module only
 """
 
 from datetime import datetime
+from functools import lru_cache
 
 import pandas as pd
 
@@ -83,6 +84,20 @@ def statuses(d: dict, day) -> dict[str, dict]:
                                           rules.survey_status(d["median_weeks"], d["long_share"], day)),
             "risk": rules.recession_status(pick(rules.GAUGES), day),
             "credit": rules.credit_status(pick(rules.CREDIT_MAX_AGE), day)}
+
+
+@lru_cache(maxsize=1)
+def today_statuses(built: datetime) -> tuple[dict, dict]:
+    """(series, the five statuses) today. The Hiring, Recession & Fed and Economy & Credit pages read their status here, so a
+    page never disagrees with its tile."""
+    today = pd.Timestamp(pd.Timestamp(built).tz_convert(CENTRAL).date())
+    data = load()
+    return data, statuses(data, today)
+
+
+def status_card(title: str, status: dict, text: str) -> dict:
+    """The status card at the top of a page (templates/topic.html)."""
+    return {"title": title, "word": status["word"], "colour": status["colour"], "icon": signal(status["colour"])["icon"], "text": text}
 
 
 # ===========================================================================
@@ -289,11 +304,10 @@ def unemployment_trend(ur: pd.Series) -> dict:
 
 def build(built: datetime) -> dict:
     today = pd.Timestamp(pd.Timestamp(built).tz_convert(CENTRAL).date())
-    data = load()
+    data, st = today_statuses(built)
     m = model_output(built)
     last = claims_weekly().dropna(subset=["ic_rate_sa"]).iloc[-1]
     estimated = is_estimate(last.source_initial)
-    st = statuses(data, today)
     month_ago = today - pd.DateOffset(months=1)
     before = statuses(known_by(data, month_ago), month_ago)
     ur = fred("UNRATE")

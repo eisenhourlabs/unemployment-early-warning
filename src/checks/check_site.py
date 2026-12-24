@@ -158,7 +158,7 @@ def check_page(browser, url, name, shots_prefix, first_page):
     check(not errors, f"no browser errors {errors[:3] if errors else ''}")
     check(len(state) == len(specs) and len(state) > 0, f"{len(state)} charts drawn")
     for c, spec in zip(state, specs):
-        rows = [r for r in spec["table"]["rows"] if r[2 if spec["fixed"] else 1] is not None]
+        rows = [r for r in spec["table"]["rows"] if r[2 if spec["fixed"] and len(r) > 2 else 1] is not None]
         check(c["n"] > 10, f"{c['id']}: {c['n']} data points in view")
         if not spec["fixed"]:
             check(c["last"] == rows[-1][0], f"{c['id']}: last date on chart {c['last']} = last date in data {rows[-1][0]}")
@@ -382,7 +382,8 @@ def check_data_page(browser, url, base):
     print("Licence exclusions")
     with open(ROOT / "config" / "series_catalog.csv", newline="") as f:
         import csv as _csv
-        blocked = [r["series_id"] for r in _csv.DictReader(f) if r["license"] != "public"]
+        # New York Fed files ("attribution-required") are offered with their credit (decisions.md 2026-12-23)
+        blocked = [r["series_id"] for r in _csv.DictReader(f) if r["license"] not in ("public", "attribution-required")]
     blocked += ["CFLMI"]   # the Chicago Fed LMI files are saved as CFLMI*.csv
     leaks = [str(p.relative_to(SITE)) for p in (SITE / "data").rglob("*") if any(b in p.name for b in blocked)]
     for p in (SITE / "data" / "bundles").glob("*.csv"):
@@ -1575,7 +1576,8 @@ def check_quarterly_page(browser, base) -> None:
         page.close()
 
 
-SWITCH_PAGES = {"outlook.html": 1, "job-losses.html": 5, "duration.html": 10, "leading.html": 6}
+SWITCH_PAGES = {"outlook.html": 1, "job-losses.html": 5, "duration.html": 10, "leading.html": 6,
+                "hiring.html": 3, "recession.html": 8, "economy.html": 6, "ai-work.html": 2}
 
 
 def check_switch(browser, base, href) -> None:
@@ -1687,6 +1689,7 @@ def main() -> int:
         nav.goto(base)
         links = nav.eval_on_selector_all(".pages a[href]", "els => els.map(e => e.getAttribute('href'))")
         nav.close()
+        links += [h for h in ("hiring.html", "recession.html", "economy.html", "ai-work.html") if h not in links]      # until the new menu
         check(len(links) >= 1, f"top bar links: {links}")
         # The checks don't depend on each other, so each one goes to exactly one part (see PART at the top).
         jobs = [check_wording, lambda: check_estimates(browser, base), lambda: check_summary(browser, base)]

@@ -312,4 +312,4 @@ def build(built: datetime) -> dict:
         fred("UMCSENT"), "Consumer sentiment", "Index (1966 Q1 = 100)", "%{y:.1f}", "consumer_sentiment_index",
         downloadable=False))
 
-    return {"intro": INTRO, "summary": summary_table(live), "charts": charts}
+    return {"intro": INTRO, "summary": summary_table(live), "triggers_link": "outlook.html#triggers", "charts": charts}

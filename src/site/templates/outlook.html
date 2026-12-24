@@ -114,31 +114,10 @@
     </div>
   </section>
 
-  <section class="card" id="triggers" aria-labelledby="tr-title">
-    <h2 id="tr-title">Confirmation triggers</h2>
-    <p class="why">Has deterioration already begun? {{ triggers.rule }} These are simple, well-known rules. Red on the
-      Sahm indicator or new claims means the event the score warns about has started; in past recessions red came in the
-      month the event started or 1–3 months after. The score above is the early warning; these confirm it.
-      <span class="muted">Confirmation status:</span>
-      <span class="signal signal-sm signal-{{ triggers.overall.colour }}"><span aria-hidden="true">{{ triggers.overall.icon }}</span> {{ triggers.overall.label }}</span></p>
-  </section>
+{% include "parts/triggers.html" %}
 </div>
 
-{%- if watch %}
-<section class="card outlook-section" id="warning-levels" aria-labelledby="wl-title">
-  <h2 id="wl-title">What to watch</h2>
-  <ol class="stand-watch">
-    {%- for w in watch["items"] %}
-    <li><strong>{{ w.bold }}</strong>
-      {%- if w.meter is not none %} <span class="meter" role="img" aria-label="{{ w.label }}"><i style="width:{{ [w.meter, 2]|max }}%"></i><b></b></span>{% endif %}
-      {{- w.text }}</li>
-    {%- endfor %}
-  </ol>
-  {%- if watch.closing %}
-  <p class="stand-small">{{ watch.closing }}</p>
-  {%- endif %}
-</section>
-{%- endif %}
+{% include "parts/warning_levels.html" %}
 
 {{ number_tiles(tiles) }}
 
@@ -148,55 +127,9 @@
   {%- endfor %}
 </div>
 
-<section class="card outlook-section" aria-labelledby="trt-title">
-  <h2 id="trt-title">Trigger detail</h2>
-  <div class="table-scroll">
-  <table class="model-table">
-    <thead><tr><th>Trigger</th><th>Rule</th><th class="num">Value</th><th>Colour</th><th>Last change</th></tr></thead>
-    <tbody>
-      {%- for r in triggers.panel %}
-      <tr><td>{{ r.name }}{% if r.note %}<span class="block muted">{{ r.note }}</span>{% endif %}</td>
-        <td class="small">{{ r.rule }}</td><td class="num">{{ r.value }}</td>
-        <td><span class="signal signal-sm signal-{{ r.signal.colour }}"><span aria-hidden="true">{{ r.signal.icon }}</span> {{ r.signal.label }}</span></td>
-        <td class="small">{{ r.change }}</td></tr>
-      {%- endfor %}
-      {%- for r in triggers.context %}
-      <tr class="muted"><td>{{ r.name }}<span class="block">shown for context</span></td>
-        <td class="small">{{ r.rule }}</td><td class="num">{{ r.value }}</td><td>—</td><td class="small"></td></tr>
-      {%- endfor %}
-    </tbody>
-  </table>
-  </div>
-  <p class="chart-footer">* The NFCI is revised after first publication; its values as published at the time exist only
-    from 2011, so earlier tests use revised values. Monthly triggers are judged as of each month's last day with the data
-    published by then; "this week" = today's run.</p>
-</section>
+{% include "parts/trigger_detail.html" %}
 
-<section class="card outlook-section" aria-labelledby="fc-title">
-  <h2 id="fc-title">Forecasts</h2>
-  <p class="why">Middle value and ranges that held 50% and 80% of outcomes in testing. Shown only for the targets and
-    horizons that passed the test (bands about right and more accurate than assuming no change).</p>
-  <div class="table-scroll">
-  <table class="model-table">
-    <thead><tr><th>Target</th><th>Horizon</th><th class="num">Middle</th><th class="num">50% range</th><th class="num">80% range</th>{% if tail_horizons %}<th>Chance of a rise of 0.5 pt or more</th>{% endif %}<th>Benchmark</th></tr></thead>
-    <tbody>
-      {%- for r in forecasts %}
-      <tr><td>{{ r.target }}</td><td>{{ r.horizon }}</td><td class="num{% if r.median_muted %} muted{% endif %}">{{ r.median }}</td><td class="num">{{ r.b50 }}</td>
-        <td class="num">{{ r.b80 }}</td>{% if tail_horizons %}<td class="tail-chance">{% if r.tail_base %}{{ r.tail }} <span class="muted small">({{ r.tail_base }})</span>{% else %}{{ r.tail or "" }}{% endif %}</td>{% endif %}<td class="small">{{ r.bench }}</td></tr>
-      {%- endfor %}
-    </tbody>
-  </table>
-  </div>
-  <p class="chart-footer">Professional forecasters' consensus has been a better single-number forecast than our middle
-    value; the value of these ranges is their width and their tilt toward downturns. Since 2022 the middle line has run
-    0.1–0.3 pt below what happened. Not shown: initial-claims forecasts (no more accurate than assuming no change in
-    testing) and 52-week continuing-claims ranges (too narrow in testing). FOMC median: FRED series
-    <a href="https://fred.stlouisfed.org/series/UNRATEMD">UNRATEMD</a>, for comparison only.{% if tail_horizons %}
-    Chance of a rise of 0.5 pt or more: the share of the forecast's simulated outcomes at least half a point above the
-    latest rate, shown at {{ tail_horizons | join(" and ") }} months, where in testing (2000–2026, excluding 2020) the
-    stated chances matched how often it happened; "usual" = how often it happened across all those forecasts. Not shown
-    at other horizons: there the stated chances did not match closely enough in testing.{% endif %}</p>
-</section>
+{% include "parts/forecasts.html" %}
 
 <section class="card outlook-section" id="track" aria-labelledby="tk-title">
   <h2 id="tk-title">Track record</h2>
@@ -350,18 +283,7 @@
   </details>
   <details>
     <summary>What the forecast ranges can and can't do</summary>
-    <p>Each range mixes two things: a "quiet times" path fitted on months with no event near, and the paths that followed
-      past events, weighted by the score's probability for the matching window. When risk rises, the upper side of the
-      range stretches toward past downturns, so the fan is lopsided. The ranges held about the right share of outcomes in
-      testing overall, and the middle line beat "no change" by 13–27%. They were weakest when it mattered most: in forecasts made
-      once an event was under way, the 80% range for unemployment held only about two-thirds to three-quarters of
-      outcomes, and in the 2008–09 downturn the middle line ran 0.2 to 0.6 point too low. During a downturn, treat the upper edge of the range as a floor for
-      planning, and look at the what-if paths. But professional
-      forecasters' consensus has been a better single-number forecast than our middle line (about 15–20% lower error):
-      use the range and the tilt, not the middle line. In 2022–26 unemployment drifted up slowly without an event, and the
-      middle line ran 0.1–0.3 point below what happened; across all late-cycle periods since 2000 there is no such lean,
-      so it was not corrected. The 12-month range is lower confidence.</p>
-  </details>
+{% include "parts/ranges_limits.html" %}  </details>
   <details>
     <summary>2020</summary>
     <p>The pandemic was not foreseeable from these inputs. The score was 51% in December 2019 (a claims bump), 5% in
