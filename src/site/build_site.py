@@ -108,6 +108,8 @@ def stale_badge() -> dict | None:
     if not path.exists():
         return {"count": None, "text": "Data health check not available", "list": ""}
     h = pd.read_csv(path, dtype=str).fillna("")
+    if "on_site" in h:
+        h = h[h["on_site"] != "no"]      # series collected for later pages: not shown, so no badge
     # h["flags"], not h.flags: pandas DataFrames already have a built-in attribute called .flags
     stale = h[h["flags"].str.contains("stale|no data", regex=True) | (h["status"] == "FAIL")]
     if stale.empty:

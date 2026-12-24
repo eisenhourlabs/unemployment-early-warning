@@ -3,7 +3,8 @@ FRED fetcher: downloads every active FRED series listed in config/series_catalog
 
 What it does, step by step:
   1. Reads your FRED API key (from config/.env on your PC, or from a GitHub secret in the cloud).
-  2. Reads the series catalog and picks rows where fetcher == "fred" and status == "active".
+  2. Reads the series catalog and picks rows where fetcher == "fred" and status == "active" or "collected"
+     ("collected" = downloaded and checked, but not yet shown or offered anywhere on the site).
      Rows whose ID starts with STATE_ (fetcher fred) are expanded to one series per state in config/states.csv:
      the 50 states and DC, 51 x 3 = 153 series (Phase 4; until then only the 44 weighted states).
   3. Downloads each series' history from the FRED API, from 1990 or from the catalog's history_start
@@ -65,8 +66,8 @@ def load_api_key() -> str:
     return key
 
 
-def series_to_fetch(only=None) -> dict[str, str]:
-    """Build the FRED series list from the catalog, as {series_id: tier}.
+def series_to_fetch(only=None, statuses=("active", "collected")) -> dict[str, str]:
+    """Build the FRED series list from the catalog, as {series_id: tier}. The site asks for "active" rows only.
 
     Per-state series inherit the tier of their STATE_ template row.
     """
@@ -77,7 +78,7 @@ def series_to_fetch(only=None) -> dict[str, str]:
     tiers = {}   # dicts keep insertion order, so series are fetched in catalog order
     with open(CATALOG) as f:
         for row in csv.DictReader(f):
-            if row["fetcher"] != "fred" or row.get("status", "active") != "active":
+            if row["fetcher"] != "fred" or row.get("status", "active") not in statuses:
                 continue
             sid = row["series_id"]
             if sid.startswith("STATE_"):

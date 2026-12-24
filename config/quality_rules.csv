@@ -17,6 +17,19 @@ max_age_days,PERMIT,85,Census building permits come out mid-month for the prior 
 max_age_days,DRTSCILM,130,Senior Loan Officer Survey: quarterly; dated the first day of the quarter; published about 5 weeks after it starts (review WP6)
 max_age_days,CFLMI*,45,Chicago Fed LMI (local-only since Phase 4): monthly dated by BLS reference week; twice-monthly releases
 max_age_days,RPLS*,45,Revelio RPLS (Phase 4 stage 4d): monthly; brief allows 45 days
+max_age_days,default:biweekly,35,Every two weeks (three at year end); published 4 days after the round closes
+max_age_days,RECPROUSM156N,110,Dated the 1st; published about two months after the month
+max_age_days,NYFED_RECPROB,80,Dated the 1st of the month of the yields; published the following month
+max_age_days,FED_EBP*,80,Dated the 1st; published on the 4th business day of the following month
+max_age_days,CPIAUCSL,85,Dated the 1st; published mid-month for the prior month
+max_age_days,RSAFS,85,As CPIAUCSL
+max_age_days,PSAVERT,105,Dated the 1st; published at the end of the following month
+max_age_days,DSPIC96,105,As PSAVERT
+max_age_days,PCEPILFE,105,As PSAVERT
+max_age_days,GDPC1,225,Dated the first day of the quarter; the next quarter arrives about 7 months later
+max_age_days,DRCCLACBS,255,Dated the first day of the quarter; published about 2 months after it ends
+max_age_days,DRTSCLCC,130,As DRTSCILM
+max_age_days,NYFED_HHDC*,235,Dated the first day of the quarter; published about 6 weeks after it ends
 max_age_days,DOL:national_weekly_eta539.csv:*,42,ETA 539 national report ran 4 weeks behind on 2026-11-07 (latest 2026-10-10); revisit after a few weeks of observation
 max_age_days,DOL:national_weekly.csv:cc_*,21,As CCSA
 max_age_days,DOL:claims_rates_weekly.csv:cc_*,21,As CCSA
@@ -33,6 +46,11 @@ known_gap,UNEMPLOY,2025-10-01,As UNRATE (household survey)
 known_gap,LNS13026638,2025-10-01,As UNRATE (household survey)
 known_gap,LNS13023653,2025-10-01,As UNRATE (household survey)
 known_gap,LNS12032194,2025-10-01,As UNRATE (household survey)
+known_gap,UEMPMEAN,2025-10-01,As UNRATE (household survey)
+known_gap,LNS11300060,2025-10-01,As UNRATE (household survey)
+known_gap,LNS14027662,2025-10-01,As UNRATE (household survey)
+known_gap,LNS14000036,2025-10-01,As UNRATE (household survey)
+known_gap,CPIAUCSL,2025-10-01,No October 2025 consumer price index (shutdown)
 known_gap,SAHMREALTIME,2025-10-01,Built from UNRATE
 known_gap,??UR,2025-10-01,No October 2025 state unemployment rates (LAUS; shutdown)
 known_gap,CFLMIPROB*,2025-10-01,Chicago Fed probabilities not published for October 2025 (shutdown)
@@ -50,3 +68,4 @@ skip,CFLMIFORECASTREV*,,One-off revised forecast published only for October 2025
 outlier_window_years,*,3,Trailing window of period-to-period changes (decision 2026-11-07)
 outlier_z,*,6,Flag when |robust z| of the latest change exceeds this (median / 1.4826 x MAD)
 skip,UNRATEMD,,FOMC median projection: a few year-end values (reference marker only), not a monthly series; gap and age checks do not apply
+skip,FEDTARMD,,As UNRATEMD: a few year-end projections; not a monthly series

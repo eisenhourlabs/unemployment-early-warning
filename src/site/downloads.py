@@ -147,7 +147,7 @@ def fred_entries() -> list[dict]:
     cat = catalog()
     meta = pd.read_csv(PROCESSED / "_metadata.csv").set_index("series_id")
     entries = []
-    for sid in series_to_fetch():
+    for sid in series_to_fetch(statuses=("active",)):   # not the "collected" ones
         row = catalog_row_for(sid, cat)
         if row["license"] != "public":
             continue   # never offered (licence)
