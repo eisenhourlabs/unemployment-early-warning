@@ -210,7 +210,7 @@ def add_fomc_next(live: dict) -> None:
         fm["next"] = nxt
 
 
-# Review WP4: the provisional "event under way" banner (Overview score panel, Outlook header)
+# Review WP4: the provisional "event under way" banner (Outlook header; one line on the Summary page)
 EVENT_REASON = {"claims": "new claims are 25% or more above their low of the past year",
                 "unemployment": "unemployment's 3-month average is 0.5 point or more above its low"}
 EVENT_REASON["both"] = EVENT_REASON["claims"] + " and " + EVENT_REASON["unemployment"]
@@ -359,7 +359,7 @@ def tail_shown() -> dict[int, float]:
 
 # Review WP8 test T2 (docs/model_tests_severity_watch.md): the Duration watch band shares held on data as known at the
 # time (1968-1999 and 2000-2026, both outcomes; data/model/severity_watch_realtime.csv), so the wording with fractions
-# and the small table are shown (Duration watch card, Overview "Where things stand"). False = the words-only wording.
+# and the small table are shown (Duration watch card). False = the words-only wording.
 T2_PASSED = True
 
 

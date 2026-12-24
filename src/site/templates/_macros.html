@@ -1,4 +1,4 @@
-{#- Pieces shared by several pages. Import with:  {% from "_macros.html" import chart_card %} -#}
+{#- Pieces shared by several pages. Import with:  {% from "_macros.html" import chart_card, number_tiles, changes_card %} -#}
 
 {% macro chart_card(c) -%}
 <section class="card chart-card{% if c.wide %} wide{% endif %}" id="card-{{ c.id }}" aria-labelledby="{{ c.id }}-title">
@@ -58,5 +58,38 @@
   {%- else %}
   <p class="chart-footer">{{ c.no_download_note or "Not available for download (licensed data)." }}</p>
   {%- endif %}
+</section>
+{%- endmacro %}
+
+{#- Number tiles (level, changes, place in history), from overview.build_tiles -#}
+{% macro number_tiles(tiles) -%}
+<div class="tiles number-tiles">
+  {%- for t in tiles %}
+  <section class="card tile{% if t.edge %} edge-{{ t.edge }}{% endif %}">
+    <h3>{{ t.name }}</h3>
+    <p class="tile-value">{{ t.value }}</p>
+    <p class="tile-asof">{{ t.as_of }}</p>
+    {%- if t.changes %}
+    <ul class="tile-changes">
+      {%- for ch in t.changes %}
+      <li>{{ ch }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <p class="tile-pct">{{ t.percentile }}</p>
+  </section>
+  {%- endfor %}
+</div>
+<p class="note">Percentile: share of all past observations at or below the latest value.</p>
+{%- endmacro %}
+
+{% macro changes_card(sentences) -%}
+<section class="card changes" aria-labelledby="changes-title">
+  <h2 id="changes-title">What changed this week</h2>
+  <ul>
+    {%- for s in sentences %}
+    <li>{{ s }}</li>
+    {%- endfor %}
+  </ul>
 </section>
 {%- endmacro %}

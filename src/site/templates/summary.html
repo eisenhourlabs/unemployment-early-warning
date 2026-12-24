@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{#- Summary page: the answer in under a minute, 250 words at most before anything is opened (src/checks/check_site.py). -#}
+
+{% block content %}
+{%- for n in notes %}
+<p class="model-note {{ n.cls }}" role="status">⚠ {{ n.text }} <a href="{{ n.link[0] }}">{{ n.link[1] }}</a></p>
+{%- endfor %}
+<h1 class="sum-sentence">{{ sentence }}</h1>
+
+<div class="sum-tiles">
+  {%- for t in tiles %}
+  <section class="card sum-tile" aria-labelledby="tile-{{ loop.index }}">
+    <h2 id="tile-{{ loop.index }}">{{ t.name }}</h2>
+    <span class="stand-badge signal-{{ t.status.colour }}"><span aria-hidden="true">{{ t.icon }}</span> {{ t.status.word }}</span>
+    <div class="sum-figure"><p><strong>{{ t.figure }}</strong> {{ t.unit }}</p>{{ t.spark | safe }}</div>
+    <p class="sum-dir">3 months: {{ t.dir[0] }}<br>12 months: {{ t.dir[1] }}</p>
+    <p class="sum-asof">{{ t.asof }}</p>
+    <p class="sum-link"><a href="{{ t.link[0] }}">{{ t.link[1] }}</a></p>
+  </section>
+  {%- endfor %}
+</div>
+
+<div class="sum-lists">
+  <section class="card" id="changes" aria-labelledby="changes-title">
+    <h2 id="changes-title">What changed since last month</h2>
+    <ul>
+      {%- for s in changes %}
+      <li>{{ s }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="card" id="next" aria-labelledby="next-title">
+    <h2 id="next-title">What to watch next</h2>
+    <ul>
+      {%- for r in next_releases %}
+      <li>{{ r.when }}: {{ r.what }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="card" id="card-{{ charts.unemployment.id }}" aria-labelledby="trend-title">
+  <div class="sum-chart-head">
+    <h2 id="trend-title">Unemployment rate</h2>
+    <div class="timecontrol" role="group" aria-label="Time range for the charts on this page">
+      {%- for key, label in chart_views %}
+      <button type="button" data-range="{{ key }}" aria-pressed="{{ 'true' if key == default_range else 'false' }}">{{ label }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="chart" id="chart-{{ charts.unemployment.id }}" role="img" aria-label="Unemployment rate chart"></div>
+  <p class="chart-footer">Shaded: recessions. Gap: no October 2025 survey.
+    <a href="outlook.html?range=5y#card-unemployment-rate">Forecast ranges and download →</a></p>
+</section>
+
+<details class="card sum-more" id="recession-gauges">
+  <summary>Recession gauges</summary>
+  <div class="table-scroll">
+  <table class="model-table">
+    <thead><tr><th>Gauge</th><th class="num">Latest</th><th>Warning level</th><th>Now</th><th>Data for</th></tr></thead>
+    <tbody>
+      {%- for g in gauges %}
+      <tr><td><a href="{{ g.link }}">{{ g.name }}</a><span class="block muted">{{ g.says }}</span></td><td class="num">{{ g.value }}</td>
+        <td>{{ g.level }}</td><td>{{ g.state }}</td><td>{{ g.asof }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="why">The tile counts how many gauges are at their warning level. The count is not a probability, and the gauges are
+    not independent. Two or more is shown in red. One alone has no alarm colour, because on past data it was usually a
+    false alarm.</p>
+  <p class="why">Replayed since 2001, the red reading mostly confirmed recessions that had already begun; it rarely came before
+    one. {{ record.risk }} red months were false alarms (no recession within 12 months).</p>
+</details>
+
+<details class="card sum-more" id="credit-figures">
+  <summary>Consumer credit figures</summary>
+  <div class="table-scroll">
+  <table class="model-table">
+    <thead><tr><th>Measure</th><th class="num">Latest</th><th class="num">A year earlier</th><th>Against its history</th><th>Data for</th></tr></thead>
+    <tbody>
+      {%- for c in credit %}
+      <tr><td><a href="{{ c.link }}">{{ c.name }}</a></td><td class="num">{{ c.value }}</td><td class="num">{{ c.before }}</td>
+        <td>{{ c.rank }}</td><td>{{ c.asof }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="why">These figures are quarterly and come out six weeks to two months after the quarter ends. The status follows the
+    majority of the three measures, so one of them can be high while the status says Steady.</p>
+</details>
+
+<details class="card sum-more" id="status-rules">
+  <summary>How the statuses are set</summary>
+  <p class="why">Fixed rules, written down before they were tested on past data. A status describes conditions now; it does not
+    predict. "Better" and "worse" compare the latest figure with 3 and 12 months earlier and never change the status.</p>
+  <ul class="why">
+    <li><strong>Job losses.</strong> Jumping (red) or Rising (amber): new claims 25% or 15% above their lowest 4-week average of the past
+      year. High (amber): not rising, but the claims rate is in the top quarter of its past 10 years. Low: in the bottom half.
+      Normal: in between.</li>
+    <li><strong>Hiring.</strong> Shrinking (red): payrolls falling on a 3-month average. Slow (amber): fewer than 75,000 jobs a month, or
+      a hires rate below 3.5%. Otherwise Solid.</li>
+    <li><strong>Time out of work.</strong> The household survey's typical time out of work and its share out of work 27 weeks or more, against a
+      year earlier: Lengthening fast (red) when up 1.5 weeks and 3 points, Lengthening (amber) from about half that. The
+      number on benefits against a year ago can also raise the status.</li>
+    <li><strong>Recession risk.</strong> How many of four published gauges are at a warning level: none is Quiet, two or more is Warning (red).</li>
+    <li><strong>Consumer credit.</strong> Two of three late-payment measures up 10% (Worsening, amber) or 20% (Worsening fast, red) on a year
+      earlier; High (amber) when two of three are in the top quarter of their history; Improving when two of three are down 10%.
+      Otherwise Steady.</li>
+  </ul>
+  <p class="why"><strong>How they did on past data, 2001 to 2026.</strong> Amber or red months that were false alarms: job losses {{ record.jobs }}
+    (the test set beforehand allowed half, so this rule failed it; it is kept as a description of layoffs now), consumer credit
+    {{ record.credit }}, time out of work {{ record.time }}. Most of this uses today's revised figures, which flatters the result, and
+    there were only three recessions.</p>
+  <p class="why"><strong>Sources.</strong> Labor Department (claims); Bureau of Labor Statistics (payrolls, hires, time out of work,
+    unemployment); Federal Reserve Board (late card payments at banks; bond-market gauge); Chauvet and Piger, and the Sahm
+    indicator, via FRED; New York Fed (yield-curve recession probability); New York Fed Consumer Credit Panel / Equifax
+    (balances becoming 90+ days late).</p>
+</details>
+
+<p class="note">Credits: New York Fed (recession probability); New York Fed Consumer Credit Panel / Equifax.</p>
+{% endblock %}

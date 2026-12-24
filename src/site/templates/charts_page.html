@@ -1,12 +1,18 @@
 {% extends "base.html" %}
 {#- A page that is a heading, a short intro and a grid of chart cards (Job Losses, Duration, ...). -#}
-{% from "_macros.html" import chart_card %}
+{% from "_macros.html" import chart_card, number_tiles, changes_card %}
 
 {% block content %}
 <div class="page-intro">
   <h1>{{ heading }}</h1>
   <p>{{ intro }}</p>
 </div>
+{%- if sentences %}
+{{ changes_card(sentences) }}
+{%- endif %}
+{%- if tiles %}
+{{ number_tiles(tiles) }}
+{%- endif %}
 {%- if watch %}
 <section class="card watch-card" id="card-duration-watch" aria-labelledby="duration-watch-title">
   <div class="score-head">

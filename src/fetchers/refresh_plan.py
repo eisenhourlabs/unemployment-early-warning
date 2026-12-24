@@ -126,7 +126,7 @@ def main(args: list[str]) -> int:
     from fred_fetcher import LOG_FILE, PROCESSED, load_api_key, series_to_fetch
     now = datetime.now(timezone.utc)
     ids = list(series_to_fetch())
-    shown = series_to_fetch(statuses=("active",))
+    shown = series_to_fetch(statuses=("active", "summary"))
     if "--all" in args:
         due = ids
     else:

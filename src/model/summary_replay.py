@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "site"))
 from common import claims_weekly  # noqa: E402
-from status_rules import credit_status, job_loss_status, recession_status  # noqa: E402
+from status_rules import RELEASE_LAG, credit_status, job_loss_status, recession_status  # noqa: E402
 
 MODEL = ROOT / "data" / "model"
 PERIODS = {"2001-03": ("2001-01", "2003-12"), "2007-10": ("2007-01", "2010-12"), "2020-21": ("2020-01", "2021-12"),
@@ -35,20 +35,20 @@ def read(sid: str, col: str = "value") -> pd.Series:
 def replay() -> pd.DataFrame:
     claims4 = read("IC4WSA")
     rate4 = claims_weekly().set_index("week_ended")["ic_rate_sa_4wk_per10k"].dropna()
-    gauges = {"yield_curve": (read("NYFED_RECPROB"), 45), "current_data": (read("RECPROUSM156N"), 65),
-              "sahm": (read("SAHMREALTIME"), 40), "bond_market": (read("FED_EBP", "recession_prob_pct"), 38)}
+    gauges = {"yield_curve": read("NYFED_RECPROB"), "current_data": read("RECPROUSM156N"),
+              "sahm": read("SAHMREALTIME"), "bond_market": read("FED_EBP", "recession_prob_pct")}
     cards = read("DRCCLACBS")
-    credit = {"bank_cards": (cards, 150), "new_late_cards": (read("NYFED_HHDC", "card_pct"), 132),
-              "new_late_autos": (read("NYFED_HHDC", "auto_pct"), 132)}
+    credit = {"bank_cards": cards, "new_late_cards": read("NYFED_HHDC", "card_pct"),
+              "new_late_autos": read("NYFED_HHDC", "auto_pct")}
     rec = read("USREC")
     ur = read("UNRATE").asfreq("MS").rolling(3, min_periods=2).mean()
     rows = []
     for month in pd.date_range("2001-01-01", "2026-11-01", freq="MS"):
         day = month + pd.offsets.MonthEnd(0)
-        known = lambda s, lag: s[s.index + pd.Timedelta(days=lag) <= day]
-        jobs = job_loss_status(known(claims4, 5), known(rate4, 5), day)
-        risk = recession_status({k: known(*v) for k, v in gauges.items()}, day)
-        cr = credit_status({k: known(*v) for k, v in credit.items()}, day, min_usable=1)
+        known = lambda s, key: s[s.index + pd.Timedelta(days=RELEASE_LAG[key]) <= day]
+        jobs = job_loss_status(known(claims4, "claims"), known(rate4, "claims"), day)
+        risk = recession_status({k: known(s, k) for k, s in gauges.items()}, day)
+        cr = credit_status({k: known(s, k) for k, s in credit.items()}, day, min_usable=1)
 
         # What happened next, on today's figures (None = not known yet)
         at = lambda s, k: s.get(month + pd.DateOffset(months=k))

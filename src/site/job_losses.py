@@ -12,7 +12,7 @@ import plotly.graph_objects as go
 from common import (WHATIF_FOOTER, add_whatif, whatif_table, bars_with_average, claims_weekly, fred, line_chart, lines_chart,
                     model_output,
                     ordinal, seasonal_chart, weekly_claims_chart, with_outlook, year_ago_change_pct)
-from overview import ic_rate_chart
+from overview import build_tiles, ic_rate_chart, what_changed
 
 INTRO = ("How many people are losing jobs. State UI initial claims are the fastest signal, published every "
          "Thursday; payrolls, JOLTS and the household survey confirm it monthly. Claims are applications under "
@@ -46,7 +46,7 @@ def ic_outlook(c: dict, live: dict) -> dict:
                                      "Initial claims rate (4-week average), per 10,000 covered workers")
     notes = [n for n in [score_driver_line(live)] if n]
     notes.append("We don't show a forecast range for initial claims: in testing it was no more accurate than assuming "
-                 "no change. The early-warning score (Overview, Outlook) is our forward view of new claims.")
+                 "no change. The early-warning score (Outlook) is our forward view of new claims.")
     return with_outlook(c, fig, None, whatif_ahead, notes,
                         WHATIF_FOOTER.replace("from today's level", "from the latest 4-week average"))
 
@@ -57,7 +57,7 @@ def build(built: datetime) -> dict:
     live = model_output(built)["live"]
     charts = []
 
-    # 1. SA initial claims rate (same chart as the Overview), full width; Phase 3: what-if paths and notes
+    # 1. SA initial claims rate full width; Phase 3: what-if paths and notes
     ic = ic_rate_chart(claims, wide=True)
     charts.append(ic_outlook(ic, live) if live else ic)
     if live:   # review WP7 (P3)
@@ -155,4 +155,5 @@ def build(built: datetime) -> dict:
         "Thousands of jobs", "%{y:+,.0f}k",
         ["month", "adp_private_change_thousands", "bls_private_change_thousands"], zero_line=True))
 
-    return {"intro": INTRO, "charts": charts}
+    return {"intro": INTRO, "charts": charts, "tiles": build_tiles(claims, live)[1:3],
+            "sentences": what_changed(claims, built, live)}

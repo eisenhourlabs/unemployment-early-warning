@@ -233,7 +233,7 @@
         return;
       }
       current = { key: b.dataset.range, from: null, to: null };
-      customForm.hidden = true;
+      if (customForm) customForm.hidden = true;      // the Summary page's switch has no custom dates
       markButtons(); writeUrl(); applyPageRange();
     });
   });
@@ -384,6 +384,17 @@
   // What states.js uses: the end of the time setting, a redraw (after a view switch) and the theme colours.
   window.UW = { pageEnd: pageEnd, redraw: redrawAll, themeName: themeName, themes: THEMES };
 
+  // A link to a closed box (Summary page: gauges, credit figures) opens it.
+  function openTarget() {
+    var el = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  document.addEventListener("click", function (e) {      // the same link again: no hashchange
+    var a = e.target.closest("a[href^='#']");
+    if (a && a.getAttribute("href") === window.location.hash) openTarget();
+  });
+
   // ---------------------------------------------------------------- start
   readUrl();
   markButtons();
@@ -394,5 +405,5 @@
     if (c) c.whatif = b.checked;
     showWhatifTable(b.dataset.whatif, b.checked);
   });
-  Promise.all(charts.map(draw)).then(function () { document.body.dataset.ready = "true"; });
+  Promise.all(charts.map(draw)).then(function () { document.body.dataset.ready = "true"; openTarget(); });
 })();

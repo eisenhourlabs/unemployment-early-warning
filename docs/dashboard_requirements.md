@@ -27,12 +27,18 @@ Note (2026-11-07): on the site the SA initial claims rate is shown per 10,000 co
 (`ic_rate_sa` x 100) and the continuing claims rate in percent, per docs/phase2_design.md decision 2.
 The data files keep percent.
 
-## Overview first screen (added 2026-11-12, review WP7)
-- The Overview opens with "Where things stand": claim frequency (new claims vs. their low of the past year),
-  hiring (payrolls, hires rate), claim severity (the household survey's time out of work together with people on
-  benefits vs. a year ago; the overall status is never "Falling") and the early warning, each with
-  a status word, the level at which it would turn amber / red, "What it means" and "What to watch".
-- Tiles are grouped by frequency and severity; no Sahm tile. "What changed this week" puts unusual moves first and
-  merges ordinary ones into one line.
+## Summary page (redesign stage 4, 2026-12-23; replaces the Overview)
+- The answer in under a minute: at most 250 words before anything is opened (the menu, data line and footer, the same on every
+  page, are not counted; the chart's axis labels are). `src/checks/check_site.py` enforces it.
+- One sentence built from the statuses; five tiles (Job losses, Hiring, Time out of work, Recession risk, Consumer credit), each
+  with a status word and icon, its figure, direction over 3 and 12 months, a trend line, the date of its figure and a link; three
+  lines of changes; the next release dates; one unemployment chart (2 years, 10 years, past recessions); three closed boxes.
+- Recession risk is a count of gauges, never a probability of our own. The early-warning score is not on this page.
+- Unusual conditions (deterioration under way, late or estimated claims, late jobs report, state data out of date) show as one
+  short line above the sentence, only while they last.
+
+## Detail pages
+- Outlook: the score, labelled experimental, with the recession test beside it; "What to watch"; the unemployment rate with forecast
+  ranges; "Three things to know" and "How to use the colours" without clicking.
+- Job Losses: "What changed this week" (unusual moves first) and the new-claims tiles. Duration: the benefit tiles.
 - Charts with an important limit show it as a caveat under the chart; long footers fold into "Source and method".
-- Outlook shows "Three things to know" and "How to use the colours" without clicking.

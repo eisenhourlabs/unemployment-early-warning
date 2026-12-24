@@ -87,6 +87,13 @@ CLAIMS_MAX_AGE = 21                       # days
 CREDIT_RISE, CREDIT_FAST = 0.10, 0.20     # change against the same quarter a year earlier
 CREDIT_MIN_QUARTERS = 40                  # history needed before "top quarter of its history" means anything
 CREDIT_MAX_AGE = {"bank_cards": 255, "new_late_cards": 235, "new_late_autos": 235}       # days
+# Days from the date in the file to publication: what was known on a past day (the replay, and "last month" and the
+# directions on the page). Jobs, survey and claims lags as in config/model_series.csv
+RELEASE_LAG = {"claims": 5, "continuing_claims": 12, "survey": 40, "payrolls": 40, "hires": 77, "yield_curve": 45,
+               "current_data": 65, "sahm": 40, "bond_market": 38, "bank_cards": 150, "new_late_cards": 132,
+               "new_late_autos": 132}
+# Direction: a smaller move than this is "little changed" (claims and card delinquency: share of the earlier value)
+STEP = {"claims": 0.05, "payrolls": 25.0, "median_weeks": 0.5, "gauges": 1, "bank_cards": 0.05}
 # Each gauge: warning level, months in a row it must hold, oldest usable age in days
 GAUGES = {"yield_curve": (30.0, 1, 80), "current_data": (80.0, 3, 110), "sahm": (0.50, 1, 100),
           "bond_market": (50.0, 1, 80)}
@@ -166,3 +173,13 @@ def credit_status(measures: dict[str, pd.Series], today=None, min_usable: int = 
     else:
         word, colour = "Steady", "green"
     return {"word": word, "colour": colour, "change": change, "high": high}
+
+
+def direction(now, before, measure: str, relative: bool = False, higher_is_worse: bool = True) -> str:
+    """'better', 'worse' or 'little changed' (STEP), for display only: it never changes a status."""
+    if now is None or before is None or pd.isna(now) or pd.isna(before):
+        return "not available"
+    move = now / before - 1 if relative else now - before
+    if round(abs(move), 6) < STEP[measure]:
+        return "little changed"
+    return "worse" if (move > 0) == higher_is_worse else "better"

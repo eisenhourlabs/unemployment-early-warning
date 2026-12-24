@@ -35,7 +35,7 @@ from common import DOL, PROCESSED, ROOT, fmt_date, fmt_month
 sys.path.insert(0, str(ROOT / "src" / "fetchers"))
 from fred_fetcher import series_to_fetch  # noqa: E402  (the same series list the fetcher uses)
 
-PAGE_LABELS = {"overview": "Overview", "job_losses": "Job Losses", "duration": "Duration", "leading": "Leading",
+PAGE_LABELS = {"overview": "Summary", "job_losses": "Job Losses", "duration": "Duration", "leading": "Leading",
                "states": "States", "all": "All pages"}
 SA_SHORT = {"Seasonally Adjusted": "SA", "Not Seasonally Adjusted": "NSA",
             "Seasonally Adjusted Annual Rate": "SAAR", "Smoothed Seasonally Adjusted": "SA (smoothed)"}

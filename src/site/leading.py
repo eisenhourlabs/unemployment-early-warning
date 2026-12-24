@@ -38,7 +38,7 @@ def signal_cell(sid: str, live: dict | None) -> dict | None:
         out = {"context": "Shown for context"}
         c = next((c for c in live["score"]["contributions"] if c["input"] == CONTEXT[sid]), None)
         if sid == "TEMPHELPS" and c and c.get("sentence"):
-            # Same words as the Overview driver, so the two pages never seem to disagree (3e-1 review)
+            # Same words as the Outlook driver, so the two pages never seem to disagree (3e-1 review)
             effect = "pushes the score up" if c["contribution"] > 0 else "pulls the score down"
             out["detail"] = f"{c['sentence']}; in the early-warning score this {effect}."
         return out
