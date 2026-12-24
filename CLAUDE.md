@@ -464,7 +464,7 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   (rules `src/site/status_rules.py`, replay `src/model/front_page_replay.py`, decisions.md same date). Troy kept both rules after the
   replay: Duration may be red on the survey alone, and a low hires rate alone means "Slow". Next: stage 3 (new data),
   branch claude/new-data.
-- 2026-12-23: redesign stage 3 (new data) built on branch claude/new-data: 29 FRED series and 4 other sources, all with status `collected`, so the site does not change (list, licences and reasons in decisions.md, same date). After the merge Troy adds one step to `refresh-data.yml` for `other_sources.py`. WARN stays manual. Next: stage 4 (Summary page).
+- 2026-12-23: redesign stage 3 (new data) merged (PR #21, and the `other_sources.py` step of `refresh-data.yml` in PR #22): 29 FRED series and 4 other sources, all with status `collected`, so the site does not change (list, licences and reasons in decisions.md, same date). WARN stays manual. Not yet seen: the first refresh with these sources. Next: stage 4 (Summary page), branch claude/summary-page.
 - Watch: DOL refuses our downloads (403) since Dec 16, but its data page opens in Troy's normal browser (2026-12-23), so
   automated requests are being blocked, not the connection; the Thursday run fails again from Jan 7 if nothing has arrived by then.
   If three Thursdays pass without success, bring Troy the options. FRED has state claims and covered employment, but no
