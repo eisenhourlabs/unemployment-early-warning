@@ -99,6 +99,10 @@ jobs:
         id: labor_flows
         if: ${{ !cancelled() }}
         run: python src/transforms/labor_flows.py
+      - name: Sources that are not on FRED (NY Fed, Fed Board, Census; asks only what is due, never fails)
+        id: other_sources
+        if: ${{ !cancelled() }}
+        run: python src/fetchers/other_sources.py
       - name: Shutdown fallback (estimates claims from state filings only if DOL's weekly release is overdue)
         id: fallback
         if: ${{ !cancelled() }}
