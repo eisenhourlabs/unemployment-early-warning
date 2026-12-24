@@ -107,6 +107,10 @@ jobs:
         id: fallback
         if: ${{ !cancelled() }}
         run: python src/fetchers/dol_state_fallback.py
+      - name: Quarterly figures (keeps the first complete figure of each quarter; earlier ones are never changed)
+        id: quarterly
+        if: ${{ !cancelled() }}
+        run: python src/site/quarterly.py --record
       - name: Check DOL data (fails if DOL and FRED claims differ by more than 1%)
         id: dol_checks
         if: ${{ !cancelled() }}
