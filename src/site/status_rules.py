@@ -133,7 +133,8 @@ def recession_status(gauges: dict[str, pd.Series], today=None) -> dict:
             on.append(key)
     if len(usable) < 3 and not on:
         return {**NO_DATA, "on": on, "usable": usable, "old": old}
-    word, colour = [("Quiet", "green"), ("Watch", "amber"), ("Warning", "red")][min(len(on), 2)]
+    # One gauge alone is shown without an alarm colour: in the replay it was a false alarm in 64 of 83 months
+    word, colour = [("Quiet", "green"), ("One gauge on", "neutral"), ("Warning", "red")][min(len(on), 2)]
     return {"word": word, "colour": colour, "on": on, "usable": usable, "old": old}
 
 

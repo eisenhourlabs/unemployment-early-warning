@@ -5,6 +5,8 @@ docs/decisions.md (2026-12-23, commit a330efb) before this was first run.
 
 Each row is the status on the last day of a month, from today's figures cut back by their release lag. Only the Sahm
 indicator is as published at the time, so the result is flattered.
+One rule was changed after the first run (Troy, decisions.md same date): one recession gauge alone has no colour. The
+results as first judged, with that month amber, are in decisions.md and in the git history of the two files below.
 Writes data/model/summary_replay.csv (one row a month) and summary_replay_summary.csv (one row a status and period).
 Run: .venv/bin/python src/model/summary_replay.py     (a few seconds; no key, no downloads)
 """

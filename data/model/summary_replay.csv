@@ -1,31 +1,31 @@
 month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_colour,risk_on,risk_old,rec_within_12,rec_within_6,credit,credit_colour,credit_measures,credit_higher_2q,credit_up10_4q
 2001-01,False,Jumping,red,0.269,0.253,True,Warning,red,yield_curve bond_market,,True,True,Steady,green,1,True,False
 2001-02,False,Jumping,red,0.372,0.398,True,Warning,red,yield_curve bond_market,,True,True,Steady,green,1,True,False
-2001-03,False,Jumping,red,0.454,0.496,True,Watch,amber,bond_market,,True,True,Steady,green,1,True,False
-2001-04,True,Jumping,red,0.47,0.533,True,Watch,amber,bond_market,,True,True,Steady,green,1,False,False
-2001-05,True,Jumping,red,0.401,0.544,True,Watch,amber,bond_market,,True,True,High,amber,1,False,False
-2001-06,True,Jumping,red,0.378,0.567,True,Watch,amber,bond_market,,True,True,High,amber,1,False,False
+2001-03,False,Jumping,red,0.454,0.496,True,One gauge on,neutral,bond_market,,True,True,Steady,green,1,True,False
+2001-04,True,Jumping,red,0.47,0.533,True,One gauge on,neutral,bond_market,,True,True,Steady,green,1,False,False
+2001-05,True,Jumping,red,0.401,0.544,True,One gauge on,neutral,bond_market,,True,True,High,amber,1,False,False
+2001-06,True,Jumping,red,0.378,0.567,True,One gauge on,neutral,bond_market,,True,True,High,amber,1,False,False
 2001-07,True,Jumping,red,0.358,0.575,True,Warning,red,sahm bond_market,,True,True,High,amber,1,False,False
 2001-08,True,Jumping,red,0.34,0.571,True,Warning,red,sahm bond_market,,True,True,High,amber,1,False,False
 2001-09,True,Jumping,red,0.396,0.693,True,Warning,red,sahm bond_market,,True,True,High,amber,1,False,False
 2001-10,True,Jumping,red,0.638,0.902,True,Warning,red,sahm bond_market,,True,True,High,amber,1,True,False
 2001-11,True,Jumping,red,0.339,0.885,True,Warning,red,sahm bond_market,,True,True,Worsening,amber,1,True,False
-2001-12,False,Rising,amber,0.231,0.695,False,Watch,amber,sahm,,False,False,Worsening,amber,1,True,False
-2002-01,False,Rising,amber,0.201,0.638,False,Watch,amber,sahm,,False,False,Worsening,amber,1,False,False
-2002-02,False,Normal,green,0.075,0.561,False,Watch,amber,sahm,,False,False,Steady,green,1,False,False
+2001-12,False,Rising,amber,0.231,0.695,False,One gauge on,neutral,sahm,,False,False,Worsening,amber,1,True,False
+2002-01,False,Rising,amber,0.201,0.638,False,One gauge on,neutral,sahm,,False,False,Worsening,amber,1,False,False
+2002-02,False,Normal,green,0.075,0.561,False,One gauge on,neutral,sahm,,False,False,Steady,green,1,False,False
 2002-03,False,Normal,green,0.033,0.573,False,Warning,red,sahm bond_market,,False,False,Steady,green,1,False,False
-2002-04,False,High,amber,0.136,0.912,False,Watch,amber,sahm,,False,False,Steady,green,1,True,False
-2002-05,False,Normal,green,0.042,0.661,False,Watch,amber,sahm,,False,False,High,amber,1,True,False
-2002-06,False,Low,green,-0.01,0.464,False,Watch,amber,sahm,,False,False,High,amber,1,True,False
+2002-04,False,High,amber,0.136,0.912,False,One gauge on,neutral,sahm,,False,False,Steady,green,1,True,False
+2002-05,False,Normal,green,0.042,0.661,False,One gauge on,neutral,sahm,,False,False,High,amber,1,True,False
+2002-06,False,Low,green,-0.01,0.464,False,One gauge on,neutral,sahm,,False,False,High,amber,1,True,False
 2002-07,False,Low,green,-0.006,0.456,False,Warning,red,sahm bond_market,,False,False,High,amber,1,False,False
 2002-08,False,Normal,green,0.022,0.552,False,Warning,red,sahm bond_market,,False,False,Steady,green,1,False,False
 2002-09,False,Normal,green,0.054,0.68,False,Warning,red,sahm bond_market,,False,False,Steady,green,1,False,False
 2002-10,False,Normal,green,0.058,0.715,True,Warning,red,sahm bond_market,,False,False,Steady,green,1,False,False
 2002-11,False,Normal,green,0.029,0.609,False,Warning,red,sahm bond_market,,False,False,High,amber,1,False,False
-2002-12,False,Normal,green,0.055,0.716,False,Watch,amber,bond_market,,False,False,High,amber,1,False,False
-2003-01,False,Normal,green,0.026,0.617,False,Watch,amber,bond_market,,False,False,High,amber,1,False,False
-2003-02,False,High,amber,0.068,0.789,False,Watch,amber,bond_market,,False,False,High,amber,1,False,False
-2003-03,False,High,amber,0.105,0.906,False,Watch,amber,bond_market,,False,False,High,amber,1,False,False
+2002-12,False,Normal,green,0.055,0.716,False,One gauge on,neutral,bond_market,,False,False,High,amber,1,False,False
+2003-01,False,Normal,green,0.026,0.617,False,One gauge on,neutral,bond_market,,False,False,High,amber,1,False,False
+2003-02,False,High,amber,0.068,0.789,False,One gauge on,neutral,bond_market,,False,False,High,amber,1,False,False
+2003-03,False,High,amber,0.105,0.906,False,One gauge on,neutral,bond_market,,False,False,High,amber,1,False,False
 2003-04,False,High,amber,0.128,0.954,False,Quiet,green,,,False,False,High,amber,1,False,False
 2003-05,False,High,amber,0.097,0.881,False,Quiet,green,,,False,False,Steady,green,1,False,False
 2003-06,False,High,amber,0.097,0.875,False,Quiet,green,,,False,False,Steady,green,1,False,False
@@ -67,16 +67,16 @@ month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_
 2006-06,False,Low,green,0.066,0.1,False,Quiet,green,,,False,False,Steady,green,3,False,False
 2006-07,False,Low,green,0.12,0.188,False,Quiet,green,,,False,False,Steady,green,3,False,False
 2006-08,False,Low,green,0.097,0.159,False,Quiet,green,,,False,False,Steady,green,3,False,False
-2006-09,False,Low,green,0.11,0.18,False,Watch,amber,yield_curve,,False,False,Steady,green,3,False,False
-2006-10,False,Low,green,0.085,0.128,False,Watch,amber,yield_curve,,False,False,Steady,green,3,True,True
-2006-11,False,Low,green,0.139,0.264,False,Watch,amber,yield_curve,,False,False,Steady,green,3,True,True
-2006-12,False,Low,green,0.116,0.195,False,Watch,amber,yield_curve,,False,False,Steady,green,3,True,True
-2007-01,False,Low,green,0.136,0.251,False,Watch,amber,yield_curve,,True,False,Steady,green,3,True,True
-2007-02,False,Low,green,0.109,0.188,False,Watch,amber,yield_curve,,True,False,Worsening,amber,3,True,True
-2007-03,False,Low,green,0.047,0.105,True,Watch,amber,yield_curve,,True,False,Worsening,amber,3,True,True
-2007-04,False,Low,green,0.075,0.211,True,Watch,amber,yield_curve,,True,False,Worsening,amber,3,True,True
-2007-05,False,Low,green,0.007,0.071,True,Watch,amber,yield_curve,,True,False,Worsening,amber,3,True,True
-2007-06,False,Low,green,0.042,0.157,True,Watch,amber,yield_curve,,True,False,Worsening,amber,3,True,True
+2006-09,False,Low,green,0.11,0.18,False,One gauge on,neutral,yield_curve,,False,False,Steady,green,3,False,False
+2006-10,False,Low,green,0.085,0.128,False,One gauge on,neutral,yield_curve,,False,False,Steady,green,3,True,True
+2006-11,False,Low,green,0.139,0.264,False,One gauge on,neutral,yield_curve,,False,False,Steady,green,3,True,True
+2006-12,False,Low,green,0.116,0.195,False,One gauge on,neutral,yield_curve,,False,False,Steady,green,3,True,True
+2007-01,False,Low,green,0.136,0.251,False,One gauge on,neutral,yield_curve,,True,False,Steady,green,3,True,True
+2007-02,False,Low,green,0.109,0.188,False,One gauge on,neutral,yield_curve,,True,False,Worsening,amber,3,True,True
+2007-03,False,Low,green,0.047,0.105,True,One gauge on,neutral,yield_curve,,True,False,Worsening,amber,3,True,True
+2007-04,False,Low,green,0.075,0.211,True,One gauge on,neutral,yield_curve,,True,False,Worsening,amber,3,True,True
+2007-05,False,Low,green,0.007,0.071,True,One gauge on,neutral,yield_curve,,True,False,Worsening,amber,3,True,True
+2007-06,False,Low,green,0.042,0.157,True,One gauge on,neutral,yield_curve,,True,False,Worsening,amber,3,True,True
 2007-07,False,Low,green,0.047,0.163,True,Quiet,green,,,True,True,Worsening,amber,3,True,False
 2007-08,False,Low,green,0.06,0.216,True,Quiet,green,,,True,True,Worsening,amber,3,True,False
 2007-09,False,Low,green,0.035,0.121,True,Quiet,green,,,True,True,Worsening,amber,3,True,False
@@ -84,9 +84,9 @@ month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_
 2007-11,False,Low,green,0.113,0.397,True,Quiet,green,,,True,True,Worsening,amber,3,True,True
 2007-12,False,Low,green,0.143,0.475,True,Quiet,green,,,True,True,Worsening,amber,3,True,True
 2008-01,True,Low,green,0.122,0.42,True,Quiet,green,,,True,True,Worsening,amber,3,True,True
-2008-02,True,Low,green,0.148,0.494,True,Watch,amber,bond_market,,True,True,Worsening,amber,3,True,True
-2008-03,True,Rising,amber,0.184,0.59,True,Watch,amber,bond_market,,True,True,Worsening,amber,3,True,True
-2008-04,True,Rising,amber,0.204,0.632,True,Watch,amber,bond_market,,True,True,Worsening,amber,3,True,True
+2008-02,True,Low,green,0.148,0.494,True,One gauge on,neutral,bond_market,,True,True,Worsening,amber,3,True,True
+2008-03,True,Rising,amber,0.184,0.59,True,One gauge on,neutral,bond_market,,True,True,Worsening,amber,3,True,True
+2008-04,True,Rising,amber,0.204,0.632,True,One gauge on,neutral,bond_market,,True,True,Worsening,amber,3,True,True
 2008-05,True,Rising,amber,0.21,0.651,True,Warning,red,sahm bond_market,,True,True,Worsening,amber,3,True,True
 2008-06,True,Rising,amber,0.207,0.682,True,Warning,red,sahm bond_market,,True,True,Worsening,amber,3,True,True
 2008-07,True,Jumping,red,0.279,0.73,True,Warning,red,sahm bond_market,,True,True,Worsening,amber,3,True,True
@@ -102,17 +102,17 @@ month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_
 2009-05,True,Jumping,red,0.676,0.973,True,Warning,red,current_data sahm bond_market,,True,True,Worsening fast,red,3,False,False
 2009-06,True,Jumping,red,0.601,0.966,True,Warning,red,current_data sahm bond_market,,True,True,Worsening fast,red,3,False,False
 2009-07,False,Jumping,red,0.423,0.952,False,Warning,red,current_data sahm bond_market,,False,False,Worsening fast,red,3,False,False
-2009-08,False,Jumping,red,0.3,0.941,False,Watch,amber,sahm,,False,False,Worsening fast,red,3,False,False
-2009-09,False,Rising,amber,0.212,0.931,False,Watch,amber,sahm,,False,False,Worsening fast,red,3,False,False
-2009-10,False,High,amber,0.107,0.912,False,Watch,amber,sahm,,False,False,Worsening fast,red,3,False,False
-2009-11,False,High,amber,-0.023,0.9,False,Watch,amber,sahm,,False,False,Worsening fast,red,3,False,False
-2009-12,False,High,amber,-0.004,0.883,False,Watch,amber,sahm,,False,False,Worsening fast,red,3,False,False
-2010-01,False,High,amber,0.017,0.877,False,Watch,amber,sahm,,False,False,Worsening fast,red,3,False,False
-2010-02,False,High,amber,0.042,0.893,False,Watch,amber,sahm,,False,False,Worsening,amber,3,False,False
-2010-03,False,High,amber,0.02,0.866,False,Watch,amber,sahm,,False,False,Worsening,amber,3,False,False
-2010-04,False,High,amber,0.002,0.858,False,Watch,amber,sahm,,False,False,Worsening,amber,3,False,False
-2010-05,False,High,amber,0.01,0.843,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2010-06,False,High,amber,0.009,0.835,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
+2009-08,False,Jumping,red,0.3,0.941,False,One gauge on,neutral,sahm,,False,False,Worsening fast,red,3,False,False
+2009-09,False,Rising,amber,0.212,0.931,False,One gauge on,neutral,sahm,,False,False,Worsening fast,red,3,False,False
+2009-10,False,High,amber,0.107,0.912,False,One gauge on,neutral,sahm,,False,False,Worsening fast,red,3,False,False
+2009-11,False,High,amber,-0.023,0.9,False,One gauge on,neutral,sahm,,False,False,Worsening fast,red,3,False,False
+2009-12,False,High,amber,-0.004,0.883,False,One gauge on,neutral,sahm,,False,False,Worsening fast,red,3,False,False
+2010-01,False,High,amber,0.017,0.877,False,One gauge on,neutral,sahm,,False,False,Worsening fast,red,3,False,False
+2010-02,False,High,amber,0.042,0.893,False,One gauge on,neutral,sahm,,False,False,Worsening,amber,3,False,False
+2010-03,False,High,amber,0.02,0.866,False,One gauge on,neutral,sahm,,False,False,Worsening,amber,3,False,False
+2010-04,False,High,amber,0.002,0.858,False,One gauge on,neutral,sahm,,False,False,Worsening,amber,3,False,False
+2010-05,False,High,amber,0.01,0.843,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2010-06,False,High,amber,0.009,0.835,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
 2010-07,False,High,amber,0.006,0.831,False,Quiet,green,,,False,False,Steady,green,3,False,False
 2010-08,False,High,amber,0.055,0.893,False,Quiet,green,,,False,False,Improving,green,3,False,False
 2010-09,False,High,amber,0.003,0.814,False,Quiet,green,,,False,False,Improving,green,3,False,False
@@ -179,9 +179,9 @@ month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_
 2015-10,False,Low,green,-0.007,0.002,False,Quiet,green,,,False,False,Steady,green,3,True,False
 2015-11,False,Low,green,0.023,0.017,False,Quiet,green,,,False,False,Steady,green,3,True,False
 2015-12,False,Low,green,0.023,0.027,False,Quiet,green,,,False,False,Steady,green,3,True,False
-2016-01,False,Low,green,0.053,0.052,False,Watch,amber,bond_market,,False,False,Steady,green,3,True,True
-2016-02,False,Low,green,0.019,0.015,False,Watch,amber,bond_market,,False,False,Steady,green,3,True,True
-2016-03,False,Low,green,0.002,0.004,False,Watch,amber,bond_market,,False,False,Steady,green,3,True,True
+2016-01,False,Low,green,0.053,0.052,False,One gauge on,neutral,bond_market,,False,False,Steady,green,3,True,True
+2016-02,False,Low,green,0.019,0.015,False,One gauge on,neutral,bond_market,,False,False,Steady,green,3,True,True
+2016-03,False,Low,green,0.002,0.004,False,One gauge on,neutral,bond_market,,False,False,Steady,green,3,True,True
 2016-04,False,Low,green,0.001,0.002,False,Quiet,green,,,False,False,Steady,green,3,True,True
 2016-05,False,Low,green,0.059,0.073,False,Quiet,green,,,False,False,Steady,green,3,True,True
 2016-06,False,Low,green,0.01,0.011,False,Quiet,green,,,False,False,Steady,green,3,True,True
@@ -221,28 +221,28 @@ month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_
 2019-04,False,Low,green,0.015,0.004,True,Quiet,green,,,True,False,Steady,green,3,True,False
 2019-05,False,Low,green,0.084,0.052,True,Quiet,green,,,True,False,Steady,green,3,True,False
 2019-06,False,Low,green,0.117,0.096,True,Quiet,green,,,True,False,Steady,green,3,True,False
-2019-07,False,Low,green,0.06,0.034,True,Watch,amber,yield_curve,,True,False,Steady,green,3,True,False
-2019-08,False,Low,green,0.042,0.025,True,Watch,amber,yield_curve,,True,False,Steady,green,3,True,False
-2019-09,False,Low,green,0.04,0.025,True,Watch,amber,yield_curve,,True,True,Steady,green,3,True,False
-2019-10,False,Low,green,0.053,0.046,True,Watch,amber,yield_curve,,True,True,Steady,green,3,False,False
+2019-07,False,Low,green,0.06,0.034,True,One gauge on,neutral,yield_curve,,True,False,Steady,green,3,True,False
+2019-08,False,Low,green,0.042,0.025,True,One gauge on,neutral,yield_curve,,True,False,Steady,green,3,True,False
+2019-09,False,Low,green,0.04,0.025,True,One gauge on,neutral,yield_curve,,True,True,Steady,green,3,True,False
+2019-10,False,Low,green,0.053,0.046,True,One gauge on,neutral,yield_curve,,True,True,Steady,green,3,False,False
 2019-11,False,Low,green,0.105,0.103,True,Quiet,green,,,True,True,Steady,green,3,False,False
 2019-12,False,Rising,amber,0.171,0.192,True,Quiet,green,,,True,True,Steady,green,3,False,False
 2020-01,False,Low,green,0.069,0.065,True,Quiet,green,,,True,True,Steady,green,3,False,False
 2020-02,False,Low,green,0.037,0.015,True,Quiet,green,,,True,True,Steady,green,3,False,False
-2020-03,True,Jumping,red,3.479,1.0,True,Watch,amber,yield_curve,,True,True,Steady,green,3,False,False
-2020-04,True,Jumping,red,21.555,0.996,True,Watch,amber,bond_market,,True,True,Steady,green,3,False,False
-2020-05,False,Jumping,red,10.158,0.985,True,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2020-06,False,Jumping,red,6.441,0.977,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2020-07,False,Jumping,red,5.692,0.967,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2020-08,False,Jumping,red,3.506,0.96,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2020-09,False,Jumping,red,3.219,0.95,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2020-10,False,Jumping,red,2.87,0.941,False,Watch,amber,sahm,,False,False,Steady,green,3,False,False
-2020-11,False,Jumping,red,2.673,0.935,False,Watch,amber,sahm,,False,False,Improving,green,3,False,False
-2020-12,False,Jumping,red,3.042,0.946,False,Watch,amber,sahm,,False,False,Improving,green,3,False,False
-2021-01,False,Jumping,red,3.029,0.948,False,Watch,amber,sahm,,False,False,Improving,green,3,False,False
-2021-02,False,Jumping,red,2.731,0.921,False,Watch,amber,sahm,,False,False,Improving,green,3,False,False
-2021-03,False,High,amber,-0.027,0.9,False,Watch,amber,sahm,,False,False,Improving,green,3,False,False
-2021-04,False,High,amber,-0.034,0.891,False,Watch,amber,sahm,,False,False,Improving,green,3,False,True
+2020-03,True,Jumping,red,3.479,1.0,True,One gauge on,neutral,yield_curve,,True,True,Steady,green,3,False,False
+2020-04,True,Jumping,red,21.555,0.996,True,One gauge on,neutral,bond_market,,True,True,Steady,green,3,False,False
+2020-05,False,Jumping,red,10.158,0.985,True,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2020-06,False,Jumping,red,6.441,0.977,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2020-07,False,Jumping,red,5.692,0.967,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2020-08,False,Jumping,red,3.506,0.96,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2020-09,False,Jumping,red,3.219,0.95,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2020-10,False,Jumping,red,2.87,0.941,False,One gauge on,neutral,sahm,,False,False,Steady,green,3,False,False
+2020-11,False,Jumping,red,2.673,0.935,False,One gauge on,neutral,sahm,,False,False,Improving,green,3,False,False
+2020-12,False,Jumping,red,3.042,0.946,False,One gauge on,neutral,sahm,,False,False,Improving,green,3,False,False
+2021-01,False,Jumping,red,3.029,0.948,False,One gauge on,neutral,sahm,,False,False,Improving,green,3,False,False
+2021-02,False,Jumping,red,2.731,0.921,False,One gauge on,neutral,sahm,,False,False,Improving,green,3,False,False
+2021-03,False,High,amber,-0.027,0.9,False,One gauge on,neutral,sahm,,False,False,Improving,green,3,False,False
+2021-04,False,High,amber,-0.034,0.891,False,One gauge on,neutral,sahm,,False,False,Improving,green,3,False,True
 2021-05,False,High,amber,-0.065,0.883,False,Quiet,green,,,False,False,Improving,green,3,False,True
 2021-06,False,High,amber,-0.011,0.824,False,Quiet,green,,,False,False,Improving,green,3,False,True
 2021-07,False,Normal,green,0.008,0.68,False,Quiet,green,,,False,False,Improving,green,3,True,True
@@ -262,36 +262,36 @@ month,in_recession,jobs,jobs_colour,jobs_rise,jobs_level,jobs_trouble,risk,risk_
 2022-09,False,Low,green,-0.025,0.002,False,Quiet,green,,,False,False,Worsening,amber,3,True,True
 2022-10,False,Low,green,0.027,0.011,False,Quiet,green,,,False,False,Worsening,amber,3,True,True
 2022-11,False,Low,green,0.058,0.059,False,Quiet,green,,,False,False,Worsening fast,red,3,True,True
-2022-12,False,Low,green,0.058,0.061,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-01,False,Low,green,0.042,0.017,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-02,False,Low,green,0.078,0.098,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-03,False,Rising,amber,0.159,0.272,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-04,False,Low,green,0.1,0.123,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-05,False,Low,green,0.124,0.163,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-06,False,Jumping,red,0.27,0.398,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,True
-2023-07,False,Rising,amber,0.187,0.303,True,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2023-08,False,Rising,amber,0.241,0.375,True,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2023-09,False,Low,green,0.11,0.13,True,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2023-10,False,Low,green,0.041,0.017,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2023-11,False,Low,green,0.066,0.098,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2023-12,False,Low,green,0.026,0.013,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2024-01,False,Low,green,0.015,0.004,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2024-02,False,Low,green,0.04,0.015,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2024-03,False,Low,green,0.056,0.054,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,True,False
-2024-04,False,Low,green,0.061,0.063,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,False,False
-2024-05,False,Low,green,0.099,0.184,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,False,False
-2024-06,False,Rising,amber,0.158,0.324,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,False,False
-2024-07,False,Rising,amber,0.162,0.33,False,Watch,amber,yield_curve,,False,False,Worsening fast,red,3,False,False
+2022-12,False,Low,green,0.058,0.061,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-01,False,Low,green,0.042,0.017,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-02,False,Low,green,0.078,0.098,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-03,False,Rising,amber,0.159,0.272,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-04,False,Low,green,0.1,0.123,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-05,False,Low,green,0.124,0.163,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-06,False,Jumping,red,0.27,0.398,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,True
+2023-07,False,Rising,amber,0.187,0.303,True,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2023-08,False,Rising,amber,0.241,0.375,True,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2023-09,False,Low,green,0.11,0.13,True,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2023-10,False,Low,green,0.041,0.017,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2023-11,False,Low,green,0.066,0.098,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2023-12,False,Low,green,0.026,0.013,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2024-01,False,Low,green,0.015,0.004,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2024-02,False,Low,green,0.04,0.015,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2024-03,False,Low,green,0.056,0.054,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,True,False
+2024-04,False,Low,green,0.061,0.063,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,False,False
+2024-05,False,Low,green,0.099,0.184,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,False,False
+2024-06,False,Rising,amber,0.158,0.324,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,False,False
+2024-07,False,Rising,amber,0.162,0.33,False,One gauge on,neutral,yield_curve,,False,False,Worsening fast,red,3,False,False
 2024-08,False,Low,green,0.146,0.287,False,Warning,red,yield_curve sahm,,False,False,Worsening,amber,3,False,False
 2024-09,False,Low,green,0.111,0.207,False,Warning,red,yield_curve sahm,,False,False,Worsening,amber,3,False,False
 2024-10,False,Rising,amber,0.17,0.351,False,Warning,red,yield_curve sahm,,False,False,Worsening,amber,3,False,False
-2024-11,False,Low,green,0.082,0.094,False,Watch,amber,yield_curve,,False,False,Worsening,amber,3,False,False
-2024-12,False,Low,green,0.115,0.216,False,Watch,amber,yield_curve,,False,False,Worsening,amber,3,False,False
+2024-11,False,Low,green,0.082,0.094,False,One gauge on,neutral,yield_curve,,False,False,Worsening,amber,3,False,False
+2024-12,False,Low,green,0.115,0.216,False,One gauge on,neutral,yield_curve,,False,False,Worsening,amber,3,False,False
 2025-01,False,Low,green,0.024,0.046,False,Quiet,green,,,False,False,Worsening,amber,3,False,False
 2025-02,False,Low,green,0.071,0.222,False,Quiet,green,,,False,False,Worsening,amber,3,False,False
 2025-03,False,Low,green,0.064,0.201,False,Quiet,green,,,False,False,Worsening,amber,3,False,False
-2025-04,False,Low,green,0.051,0.128,False,Watch,amber,yield_curve,,False,False,Worsening,amber,3,False,False
-2025-05,False,Low,green,0.069,0.278,False,Watch,amber,yield_curve,,False,False,Steady,green,3,False,False
+2025-04,False,Low,green,0.051,0.128,False,One gauge on,neutral,yield_curve,,False,False,Worsening,amber,3,False,False
+2025-05,False,Low,green,0.069,0.278,False,One gauge on,neutral,yield_curve,,False,False,Steady,green,3,False,False
 2025-06,False,Low,green,0.132,0.496,False,Quiet,green,,,False,False,Steady,green,3,False,False
 2025-07,False,Low,green,0.035,0.128,False,Quiet,green,,,False,False,Steady,green,3,False,False
 2025-08,False,Low,green,0.065,0.268,False,Quiet,green,,,False,False,Steady,green,3,False,False
