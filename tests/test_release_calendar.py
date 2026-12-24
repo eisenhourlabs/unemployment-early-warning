@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "site"))
@@ -20,11 +21,13 @@ def utc(day: int, hour: int, minute: int = 0) -> datetime:
     return datetime(2026, 12, day, hour, minute, tzinfo=timezone.utc)
 
 
-def table(rows: str, built: datetime) -> list[dict]:
+def table(rows: str, built: datetime, bls=()) -> list[dict]:
+    """bls: the dates in config/bls_release_dates.csv (none unless given)."""
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "release_calendar.csv"
         path.write_text(HEADER + rows, encoding="utf-8")
-        return build_site.release_calendar(built, path)
+        with mock.patch.object(build_site, "bls_dates", lambda release: list(bls)):
+            return build_site.release_calendar(built, path)
 
 
 class UpcomingRelease(unittest.TestCase):
@@ -56,6 +59,25 @@ class CalendarTable(unittest.TestCase):
     def test_schedule_not_read(self):
         row = table("JOLTS,,,,10:00 am,FRED,\n", utc(4, 23))[0]
         self.assertEqual(row["next"], "date not available")
+
+    def test_bls_date_used_when_fred_lists_none(self):
+        row = table("Jobs report,2026-12-04,,Employment Situation,8:30 am,FRED,\n", utc(4, 23), ["2026-12-04", "2027-01-08"])[0]
+        self.assertEqual((row["next"], row["time"], row["sort"]), ("Fri, Jan 8, 2027", "8:30 am ET", "2027-01-08"))
+
+    def test_fred_date_wins(self):
+        row = table("JOLTS,2027-01-06,,Job Openings,10:00 am,FRED,\n", utc(4, 23), ["2027-01-05"])[0]
+        self.assertEqual(row["next"], "Wed, Jan 6, 2027")
+
+    def test_bls_file(self):
+        """The dates file: real dates in order, and names that match the calendar's."""
+        for name in ("Jobs report (Employment Situation)", "JOLTS (x)"):
+            dates = build_site.bls_dates(name)
+            self.assertGreaterEqual(len(dates), 12)
+            self.assertTrue(all(datetime.strptime(d, "%Y-%m-%d").weekday() < 5 for d in dates))
+
+    def test_next_releases(self):
+        rows = table("Jobs report,2027-01-08,,x,8:30 am,FRED,\nJOLTS,,,x,10:00 am,FRED,\n", utc(23, 12))
+        self.assertEqual(build_site.next_releases(rows), [{"when": "Fri, Jan 8", "what": "jobs report"}])
 
     def test_old_file_with_both_dates_passed(self):
         row = table("Claims,2026-12-03,2026-12-10,Claims Report,8:30 am,FRED,\n", utc(20, 12))[0]

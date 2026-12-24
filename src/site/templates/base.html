@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }} · Unemployment Watch</title>
-  <meta name="description" content="US unemployment early-warning dashboard: claims, unemployment rate and duration, from public data.">
+  <meta name="description" content="US unemployment early-warning dashboard: job losses, hiring, time out of work, recession gauges and consumer credit, from public data.">
   {# Apply the saved light/dark choice before the page draws, so it doesn't flash. #}
   <script>try { var t = localStorage.getItem("uw-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="icon" href="data:,">
@@ -39,7 +39,7 @@
     {%- endif %}
   </p>
 
-  {%- if has_charts %}
+  {%- if has_charts and not chart_views %}
   <div class="timecontrol" role="group" aria-label="Time range for the charts on this page">
     <span class="tc-label">Time:</span>
     {%- for key, label in range_buttons %}

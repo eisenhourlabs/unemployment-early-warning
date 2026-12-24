@@ -3,10 +3,11 @@ Build the Unemployment Watch website (a folder of plain HTML files) from our dat
 
 What it does, step by step:
   1. Builds each page's content with its own module:
-       overview.py    -> index.html        (score panel, tiles, "What changed this week", 3 charts)
-       outlook.py     -> outlook.html      (early-warning score in full: history, triggers, forecasts, method)
-       job_losses.py  -> job-losses.html   (7 charts)
-       duration.py    -> duration.html     (7 charts)
+       summary.py     -> index.html        (one sentence, five status tiles, what changed, what to watch, 1 chart)
+       outlook.py     -> outlook.html      (early-warning score in full, unemployment rate with forecast ranges)
+       job_losses.py  -> job-losses.html   ("What changed this week", claims tiles, charts)
+       duration.py    -> duration.html     (Duration watch, benefit tiles, charts)
+     overview.py holds the pieces of the earlier front page that outlook, job_losses and duration now show.
        states.py      -> states.html       (map, tiles, state table, 3 charts) + assets/states.json
        leading.py     -> leading.html      (summary table + 8 charts)
        downloads.py   -> data.html + every CSV / XLSX under site/data/
@@ -46,8 +47,8 @@ import duration
 import job_losses
 import leading
 import outlook
-import overview
 import states
+import summary
 from common import PROCESSED, ROOT, claims_weekly, fmt_date, fmt_month, fred, is_estimate, is_preliminary
 
 HERE = Path(__file__).resolve().parent
@@ -66,7 +67,7 @@ RECESSION_VIEWS = [
 DEFAULT_RANGE = "5y"
 
 # Top-bar links: (key, label, file). An empty file means "coming soon" (shown greyed out).
-NAV = [("overview", "Overview", "index.html"), ("outlook", "Outlook", "outlook.html"), ("job-losses", "Job Losses", "job-losses.html"),
+NAV = [("summary", "Summary", "index.html"), ("outlook", "Outlook", "outlook.html"), ("job-losses", "Job Losses", "job-losses.html"),
        ("duration", "Duration", "duration.html"), ("states", "States", "states.html"), ("leading", "Leading", "leading.html"), ("data", "Data", "data.html"), ("about", "About", "about.html")]
 
 
@@ -133,6 +134,12 @@ def upcoming_release(next_date: str, following_date: str, time_et: str, built: d
     return ""
 
 
+def bls_dates(release: str) -> list[str]:
+    """BLS's own published dates for a release (config/bls_release_dates.csv), used when FRED lists none."""
+    d = pd.read_csv(ROOT / "config" / "bls_release_dates.csv", comment="#", dtype=str)
+    return sorted(d[d.release == release.split(" (")[0]].date)
+
+
 def release_calendar(built: datetime, path: Path = PROCESSED / "release_calendar.csv") -> list[dict]:
     if not path.exists():
         return []
@@ -142,6 +149,8 @@ def release_calendar(built: datetime, path: Path = PROCESSED / "release_calendar
     rows = []
     for r in cal.itertuples(index=False):
         day = upcoming_release(r.next_date, r.following_date, r.time_et, built)
+        if not day and r.time_et:      # FRED lists nothing ahead
+            day = next((d for d in bls_dates(r.release) if upcoming_release(d, "", r.time_et, built)), "")
         if day:
             next_txt = f"{pd.Timestamp(day):%a}, {fmt_date(day)}"
         # detail is filled only when the schedule was read. If it was, and it listed nothing later, say that;
@@ -155,12 +164,23 @@ def release_calendar(built: datetime, path: Path = PROCESSED / "release_calendar
     return sorted(rows, key=lambda x: x["sort"])
 
 
-def page_data(charts: list[dict], built: datetime, default_range: str = DEFAULT_RANGE) -> str:
+# The Summary page's one chart has its own switch: (key, label). "recessions" runs from 2000 to today.
+SUMMARY_VIEWS = [("2y", "2 years"), ("10y", "10 years"), ("recessions", "Past recessions")]
+WATCH_NEXT = {"Weekly jobless claims": "weekly claims", "Jobs report": "jobs report", "JOLTS": "job openings and hires"}
+
+
+def next_releases(calendar: list[dict]) -> list[dict]:
+    """'What to watch next': the dated releases, soonest first."""
+    return [{"when": f"{pd.Timestamp(r['sort']):%a, %b} {pd.Timestamp(r['sort']).day}", "what": WATCH_NEXT[r["release"].split(" (")[0]]}
+            for r in calendar if r["sort"] != "9999" and r["release"].split(" (")[0] in WATCH_NEXT]
+
+
+def page_data(charts: list[dict], built: datetime, default_range: str = DEFAULT_RANGE, views: list = ()) -> str:
     """Everything the browser script (site.js) needs, embedded in the page as JSON."""
     return json.dumps({
         "today": built.astimezone(CENTRAL).strftime("%Y-%m-%d"),
         "defaultRange": default_range,
-        "recessionViews": RECESSION_VIEWS,
+        "recessionViews": RECESSION_VIEWS + list(views),
         "charts": [{k: c.get(k) for k in ("id", "title", "figure", "table", "fixed", "zero", "downloadable", "ahead",
                                           "whatif_ahead")} for c in charts],
     }, separators=(",", ":"), allow_nan=False)
@@ -182,16 +202,20 @@ def main() -> None:
     }
 
     # Build every page's content before touching site/, so a failure leaves the old folder alone.
-    ov = overview.build(built)
+    su = summary.build(built)
+    calendar = release_calendar(built)
+    recessions = {"key": "recessions", "label": "Past recessions", "start": "2000-01-01",
+                  "end": built.astimezone(CENTRAL).strftime("%Y-%m-%d")}
     ou = outlook.build(built)
     jl = job_losses.build(built)
     du = duration.build(built)
     le = leading.build(built)
     st = states.build(built)
     pages = [
-        ("overview.html", "index.html",
-         {**frame, **ov, "page": "overview", "title": "Overview", "calendar": release_calendar(built),
-          "page_data": page_data(list(ov["charts"].values()), built)}, len(ov["charts"])),
+        ("summary.html", "index.html",
+         {**frame, **su, "page": "summary", "title": "Summary", "next_releases": next_releases(calendar),
+          "chart_views": SUMMARY_VIEWS, "default_range": "2y",
+          "page_data": page_data(list(su["charts"].values()), built, "2y", [recessions])}, len(su["charts"])),
         # The Outlook page opens on the full score history (since 1980): time control starts at Max.
         ("outlook.html", "outlook.html",
          {**frame, **ou, "page": "outlook", "title": "Outlook", "default_range": "max",
@@ -235,7 +259,7 @@ def main() -> None:
                    "page_data": page_data([], built)}, 0))
     pages.append(("about.html", "about.html",
                   {**frame, **about.build(), "page": "about", "title": "About", "has_charts": False,
-                   "calendar": release_calendar(built), "page_data": page_data([], built)}, 0))
+                   "calendar": calendar, "page_data": page_data([], built)}, 0))
     print(f"  data/              {dl['n_files']} download files ({len(rows)} series / files, "
           f"{len(dl['excluded'])} excluded by licence)")
 

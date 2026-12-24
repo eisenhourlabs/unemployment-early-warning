@@ -11,8 +11,10 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 import plotly.graph_objects as go
 
-from common import (ACCENT, FAINT, GREYS, MODEL, add_colour_band, event_banner, asof_line, base_layout, card, dates, fmt_date,
+from common import (ACCENT, FAINT, GREYS, MODEL, add_colour_band, asof_line, base_layout, card, claims_weekly, dates, event_banner, fmt_date,
                     fmt_month, fred, model_csv, model_output, plain, signal, tail_phrase, tail_shown)
+
+from overview import build_tiles, score_mini_chart, score_panel, unemployment_chart, warning_levels
 
 CENTRAL = ZoneInfo("America/Chicago")
 MINUS = "−"
@@ -359,7 +361,7 @@ def hit_phrase(colour: str, rate: float) -> str:
 
 def most_years(start: pd.Timestamp, end: pd.Timestamp) -> str:
     """'2023–2025' for a run from Nov 2022 to Dec 2025: a first or last year counts only if the run covers more
-    than half of it (shared with the Overview score chart note)."""
+    than half of it (shared with the 2-year score chart note)."""
     first = start.year + (start.month > 6)
     last = end.year - (end.month < 7)
     return f"{first}–{last}" if last > first else str(first)
@@ -479,19 +481,53 @@ def weights_table(live: dict) -> dict:
 
 
 # ===========================================================================
+def recession_test() -> list[dict] | None:
+    """How the 6-month score did at something it was not built for: recessions (NBER). Months since 2000 that were not
+    already in a recession and whose following months are known. Ranking: the chance that a month followed by a recession
+    scores higher than one that was not (0.5 = coin flip, 1 = perfect). Red = a score of 50% or more. Beside it: the New
+    York Fed's yield-curve probability."""
+    m = model_csv("score_display_monthly.csv", "month")
+    path = MODEL.parent / "processed" / "NYFED_RECPROB.csv"
+    if m is None or not path.exists():
+        return None
+    p6 = m[m.month >= "2000-01-01"].set_index("month").p6
+    curve = pd.read_csv(path, parse_dates=["date"]).set_index("date")["value"]
+    rec = fred("USREC")
+
+    def ranking(x: pd.Series, hit: pd.Series) -> str:
+        yes, no = x[hit], x[~hit]
+        return f"{sum((v > no).sum() + 0.5 * (v == no).sum() for v in yes) / (len(yes) * len(no)):.2f}"
+    out = []
+    for n in (6, 12):
+        ahead = {d: [rec.get(d + pd.DateOffset(months=k)) for k in range(1, n + 1)] for d in p6.index}
+        months = [d for d in p6.index if rec.get(d) == 0 and d in curve.index and ahead[d][-1] is not None]
+        hit = pd.Series([1 in ahead[d] for d in months], index=months)
+        red = p6.loc[months] >= 0.5
+        out.append({"months": n, "score": ranking(p6.loc[months], hit), "curve": ranking(curve.loc[months], hit),
+                    "red": int(red.sum()), "red_hit": int((red & hit).sum())})
+    return out
+
+
 def build(built: datetime) -> dict:
     m = model_output(built)
     live = m["live"]
     if live is None:
-        return {"available": False, "note": m["note"], "charts": []}
+        ur_chart = unemployment_chart()             # no model output: the published rate, without forecast ranges
+        return {"available": False, "note": m["note"], "charts": [ur_chart], "grid_charts": [ur_chart]}
     s = live["score"]
     d6 = s["display"]["6"]
     chart = history_chart(live, built)
     first_live = pd.Timestamp(live["asof"]) + pd.DateOffset(months=3)
+    claims = claims_weekly()
+    mini = score_mini_chart(live, built)
+    ur_chart = unemployment_chart(live)
     return {
+        # moved from the front page (redesign stage 4)
+        "score": score_panel(m), "score_chart": mini, "watch": warning_levels(live, claims),
+        "tiles": build_tiles(claims, live)[:1], "recession_test": recession_test(),
         "available": True, "note": m["note"], "asof": asof_line(live), "asof_date": fmt_date(live["asof"]),
         "signal": signal(s["colour"]), "value": d6["text"], "tooltip": d6["tooltip"], "words": d6["words"],
-        "charts": [chart] if chart else [],
+        "charts": [c for c in (mini, ur_chart, chart) if c], "grid_charts": [c for c in (ur_chart, chart) if c],
         "horizons": horizons_table(live),
         "triggers": triggers_table(live),
         "forecasts": forecast_rows(live),

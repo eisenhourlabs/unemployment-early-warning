@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {#- Outlook page (Phase 3): the early-warning score, triggers, forecasts, track record and methodology. -#}
-{% from "_macros.html" import chart_card %}
+{% from "_macros.html" import chart_card, number_tiles %}
 
 {% block content %}
 <div class="page-intro">
@@ -11,20 +11,64 @@
 
 {%- if not available %}
 <section class="card outlook-head"><p class="model-note" role="status">⚠ {{ note }}</p></section>
+<div class="grid">{{ chart_card(grid_charts[0]) }}</div>
 {%- else %}
-<section class="card outlook-head" aria-labelledby="head-title">
+<section class="card outlook-head score-panel" id="score" aria-labelledby="head-title">
   <div class="score-head">
-    <h2 id="head-title">Early-warning score</h2>
+    <h2 id="head-title">Early-warning score <span class="badge-inline">Experimental</span></h2>
     <p class="score-asof">{{ asof }}</p>
   </div>
   {%- if note %}<p class="model-note" role="status">⚠ {{ note }}</p>{% endif %}
   {%- if event %}<p class="model-note event-note" role="status">⚠ {{ event }}</p>{% endif %}
-  <p class="score-line">
-    <span class="signal signal-{{ signal.colour }}"><span aria-hidden="true">{{ signal.icon }}</span> {{ signal.label }}</span>
-    <span class="score-value" title="{{ tooltip }}">{{ value }}</span>
-    <span class="score-unit">chance of a claims jump or unemployment rise within 6 months</span>
-  </p>
+  <div class="score-body">
+    <div class="score-main">
+      <p class="score-line">
+        <span class="signal signal-{{ signal.colour }}"><span aria-hidden="true">{{ signal.icon }}</span> {{ signal.label }}</span>
+        <span class="score-value" title="{{ tooltip }}">{{ value }}</span>
+        <span class="score-unit">chance of a claims jump or unemployment rise in the next 6 months</span>
+      </p>
+      <p class="score-change">{{ score.change }}</p>
+      <p class="why">{{ score.definition }} <a href="duration.html">Duration</a>.</p>
+      <h3>What's moving it</h3>
+      <ul class="drivers">
+        {%- for d in score.drivers %}
+        <li><span class="arrow" aria-hidden="true">{{ d.arrow }}</span> {{ d.text }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- if score_chart %}
+    <div class="score-chart">
+      <h3>{{ score_chart.title }}</h3>
+      <div class="chart chart-small" id="chart-{{ score_chart.id }}" role="img" aria-label="{{ score_chart.title }} chart"></div>
+      <p class="chart-footer">{% if score_chart.stretch_note %}{{ score_chart.stretch_note }} <a href="#stretch-2022-2025">Why →</a> {% endif %}Dotted (tested on history): weekly scores re-computed for each past Thursday with that
+        year's model and the data published by that day, except claims, which are today's revised figures. On claims
+        as first published the 2022 readings would have been much higher. Solid: live runs. Strip: the colour shown, with its rule (amber from 20%
+        until below 15%; red from 50% until below 40%).</p>
+    </div>
+    {%- endif %}
+  </div>
 </section>
+
+{%- if recession_test %}
+<section class="card outlook-section" id="recession-test" aria-labelledby="rt-title">
+  <h2 id="rt-title">Why it is experimental: it is not a recession indicator</h2>
+  <p class="why">The score was built to warn of a jump in claims or a rise in unemployment. Tested on recessions instead, over
+    months since 2000 that were not already in one: of {{ recession_test[0].red }} months at 50% or more,
+    {{ recession_test[0].red_hit }} came within 6 months of a recession.</p>
+  <div class="table-scroll">
+  <table class="model-table compact">
+    <thead><tr><th>Ranking months before a recession</th><th class="num">This score</th><th class="num">Yield curve alone</th></tr></thead>
+    <tbody>
+      {%- for r in recession_test %}
+      <tr><td>Within {{ r.months }} months</td><td class="num">{{ r.score }}</td><td class="num">{{ r.curve }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="chart-footer">0.5 = a coin flip, 1 = perfect. Yield curve: New York Fed probability of a recession 12 months ahead.
+    Only three recessions since 2000, and claims as revised today.</p>
+</section>
+{%- endif %}
 
 {%- if guide %}
 <section class="card outlook-section" id="three-things" aria-labelledby="three-title">
@@ -80,8 +124,26 @@
   </section>
 </div>
 
+{%- if watch %}
+<section class="card outlook-section" id="warning-levels" aria-labelledby="wl-title">
+  <h2 id="wl-title">What to watch</h2>
+  <ol class="stand-watch">
+    {%- for w in watch["items"] %}
+    <li><strong>{{ w.bold }}</strong>
+      {%- if w.meter is not none %} <span class="meter" role="img" aria-label="{{ w.label }}"><i style="width:{{ [w.meter, 2]|max }}%"></i><b></b></span>{% endif %}
+      {{- w.text }}</li>
+    {%- endfor %}
+  </ol>
+  {%- if watch.closing %}
+  <p class="stand-small">{{ watch.closing }}</p>
+  {%- endif %}
+</section>
+{%- endif %}
+
+{{ number_tiles(tiles) }}
+
 <div class="grid">
-  {%- for c in charts %}
+  {%- for c in grid_charts %}
   {{ chart_card(c) }}
   {%- endfor %}
 </div>

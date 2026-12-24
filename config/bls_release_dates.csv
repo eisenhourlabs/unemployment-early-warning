@@ -1,0 +1,28 @@
+# Release dates published by the Bureau of Labor Statistics, read on 2026-12-23. Used only when FRED lists no next date.
+# Update once a year (December) from bls.gov/schedule/news_release/empsit.htm and jolts.htm.
+# "release" must match the name in data/processed/release_calendar.csv up to the bracket.
+release,date
+Jobs report,2027-01-08
+Jobs report,2027-02-05
+Jobs report,2027-03-05
+Jobs report,2027-04-02
+Jobs report,2027-05-07
+Jobs report,2027-06-04
+Jobs report,2027-07-02
+Jobs report,2027-08-06
+Jobs report,2027-09-03
+Jobs report,2027-10-08
+Jobs report,2027-11-05
+Jobs report,2027-12-03
+JOLTS,2027-01-05
+JOLTS,2027-02-02
+JOLTS,2027-03-09
+JOLTS,2027-03-30
+JOLTS,2027-05-04
+JOLTS,2027-06-02
+JOLTS,2027-06-29
+JOLTS,2027-08-03
+JOLTS,2027-08-31
+JOLTS,2027-10-05
+JOLTS,2027-11-02
+JOLTS,2027-12-01

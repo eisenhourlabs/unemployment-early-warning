@@ -12,7 +12,7 @@ import plotly.graph_objects as go
 from common import (DOL, MODEL, PROCESSED, PROVISIONAL_FAN, WHATIF_FOOTER, fan_is_provisional, add_fan, add_marker, add_whatif, whatif_table, claims_weekly,
                     dol_note, duration_watch, fmt_date, fred, line_chart, line_with_comparison, model_output, signal,
                     weekly_claims_chart, with_outlook, T2_PASSED)
-from overview import cc_rate_chart, duration_sentence, jobs_data, latest_vs_year_ago
+from overview import build_tiles, cc_rate_chart, duration_sentence, jobs_data, latest_vs_year_ago
 from status_rules import duration_status, survey_status
 
 INTRO = ("How long unemployment lasts. State UI continuing claims show it weekly; exhaustion and benefit duration "
@@ -158,7 +158,7 @@ def build(built: datetime) -> dict:
     live = model_output(built)["live"]
     charts = []
 
-    # 1. SA continuing claims rate (same chart as the Overview), with how closely it matches DOL's IUR
+    # 1. SA continuing claims rate with how closely it matches DOL's IUR
     rate = cc_rate_chart(claims, wide=True)
     both = claims.dropna(subset=["cc_rate_sa", "iur_sa_published"])
     max_diff = (both.cc_rate_sa - both.iur_sa_published).abs().max()
@@ -273,4 +273,4 @@ def build(built: datetime) -> dict:
         "employment, seasonally adjusted, monthly; JOLTS starts Dec 2000.",
         fred("JTSHIR"), "Hires rate", "Percent of employment", "%{y:.1f}%", "hires_rate_pct"))
 
-    return {"intro": INTRO, "charts": charts, "watch": watch_card(live)}
+    return {"intro": INTRO, "charts": charts, "watch": watch_card(live), "tiles": build_tiles(claims, live)[3:]}

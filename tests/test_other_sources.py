@@ -167,10 +167,11 @@ class Saving(unittest.TestCase):
 
 
 class Collected(unittest.TestCase):
-    """Rows with status "collected" are downloaded and checked, but appear nowhere on the site."""
+    """Rows with status "collected" are downloaded and checked, but appear nowhere on the site. Rows with status "summary"
+    feed the Summary page: downloaded and checked, not offered as files."""
 
     ROWS = [dict(series_id=s, name=s, source="BLS", fetcher="fred", frequency="monthly", tier="4", license="public",
-                 dashboard_page="hiring", status=st) for s, st in (("SHOWN", "active"), ("HIDDEN", "collected"))]
+                 dashboard_page="hiring", status=st) for s, st in (("SHOWN", "active"), ("SUMMARY", "summary"), ("HIDDEN", "collected"))]
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -188,7 +189,7 @@ class Collected(unittest.TestCase):
         with mock.patch.object(fred_fetcher, "CATALOG", self.catalog), \
                 mock.patch.object(downloads, "PROCESSED", self.dir), \
                 mock.patch.object(downloads, "catalog", return_value={r["series_id"]: r for r in self.ROWS}):
-            self.assertEqual(list(fred_fetcher.series_to_fetch()), ["SHOWN", "HIDDEN"])
+            self.assertEqual(list(fred_fetcher.series_to_fetch()), ["SHOWN", "SUMMARY", "HIDDEN"])
             self.assertEqual([e["id"] for e in downloads.fred_entries()], ["SHOWN"])
 
     def test_does_not_start_a_refresh_by_itself(self):
@@ -218,7 +219,7 @@ class CatalogAgreesWithCode(unittest.TestCase):
 
     def test_new_series_can_never_fail_the_refresh(self):
         for r in data_quality.catalog().values():
-            if r["status"] == "collected":
+            if r["status"] in ("collected", "summary"):
                 self.assertNotEqual(r["tier"], "1", r["series_id"])
 
 

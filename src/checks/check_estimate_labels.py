@@ -1,8 +1,9 @@
 """
 Check the shutdown-fallback labels in the BUILT site (no browser needed, so it also runs in the cloud).
 
-  --expect estimates   during a (simulated) delay: freshness line "estimated from state filings", the score note
-                       "Provisional", estimate legends on the claims charts (Overview, Job Losses, Duration), and
+  --expect estimates   during a (simulated) delay: freshness line "estimated from state filings", the note and
+                       the Job losses tile on the Summary page, the score note "Provisional" (Outlook), estimate legends on
+                       the claims charts (Job Losses, Duration), and
                        data/model/live_latest.json flagged provisional
   --expect none        normal / after the official week arrives: none of those anywhere, live run not provisional
 
@@ -24,12 +25,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--expect", choices=["estimates", "none"], required=True)
     want = ap.parse_args().expect == "estimates"
-    pages = {n: (SITE / n).read_text(encoding="utf-8") for n in ("index.html", "job-losses.html", "duration.html")}
+    pages = {n: (SITE / n).read_text(encoding="utf-8") for n in ("index.html", "outlook.html", "job-losses.html", "duration.html")}
     provisional = json.loads(LIVE.read_text(encoding="utf-8")).get("provisional", False)
     checks = [
         ("freshness line says 'estimated from state filings'", "estimated from state filings" in pages["index.html"]),
-        ("score note says 'Provisional'", "Provisional: the score and forecasts use claims estimated" in pages["index.html"]),
-        ("Overview claims charts carry an estimate legend", "estimate (release delayed)" in pages["index.html"].lower()),
+        ("score note says 'Provisional'", "Provisional: the score and forecasts use claims estimated" in pages["outlook.html"]),
+        ("Summary note says claims are estimated", "new claims estimated from state filings" in pages["index.html"]),
+        ("Summary: the Job losses tile marks its week as estimated", ", estimated</p>" in pages["index.html"]),
         ("Job Losses charts carry an estimate legend", "estimate (release delayed)" in pages["job-losses.html"].lower()),
         ("Duration charts carry an estimate legend", "estimate (release delayed)" in pages["duration.html"].lower()),
         ("live run flagged provisional", provisional is True),

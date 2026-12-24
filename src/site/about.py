@@ -32,9 +32,9 @@ CHICAGO_LMI_LINK = "https://www.chicagofed.org/research/data/chicago-fed-labor-m
 
 
 def source_rows() -> list[dict]:
-    """One row per active catalog series (adding a catalog row adds a row here)."""
+    """One row per catalog series the site shows (adding a catalog row adds a row here)."""
     with open(ROOT / "config" / "series_catalog.csv", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["status"] == "active"]
+        rows = [r for r in csv.DictReader(f) if r["status"] in ("active", "summary")]
     out = []
     for r in rows:
         sid = r["series_id"]

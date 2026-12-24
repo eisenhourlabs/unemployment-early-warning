@@ -105,7 +105,7 @@ def inventory() -> list[dict]:
 
     for sid, columns in OTHER_COLUMNS.items():      # sources that are not on FRED (src/fetchers/other_sources.py)
         row = cat.get(sid, {})
-        if row.get("status") in ("active", "collected"):
+        if row.get("status") in ("active", "summary", "collected"):
             for c in columns:
                 items.append({"series_id": sid if c == "value" else f"{sid}:{c}", "source": "Other",
                               "tier": row["tier"], "frequency": norm_freq(row["frequency"]),

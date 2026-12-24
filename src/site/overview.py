@@ -1,6 +1,9 @@
 """
-Overview page ("Where are we this week?"): the status panel, five tiles, "What changed this week", and three charts.
-Called by build_site.py.
+Pieces of the front page as it was before the redesign (stage 4, 2026-12-23), now shown on the detail pages:
+  Outlook     score panel and its 2-year chart, warning levels to watch, unemployment tile and chart with forecast ranges
+  Job Losses  "What changed this week", new-claims tiles, claims rate chart
+  Duration    benefit tiles, continuing claims rate chart
+The front page itself is summary.py.
 """
 
 import json
@@ -106,11 +109,11 @@ def ur_notes(live: dict) -> list[str]:
 
 
 # ===========================================================================
-# "Where things stand" panel (review WP7, Part A; wording approved by Troy)
+# Warning levels to watch (review WP7, Part A), and shared words for hiring and duration
 # ===========================================================================
-# Thresholds of the three confirmation triggers the panel uses (as in config/triggers.csv and live_latest.json).
-CLAIMS_AMBER, CLAIMS_RED = 0.15, 0.25          # new claims 4-week average vs. its lowest of the previous 52 weeks
-CONT_AMBER, CONT_RED = 0.10, 0.20              # continuing claims 4-week average vs. 52 weeks earlier
+# Thresholds of the three confirmation triggers the list uses (as in config/triggers.csv and live_latest.json).
+CLAIMS_AMBER = 0.15                            # new claims 4-week average vs. its lowest of the previous 52 weeks
+CONT_AMBER = 0.10                              # continuing claims 4-week average vs. 52 weeks earlier
 SAHM_AMBER = 0.30                              # unemployment's 3-month average above its 12-month low (points)
 
 # Score inputs as the "What to watch" list names them: (name, verb)
@@ -125,48 +128,11 @@ WATCH_NAMES = {
     "nfci": ("Financial conditions", "are"),
 }
 
-MEANING = {
-    "freq_red": ("A jump in new claims is under way. Expect more new unemployment claims now, and longer claims from "
-                 "six to eighteen months out if it persists."),
-    "freq_amber": ("New claims are rising. If this continues, expect more new unemployment claims within one to three "
-                   "months. Check the weekly figure each Thursday."),
-    "sev_red": ("The number of people on benefits is rising fast. In past downturns claim durations kept lengthening "
-                "for one to two years after layoffs peaked."),
-    "sev_amber": ("More people are on benefits than a year ago. Claim durations have usually lengthened within a year "
-                  "from here."),
-    "score_red": ("The early-warning score is high, but claims have not confirmed it. Readings this high were followed "
-                  "by a claims jump or unemployment rise roughly half the time."),
-    "score_amber": ("Early-warning inputs have turned, but claims themselves have not. About 1 amber month in 4 has been "
-                    "followed by a claims jump or unemployment rise within six months. Watch the weekly claims figures."),
-    "all_green": "Nothing here points to more claims or longer claims in the months ahead. Routine weekly monitoring.",
-}
-# Hiring and time out of work (redesign stage 2): used alone, or after the claims and score sentences above.
-MEANING_JOBS = {
-    ("Slow", True): "Hiring is slow and people out of work are taking longer to find jobs, so new claims may last longer.",
-    ("Slow", False): "Hiring is slow, so people who lose a job may take longer to find another.",
-    ("Shrinking", True): "Payrolls are shrinking and people out of work are taking longer to find jobs: expect longer "
-                         "claims, and more of them if this continues.",
-    ("Shrinking", False): "Payrolls are shrinking. If this continues, expect more claims and longer ones.",
-    ("Solid", True): "People out of work are taking longer to find jobs, so new claims may last longer.",
-}
-
 JOBS_SERIES = ("PAYEMS", "JTSHIR", "UEMPMED", "LNS13025703")      # payrolls, hires rate, median weeks, 27+ week share
-
-
-WORST = {"green": 0, "amber": 1, "red": 2}
 
 
 def round_to(x: float, step: int) -> int:
     return int(round(x / step) * step)
-
-
-def claims_status(v: float) -> dict:
-    """Cell 1: the status word and colour of new claims vs. their low of the past year."""
-    if v >= CLAIMS_RED:
-        return {"word": "High", "colour": "red"}
-    if v >= CLAIMS_AMBER:
-        return {"word": "Rising", "colour": "amber"}
-    return {"word": "Low" if v < 0.05 else "Normal", "colour": "green"}
 
 
 def jobs_data(jobs: dict | None = None) -> dict:
@@ -183,16 +149,6 @@ def latest_vs_year_ago(s: pd.Series, fmt: str) -> str:
 def job_moves(x: float) -> str:
     """'fell 6,000' / 'rose 144,000' for a monthly payroll change in thousands."""
     return "were unchanged" if round(x) == 0 else f"{'rose' if x > 0 else 'fell'} {fmt_claims(abs(x) * 1000)}"
-
-
-def hiring_cell(h: dict) -> dict:
-    avg = round(h["avg3"]) * 1000
-    return {"heading": "Hiring", "sub": "how easily people find work", "colour": h["colour"], "badge": h["word"],
-            "main": f"Payrolls {'grew' if avg >= 0 else 'shrank'} {fmt_claims(abs(avg))} a month on average over three "
-                    f"months{' but' if (avg >= 0) != (h['last'] >= 0) else ' and'} {job_moves(h['last'])} in "
-                    f"{h['month']:%B}.",
-            "small": f"Hires rate: {h['hires']:.1f}% of jobs in {h['hires_month']:%B}.",
-            "link": ("job-losses.html#card-payrolls", "Payrolls →")}
 
 
 def duration_sentence(v_cc: float, survey: dict | None) -> str:
@@ -220,7 +176,7 @@ def event_under_way(live: dict) -> tuple[bool, str | None]:
 
 
 def stand_numbers(live: dict, claims: pd.DataFrame, ur: pd.Series) -> dict:
-    """The levels the panel quotes, from the same data the triggers used (cut at the live run's claims weeks):
+    """The levels the list quotes, from the same data the triggers used (cut at the live run's claims weeks):
     A = initial claims 4-week average, L = its lowest over the previous 52 weeks (current week excluded, as in
     src/model/triggers.py claims_vs_low_of), C / C52 = continuing claims 4-week average
     now and 52 weeks earlier, ur3 / ur_low = the unemployment rate's 3-month average and its lowest over the
@@ -275,95 +231,13 @@ def watch_list(live: dict, n: dict, v_sahm: float, v_ic: float, v_cc: float) -> 
     return items, closing
 
 
-def stand_panel(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = None,
-                jobs: dict | None = None) -> dict | None:
-    """Everything the 'Where things stand' panel shows (None when there is no model output: no panel)."""
+def warning_levels(live: dict | None, claims: pd.DataFrame, ur: pd.Series | None = None) -> dict | None:
+    """The 'What to watch' list (None when there is no model output)."""
     if live is None:
         return None
     n = stand_numbers(live, claims, fred("UNRATE") if ur is None else ur)
-    v_sahm, v_ic, v_cc = (trigger_value(live, t) for t in ("sahm", "claims_vs_low", "cont_claims_yoy"))
-    on, since = event_under_way(live)
-    jobs = jobs_data(jobs)
-
-    # Cell 1: new job losses (frequency)
-    st1 = claims_status(v_ic)
-    x = round(v_ic * 100)
-    a = fmt_claims(round_to(n["A"], 250))
-    if st1["word"] == "Low" and x <= 1:
-        main1 = f"New claims average {a} a week, at their lowest of the past year."
-    else:
-        main1 = f"New claims average {a} a week, {x}% above their lowest of the past year."
-        if st1["colour"] == "amber":
-            main1 += " That is the warning zone."
-        elif st1["colour"] == "red":
-            main1 += (" A claims jump of this size is what the early-warning score warns about; it is now under way.")
-    amber1, red1 = (fmt_claims(round_to((1 + t) * n["L"], 500)) for t in (CLAIMS_AMBER, CLAIMS_RED))
-    small1 = {"green": f"Amber at about {amber1} a week, red at about {red1}.",
-              "amber": f"Red at about {red1} a week.", "red": ""}[st1["colour"]]
-
-    # Cell 2: duration (severity)
-    dw = duration_watch(v_cc)
-    survey = survey_status(jobs["UEMPMED"], jobs["LNS13025703"], live["asof"])
-    ds = duration_status(dw["colour"], survey)
-    level, bar = ("red", CONT_RED) if dw["colour"] == "amber" else ("amber", CONT_AMBER)
-    small2 = "" if survey is None else (
-        f"Median time out of work: {latest_vs_year_ago(jobs['UEMPMED'], '{:.1f} weeks')}. Out 27+ weeks: "
-        f"{latest_vs_year_ago(jobs['LNS13025703'], '{:.1f}%')}. ")
-    small2 += (f"Benefit claims are {round(abs(v_cc) * 100)}% above a year ago." if dw["colour"] == "red" else
-               f"Benefit claims turn {level} at {(1 + bar) * n['C52'] / 1e6:.2f} million.")
-
-    hs = hiring_status(jobs["PAYEMS"], jobs["JTSHIR"])
-
-    # Cell 3: next 6 to 12 months (early warning)
-    s = live["score"]
-    d6 = s["display"]["6"]
-    base = round(s["base_rates"]["6"] * 100)
-    if on:
-        when = f"{pd.Timestamp(since + '-01' if len(str(since)) == 7 else since):%b %Y}" if since else "recently"
-        main3 = (f"A deterioration is under way since {when} (provisional). The score now shows the chance of a "
-                 "further, new event.")
-    else:
-        main3 = f"Chance of a claims jump or unemployment rise within 6 months: {d6['text']} (usual: {base}%)."
-    small3 = "A stress alert, not a recession forecast."
-
-    cells = [
-        {"heading": "New job losses", "sub": "how often claims start", "colour": st1["colour"],
-         "badge": st1["word"], "main": main1, "small": small1, "link": ("job-losses.html", "Job Losses →")},
-        hiring_cell(hs),
-        {"heading": "Duration", "sub": "how long claims last", "colour": ds["colour"], "badge": ds["word"],
-         "main": duration_sentence(v_cc, survey), "small": small2, "link": ("duration.html", "Duration →")},
-        {"heading": "Next 6 to 12 months", "sub": "early warning", "colour": s["colour"],
-         "badge": f"{signal(s['colour'])['label']} · {d6['text']}", "main": main3, "small": small3,
-         "link": ("outlook.html", "Outlook →")},
-    ]
-    for c in cells:
-        c["icon"] = signal(c["colour"])["icon"]
-
-    # "What it means": claims rows first, otherwise the score rows; then hiring and time out of work. The all-clear
-    # needs new claims, hiring, duration and the score all green (rules: docs/decisions.md 2026-12-23).
-    parts = []
-    if st1["colour"] == "red" or on:
-        parts.append(MEANING["freq_red"])
-    elif st1["colour"] == "amber":
-        parts.append(MEANING["freq_amber"])
-    if dw["colour"] == "red":
-        parts.append(MEANING["sev_red"])
-    elif dw["colour"] == "amber":
-        parts.append(MEANING["sev_amber"])
-    if not parts and s["colour"] in ("red", "amber"):
-        parts.append(MEANING[f"score_{s['colour']}"])
-    longer = survey is not None and survey["colour"] != "green"
-    if (hs["word"], longer) in MEANING_JOBS:
-        if not parts:
-            parts.append("New claims are low." if st1["word"] == "Low" else "New claims are in their normal range.")
-        parts.append(MEANING_JOBS[(hs["word"], longer)])
-    if not parts:
-        parts.append(MEANING["all_green"])
-    worst = max((c["colour"] for c in cells), key=lambda col: WORST.get(col, 0))
-
-    items, closing = watch_list(live, n, v_sahm, v_ic, v_cc)
-    return {"asof": asof_line(live), "cells": cells, "meaning": " ".join(parts), "meaning_colour": worst,
-            "watch": items, "closing": closing}
+    items, closing = watch_list(live, n, *(trigger_value(live, t) for t in ("sahm", "claims_vs_low", "cont_claims_yoy")))
+    return {"items": items, "closing": closing}
 
 
 # ===========================================================================
@@ -534,9 +408,9 @@ def weekly_tile(name, s: pd.Series, decimals, unit, change_unit, since_label, no
 
 
 def build_tiles(claims: pd.DataFrame, live: dict | None = None) -> list[dict]:
-    """Five tiles (review WP7, Part E): unemployment rate; new job losses (frequency): new claims 4-week average and
+    """Five tiles, shown on Outlook (1), Job Losses (2, 3) and Duration (4, 5) (review WP7, Part E): unemployment rate; new job losses (frequency): new claims 4-week average and
     new claims rate; duration (severity): people on benefits vs. a year ago and the continuing claims rate.
-    'group' starts a labelled group of tiles. The Sahm indicator tile was removed (Troy's decision 9)."""
+    The Sahm indicator tile was removed (Troy's decision 9)."""
     tiles = []
 
     # 1. Unemployment rate (monthly, from 1948)
@@ -563,7 +437,6 @@ def build_tiles(claims: pd.DataFrame, live: dict | None = None) -> list[dict]:
         x = round(trigger_value(live, "claims_vs_low") * 100)
         t2["percentile"] = ("At the past year's low" if x == 0 else
                             f"{abs(x)}% {'above' if x > 0 else 'below'} the past year's low")
-    t2["group"] = "New job losses (frequency)"
     tiles.append(t2)
 
     # 3. SA initial claims rate, 4-week average, per 10,000 covered workers (DOL, from 1971). Review WP9 C5:
@@ -585,16 +458,13 @@ def build_tiles(claims: pd.DataFrame, live: dict | None = None) -> list[dict]:
         tiles.append({"name": "People on benefits vs. a year ago",
                       "value": ("+" if r > 0 else "−" if r < 0 else "") + f"{abs(r)}%",
                       "as_of": f"{c4.iloc[-1] / 1e6:.2f} million, week ending {fmt_date(c4.index[-1])}",
-                      "changes": [], "percentile": f"Benefit claims only. Duration overall: {ds['word']}", "edge": ds["colour"],
-                      "group": "Duration (severity)"})
+                      "changes": [], "percentile": f"Benefit claims only. Duration overall: {ds['word']}", "edge": ds["colour"]})
 
     # 5. SA continuing claims rate, 4-week average, percent (DOL, from 1971)
     c = claims.dropna(subset=["cc_rate_sa_4wk"]).set_index("week_ended")
     t5 = weekly_tile("Continuing claims rate, 4-week average", c["cc_rate_sa_4wk"], 1, "%", " pt",
                      c.index[0].year, prelim_label(c["source_continued"].iloc[-1])
                      if is_preliminary(c["source_continued"].iloc[-1]) else "", is_rate=True)
-    if live is None:
-        t5["group"] = "Duration (severity)"
     tiles.append(t5)
     return tiles
 
@@ -798,26 +668,3 @@ def what_changed(claims: pd.DataFrame, built: datetime, live: dict | None = None
     else:
         last = f"No new jobs report this week. Latest ({p['month']:%B}): payrolls {job_moves(p['last'])}."
     return out[:3] + [last]
-
-
-# ===========================================================================
-# The page
-# ===========================================================================
-def build(built: datetime) -> dict:
-    """Everything the Overview template needs."""
-    claims = claims_weekly()
-    m = model_output(built)
-    live = m["live"]
-    charts = {}
-    mini = score_mini_chart(live, built)
-    if mini:
-        charts["score"] = mini           # first: it is the first chart on the page
-    charts.update({"unemployment": unemployment_chart(live), "ic": ic_rate_chart(claims), "cc": cc_rate_chart(claims)})
-    tiles = build_tiles(claims, live)
-    groups = []                          # tiles in labelled groups (review WP7, Part E)
-    for t in tiles:
-        if t.get("group") or not groups:
-            groups.append({"label": t.get("group", ""), "tiles": []})
-        groups[-1]["tiles"].append(t)
-    return {"tiles": tiles, "tile_groups": groups, "sentences": what_changed(claims, built, live), "charts": charts,
-            "score": score_panel(m), "stand": stand_panel(live, claims)}
