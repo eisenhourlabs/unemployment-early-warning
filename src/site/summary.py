@@ -7,6 +7,7 @@ src/model/front_page_replay.py and src/model/summary_replay.py. This module only
 """
 
 from datetime import datetime
+from functools import lru_cache
 
 import pandas as pd
 
@@ -83,6 +84,20 @@ def statuses(d: dict, day) -> dict[str, dict]:
                                           rules.survey_status(d["median_weeks"], d["long_share"], day)),
             "risk": rules.recession_status(pick(rules.GAUGES), day),
             "credit": rules.credit_status(pick(rules.CREDIT_MAX_AGE), day)}
+
+
+@lru_cache(maxsize=1)
+def today_statuses(built: datetime) -> tuple[dict, dict]:
+    """(series, the five statuses) today. The Hiring, Recession & Fed and Economy & Credit pages read their status here, so a
+    page never disagrees with its tile."""
+    today = pd.Timestamp(pd.Timestamp(built).tz_convert(CENTRAL).date())
+    data = load()
+    return data, statuses(data, today)
+
+
+def status_card(title: str, status: dict, text: str) -> dict:
+    """The status card at the top of a page (templates/topic.html)."""
+    return {"title": title, "word": status["word"], "colour": status["colour"], "icon": signal(status["colour"])["icon"], "text": text}
 
 
 # ===========================================================================
@@ -169,7 +184,7 @@ def tiles(data: dict, st: dict, today: pd.Timestamp, estimated: bool) -> list[di
     out = [{"name": "Job losses", "status": st["jobs"], "figure": f"{fmt_claims(claims.iloc[-1])}",
             "unit": "new benefit claims a week", "asof": f"Week ending {week:%b} {week.day}" + (", estimated" if estimated else ""),
             "dir": directions(claims, "claims", relative=True), "spark": spark(claims, "New claims"),
-            "link": ("job-losses.html", "Job Losses →")}]
+            "link": ("job-losses.html", "Losses →")}]
     by_hires = h["word"] == "Slow" and h["avg3"] >= rules.PAYROLL_SLOW       # slow because of the hires rate alone
     avg = round(h["avg3"]) * 1000
     out.append({"name": "Hiring", "status": h,
@@ -178,7 +193,7 @@ def tiles(data: dict, st: dict, today: pd.Timestamp, estimated: bool) -> list[di
                 "asof": f"3 months to {(h['hires_month'] if by_hires else h['month']):%B}",
                 "dir": directions(payroll3, "payrolls", higher_is_worse=False),
                 "spark": spark(hires3 if by_hires else payroll3, "Hires rate" if by_hires else "Average monthly job growth"),
-                "link": ("duration.html#card-jolts-hires", "Hires →") if by_hires else ("job-losses.html#card-payrolls", "Payrolls →")})
+                "link": ("hiring.html", "Hiring →")})
     by_claims = st["time"]["word"].startswith("Claims")
     cc = data["continuing_claims"]
     med = data["median_weeks"]
@@ -195,12 +210,12 @@ def tiles(data: dict, st: dict, today: pd.Timestamp, estimated: bool) -> list[di
                 "unit": "gauges at a warning level" + (f"; {n_old} out of date" if n_old else ""),
                 "asof": "" if not months else f"{months[0]:%B}" if months[0] == months[-1] else f"{months[0]:%B}–{months[-1]:%B}",
                 "dir": tuple(rules.direction(len(risk["on"]), b, "gauges") for b in was),
-                "spark": spark(counts, "Gauges at a warning level"), "link": ("#recession-gauges", "Gauges ↓")})
+                "spark": spark(counts, "Gauges at a warning level"), "link": ("recession.html", "Recession & Fed →")})
     q = cards.index[-1]
     out.append({"name": "Consumer credit", "status": st["credit"], "figure": f"{cards.iloc[-1]:.1f}%",
                 "unit": "of card balances late", "asof": f"{q:%b}–{q + pd.DateOffset(months=2):%b}, months old",
                 "dir": directions(cards, "bank_cards", relative=True), "spark": spark(cards, "Card balances late"),
-                "link": ("#credit-figures", "Figures ↓")})
+                "link": ("economy.html", "Economy & Credit →")})
     for t in out:
         t["icon"] = signal(t["status"]["colour"])["icon"]
     return out
@@ -230,16 +245,16 @@ def notes(m: dict, estimated: bool) -> list[dict]:
     on, since = event_under_way(m["live"] or {})
     if on:
         when = f" since {pd.Timestamp(since + '-01'):%b %Y}" if since else ""
-        out.append({"cls": "event-note", "text": f"Deterioration under way{when} (provisional).", "link": ("outlook.html", "Outlook →")})
+        out.append({"cls": "event-note", "text": f"Deterioration under way{when} (provisional).", "link": ("recession.html#forecast-ranges", "Forecast ranges →")})
     if estimated:
         out.append({"cls": "", "text": "Weekly claims report delayed; new claims estimated from state filings.",
-                    "link": ("job-losses.html", "Job Losses →")})
+                    "link": ("job-losses.html", "Losses →")})
     elif m.get("claims_delayed"):
         out.append({"cls": "", "text": "Weekly claims report late; last published figures shown.",
-                    "link": ("job-losses.html", "Job Losses →")})
+                    "link": ("job-losses.html", "Losses →")})
     if "jobs report (scheduled" in m["note"]:
         out.append({"cls": "", "text": "Monthly jobs report late; last published figures shown.",
-                    "link": ("outlook.html", "Outlook →")})
+                    "link": ("recession.html#forecast-ranges", "Forecast ranges →")})
     if dol_note("DOL_AR539"):
         out.append({"cls": "", "text": "State and benefit-duration figures are out of date (Labor Department website).", "link": ("states.html", "States →")})
     return out
@@ -289,11 +304,10 @@ def unemployment_trend(ur: pd.Series) -> dict:
 
 def build(built: datetime) -> dict:
     today = pd.Timestamp(pd.Timestamp(built).tz_convert(CENTRAL).date())
-    data = load()
+    data, st = today_statuses(built)
     m = model_output(built)
     last = claims_weekly().dropna(subset=["ic_rate_sa"]).iloc[-1]
     estimated = is_estimate(last.source_initial)
-    st = statuses(data, today)
     month_ago = today - pd.DateOffset(months=1)
     before = statuses(known_by(data, month_ago), month_ago)
     ur = fred("UNRATE")

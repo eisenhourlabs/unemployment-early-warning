@@ -1,5 +1,5 @@
 """
-Job Losses page (frequency: how many people are losing jobs). Nine charts, in the design's order
+Losses page (job-losses.html; frequency: how many people are losing jobs). Nine charts, in the design's order
 (ADP vs. BLS private payrolls is the Phase 4 stage 4d context chart; unemployed by reason was added in review WP6).
 Called by build_site.py.
 """
@@ -46,7 +46,7 @@ def ic_outlook(c: dict, live: dict) -> dict:
                                      "Initial claims rate (4-week average), per 10,000 covered workers")
     notes = [n for n in [score_driver_line(live)] if n]
     notes.append("We don't show a forecast range for initial claims: in testing it was no more accurate than assuming "
-                 "no change. The early-warning score (Outlook) is our forward view of new claims.")
+                 "no change. The early-warning score (Methods page) is our forward view of new claims.")
     return with_outlook(c, fig, None, whatif_ahead, notes,
                         WHATIF_FOOTER.replace("from today's level", "from the latest 4-week average"))
 

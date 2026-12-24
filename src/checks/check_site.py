@@ -1,7 +1,7 @@
 """
 Check the built website in a real browser (run on your PC after build_site.py).
 
-It serves the site/ folder on a local address, opens every page linked in the top bar in Chromium
+It serves the site/ folder on a local address, opens every page linked in the menu in Chromium
 without a window (Playwright downloads and drives the browser), and checks on each page:
   1. the page loads with no browser errors;
   2. every chart has real data and its last date matches the data behind it;
@@ -12,8 +12,9 @@ without a window (Playwright downloads and drives the browser), and checks on ea
   5. at phone width (400 px) nothing is wider than the screen and charts sit in one column.
 Plus, once: custom dates and dark mode. The Summary page (first in the bar) has its own check instead: at most 250 words before
 anything is opened, five tiles with status words and icons, the chart switch, the boxes, the credits, phone width, and that
-nothing from the old front page was lost (redesign stage 4). States page (Phase 4): map, tiles and table follow the end of
-the time setting, the National / Weighted switch, sorting, hand-checked numbers and the wording rule. Phase 3 (Outlook): every colour has its text label
+nothing from the old front page (redesign stage 4) or the Outlook and Leading pages (stage 6) was lost. The menu at four widths and
+every old address with its settings (stage 6). States page (Phase 4): map, tiles and table follow the end of
+the time setting, the National / Weighted switch, sorting, hand-checked numbers and the wording rule. Phase 3 (the score on Methods, forecasts on Recession & Fed): every colour has its text label
 and icon; forecast elements (fans, nowcast, FOMC marker) show only when the time range includes today; the what-if
 toggle shows and hides the stress paths.
 Screenshots (desktop and phone, per page) are saved to the folder given (default: site_check/ in your
@@ -158,7 +159,7 @@ def check_page(browser, url, name, shots_prefix, first_page):
     check(not errors, f"no browser errors {errors[:3] if errors else ''}")
     check(len(state) == len(specs) and len(state) > 0, f"{len(state)} charts drawn")
     for c, spec in zip(state, specs):
-        rows = [r for r in spec["table"]["rows"] if r[2 if spec["fixed"] else 1] is not None]
+        rows = [r for r in spec["table"]["rows"] if r[2 if spec["fixed"] and len(r) > 2 else 1] is not None]
         check(c["n"] > 10, f"{c['id']}: {c['n']} data points in view")
         if not spec["fixed"]:
             check(c["last"] == rows[-1][0], f"{c['id']}: last date on chart {c['last']} = last date in data {rows[-1][0]}")
@@ -285,7 +286,7 @@ def check_page(browser, url, name, shots_prefix, first_page):
 
 
 def check_data_page(browser, url, base):
-    """Data & Downloads page: links, file contents, filters, licence exclusions, phone layout."""
+    """Data for Analysts page (data.html): links, file contents, filters, licence exclusions, phone layout."""
     import urllib.request
 
     import pandas as pd
@@ -382,7 +383,8 @@ def check_data_page(browser, url, base):
     print("Licence exclusions")
     with open(ROOT / "config" / "series_catalog.csv", newline="") as f:
         import csv as _csv
-        blocked = [r["series_id"] for r in _csv.DictReader(f) if r["license"] != "public"]
+        # New York Fed files ("attribution-required") are offered with their credit (decisions.md 2026-12-23)
+        blocked = [r["series_id"] for r in _csv.DictReader(f) if r["license"] not in ("public", "attribution-required")]
     blocked += ["CFLMI"]   # the Chicago Fed LMI files are saved as CFLMI*.csv
     leaks = [str(p.relative_to(SITE)) for p in (SITE / "data").rglob("*") if any(b in p.name for b in blocked)]
     for p in (SITE / "data" / "bundles").glob("*.csv"):
@@ -403,16 +405,30 @@ def check_data_page(browser, url, base):
 
 
 def check_text_page(browser, url, name):
-    """A page without charts (e.g. About): loads cleanly, in-page links resolve, fits a phone screen."""
+    """Methods, a long page of text with the score's two charts: loads cleanly, in-page links resolve, the time control
+    moves the long chart and the short one stays put, the score downloads, and it fits a phone screen."""
     print(f"\n=== {name} ===")
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.goto(url)
-    page.wait_for_load_state("networkidle")
+    page.wait_for_selector("body[data-ready=true]")
     check(not errors, f"no browser errors {errors[:3] if errors else ''}")
-    check(page.locator(".timecontrol").count() == 0, "no time control on a page without charts")
+    global TODAY
+    pdata = json.loads(page.locator("#page-data").text_content())
+    specs, TODAY = pdata["charts"], pdata["today"]
+    check([s["id"] for s in specs] == ["score-history", "score-history-long"], f"two charts {[s['id'] for s in specs]}")
+    long_ = lambda: next(c for c in page.evaluate(STATE_JS) if c["id"] == "chart-score-history-long")
+    check(long_()["x"][0] == first_x(specs[1]) and long_()["x"][0] < "1981", f"opens on the full score history {long_()['x']}")
+    page.click(".timecontrol > button[data-range='10y']")
+    page.wait_for_timeout(300)
+    expect_window(page.evaluate(STATE_JS), specs, years_before(TODAY, 10), TODAY, "10y")
+    page.click("[data-csv-menu='score-history-long']")
+    with page.expect_download() as dl:
+        page.click("[data-csv='score-history-long'][data-scope='full']")
+    n = len(Path(dl.value.path()).read_text().strip().splitlines()) - 1
+    check(n == len(specs[1]["table"]["rows"]), f"CSV full history of the score: {n} rows")
     anchors = page.eval_on_selector_all("a[href^='#']", "els => els.map(e => e.getAttribute('href').slice(1))")
     missing = [a for a in anchors if page.locator(f"[id='{a}']").count() == 0]
     check(not missing, f"{len(anchors)} in-page links all lead somewhere {missing}")
@@ -468,20 +484,20 @@ def check_wording() -> None:
     # ... and the replacement sentences are where they belong (whitespace collapsed; HTML and chart data both read)
     wanted = {
         "index.html": ["New York Fed Consumer Credit Panel / Equifax", "New York Fed (recession probability)"],
-        "outlook.html": ["except claims, which are today", "On claims as first published the 2022 readings would have",
+        "about.html": ["except claims, which are today", "On claims as first published the 2022 readings would have",
                          "last 2 years (fixed view)",
                          "apart from later revisions to the claims figures (largest in 2022)",
-                         "using only what was known then, apart from later revisions to the claims figures)"],
+                         "using only what was known then, apart from later revisions to the claims figures)",
+                         "State UI claims as a proxy", "indicators of direction and timing, not measures of that",
+                         "Intended use: a regular briefing on labour-market conditions",
+                         "not a basis on their own for pricing, reserving or risk limits",
+                         "built from public data (one series is shown under its publisher"],
         "duration.html": ["this is the public guide to how long claims last (severity)", "It does not show whether they then found work.",
                           "It covers people receiving state benefits, not all unemployed people.",
                           "they rise with more new claims as well as with longer spells"],
         "job-losses.html": ["this is the public guide to how often claims start (frequency)", "Claims are applications under state rules: a guide to direction and timing.",
                             "so layoffs can rise while payrolls still grow"],
-        "about.html": ["State UI claims as a proxy", "indicators of direction and timing, not measures of that",
-                       "Intended use: a regular briefing on labour-market conditions",
-                       "not a basis on their own for pricing, reserving or risk limits",
-                       "built from public data (one series is shown under its publisher"],
-        "leading.html": ["retrieved from FRED, Federal Reserve Bank of St. Louis (https://fred.stlouisfed.org/series/UMCSENT/), accessed",
+        "economy.html": ["retrieved from FRED, Federal Reserve Bank of St. Louis (https://fred.stlouisfed.org/series/UMCSENT/), accessed",
                          "Shown as a chart with this citation; the data are not offered for download here."],
     }
     missing = []
@@ -509,7 +525,7 @@ TODAY_JS = """() => [...document.querySelectorAll('.chart')].map(gd => ({id: gd.
 
 
 def check_phase3(browser, base) -> None:
-    """Early-warning score (Outlook): colour labels, 'as of' lines, forecast elements only in today's view,
+    """Early-warning score (Methods), forecasts and triggers (Recession & Fed): colour labels, 'as of' lines, forecast elements only in today's view,
     the what-if toggle, and no blank-value words ('nan', 'None') anywhere on the page."""
     import re
 
@@ -517,25 +533,39 @@ def check_phase3(browser, base) -> None:
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(base + "outlook.html?range=5y")
+    page.goto(base + "about.html")
     page.wait_for_selector("body[data-ready=true]")
-    pdata = json.loads(page.locator("#page-data").text_content())
-    ur_spec = next(s for s in pdata["charts"] if s["id"] == "unemployment-rate")
 
     def labels():
         return page.eval_on_selector_all(".signal", "els => els.map(e => e.textContent.trim().replace(/\\s+/g, ' '))")
 
     good = lambda ts: len(ts) >= 1 and all(re.fullmatch(r"[●▲■] (Green|Amber|Red)", t) for t in ts)
     sig = labels()
-    check(good(sig), f"Outlook: the colour shows its text label and icon {sig}")
-    check(page.locator(".score-value").inner_text().strip() != "", "Outlook: score value shown")
-    check("As of" in page.locator(".score-panel .score-asof").inner_text(), "Outlook: score panel has its 'As of' line")
-    check(page.locator(".drivers li").count() == 3, f"Outlook: 3 drivers listed ({page.locator('.drivers li').count()})")
+    check(good(sig) and len(sig) == 1, f"Methods: the score's colour shows its text label and icon {sig}")
+    check(page.locator(".score-value").inner_text().strip() != "", "Methods: score value shown")
+    check("As of" in page.locator(".score-panel .score-asof").inner_text(), "Methods: score panel has its 'As of' line")
+    check(page.locator(".drivers li").count() == 3, f"Methods: 3 drivers listed ({page.locator('.drivers li').count()})")
     head = page.locator("#head-title").inner_text()
-    check("Experimental" in head, f"Outlook: the score is labelled experimental ({head!r})")
+    check("Experimental" in head, f"Methods: the score is labelled experimental ({head!r})")
     test = page.locator("#recession-test")
     check(test.count() == 1 and test.is_visible() and test.locator("tbody tr").count() == 2,
-          "Outlook: the recession test is shown beside the score, 2 rows")
+          "Methods: the recession test is shown beside the score, 2 rows")
+
+    # Review WP2: what the score is, and is not
+    panel_text = page.locator(".score-panel").inner_text()
+    for words in ["stress alert, not a recession forecast", "claim frequency", "claim severity",
+                  "chance of a claims jump or unemployment rise in the next 6 months"]:
+        check(words in panel_text, f"Methods: score panel says '{words}'")
+    check(page.locator(".score-panel .why a[href='duration.html']").count() == 1, "Methods: score definition links to Duration")
+    check("new deterioration" not in (SITE / "about.html").read_text(encoding="utf-8"), "Methods: no 'new deterioration' in about.html")
+    check("Backtest" not in panel_text, "Methods: score chart says 'Tested on history', not 'Backtest'")
+    text = page.inner_text("main")
+    check(not re.search(r"\b(nan|NaN|None|undefined)\b", text), "Methods: no 'nan' / 'None' in the page text")
+
+    page.goto(base + "recession.html?range=5y")
+    page.wait_for_selector("body[data-ready=true]")
+    pdata = json.loads(page.locator("#page-data").text_content())
+    ur_spec = next(s for s in pdata["charts"] if s["id"] == "unemployment-rate")
 
     def ur_state():
         return next(c for c in page.evaluate(TODAY_JS) if c["id"] == "chart-unemployment-rate")
@@ -549,19 +579,19 @@ def check_phase3(browser, base) -> None:
         name: t.name || '', n: (t.x || []).length, y: t.y}))""")
     live_ur = json.loads((ROOT / "data" / "model" / "live_latest.json").read_text(encoding="utf-8"))
     fomc_names = [t["name"] for t in traces if t["name"].startswith("FOMC median")]
-    check(len(fomc_names) == 2, f"Outlook: 2 FOMC markers, this year's and next year's Q4 {fomc_names}")
+    check(len(fomc_names) == 2, f"Recession & Fed: 2 FOMC markers, this year's and next year's Q4 {fomc_names}")
     mid = [t for t in traces if t["name"] == "Forecast: middle line"]
-    check(len(mid) == 1 and mid[0]["n"] == 3, f"Outlook: middle line has 3 points (today, 3 and 6 months) {[t['n'] for t in mid]}")
-    check(not any(t["name"].startswith("Nowcast") for t in traces), "Outlook: no nowcast on the unemployment chart")
+    check(len(mid) == 1 and mid[0]["n"] == 3, f"Recession & Fed: middle line has 3 points (today, 3 and 6 months) {[t['n'] for t in mid]}")
+    check(not any(t["name"].startswith("Nowcast") for t in traces), "Recession & Fed: no nowcast on the unemployment chart")
     fan = live_ur["fans"]["ur"]
     want_80 = [round(v, 6) for v in [fan["level"]] + [h["q10"] for h in fan["horizons"]]]
     got_80 = [[round(v, 6) for v in t["y"]] for t in traces if t["name"] == "Forecast: 80% band"]
-    check(got_80 == [want_80], f"Outlook: 80% band lower edge = live_latest.json fans ({got_80} vs {want_80})")
+    check(got_80 == [want_80], f"Recession & Fed: 80% band lower edge = live_latest.json fans ({got_80} vs {want_80})")
     ur_notes = " ".join(page.locator("#card-unemployment-rate .chart-note").all_inner_texts())
     check("Q4 2027" in ur_notes and "Nowcast" not in ur_notes and "nowcast" not in ur_notes,
-          f"Outlook: unemployment notes name Q4 2027 and no nowcast ({ur_notes[:120]!r})")
-    # Outlook's forecast table says "held 50% and 80% of outcomes in testing", which is right there, so only the chart card is read
-    for name, text in (("outlook.html", page.locator("#card-unemployment-rate").text_content()),
+          f"Recession & Fed: unemployment notes name Q4 2027 and no nowcast ({ur_notes[:120]!r})")
+    # The Forecasts table says "held 50% and 80% of outcomes in testing", which is right there, so only the chart card is read
+    for name, text in (("recession.html", page.locator("#card-unemployment-rate").text_content()),
                        ("duration.html", (SITE / "duration.html").read_text(encoding="utf-8"))):
         check("50% and 80% of outcomes" not in text,
               f"{name}: fan footer gives coverage as measured (no '50% and 80% of outcomes')")
@@ -585,7 +615,7 @@ def check_phase3(browser, base) -> None:
     st = ur_state()
     check(st["whatif"] and all(v is True for v in st["whatif"]), "what-if box ticked: both what-if paths shown")
     check(st["x"][1] == ur_spec["whatif_ahead"], f"what-if shown: x-axis runs to {ur_spec['whatif_ahead']} (got {st['x'][1]})")
-    page.screenshot(path=str(SHOTS / "outlook_whatif.png"), full_page=False,
+    page.screenshot(path=str(SHOTS / "recession_whatif.png"), full_page=False,
                     clip={"x": 0, "y": page.locator("#card-unemployment-rate").bounding_box()["y"], "width": 1280, "height": 620})
     page.click(".timecontrol > button[data-range='2008-09']")
     page.wait_for_timeout(300)
@@ -595,65 +625,27 @@ def check_phase3(browser, base) -> None:
     page.wait_for_timeout(300)
     check(all(v is False for v in ur_state()["whatif"]), "box unticked: what-if paths hidden again")
     text = page.inner_text("main")
-    check(not re.search(r"\b(nan|NaN|None|undefined)\b", text), "Outlook: no 'nan' / 'None' in the page text")
-    # Review WP2: what the score is, and is not
-    panel_text = page.locator(".score-panel").inner_text()
-    for words in ["stress alert, not a recession forecast", "claim frequency", "claim severity",
-                  "chance of a claims jump or unemployment rise in the next 6 months"]:
-        check(words in panel_text, f"Outlook: score panel says '{words}'")
-    check(page.locator(".score-panel .why a[href='duration.html']").count() == 1, "Outlook: score definition links to Duration")
-    check("new deterioration" not in (SITE / "outlook.html").read_text(encoding="utf-8"), "Outlook: no 'new deterioration' in outlook.html")
-    check("Backtest" not in panel_text, "Outlook: score chart says 'Tested on history', not 'Backtest'")
-
-    page.goto(base + "outlook.html")
+    check(not re.search(r"\b(nan|NaN|None|undefined)\b", text), "Recession & Fed: no 'nan' / 'None' in the page text")
+    page.goto(base + "recession.html")
     page.wait_for_selector("body[data-ready=true]")
     sig = labels()
-    check(good(sig) and len(sig) >= 7, f"Outlook: {len(sig)} colours, each with its text label and icon")
+    check(good(sig) and len(sig) >= 7, f"Recession & Fed: {len(sig)} colours, each with its text label and icon")
     panel = page.locator("#trt-title ~ .table-scroll tbody tr:not(.muted)").count()
     context = page.locator("#trt-title ~ .table-scroll tbody tr.muted").count()
-    check(panel == 5 and context == 2, f"Outlook: 5 panel triggers and 2 context rows ({panel}, {context})")
-    body = page.inner_text("main")
+    check(panel == 5 and context == 2, f"Recession & Fed: 5 panel triggers and 2 context rows ({panel}, {context})")
+    # text_content also reads the closed boxes (inner_text skips hidden text)
+    full = " ".join(page.locator("main").text_content().split())
     for words in ["long lead, often 12+ months", "real-time history only since 2011", "lower confidence",
-                  "shown for context", "Tested on history (not live forecasts)", "Confirmation status:",
+                  "shown for context", "Confirmation status:",
                   "Has deterioration already begun?", "Red on the Sahm indicator or new claims",
-                  "44% on claims as first published", "about 1 red month in 5",
-                  "does not measure the duration of unemployment"]:
-        # text_content also reads the closed Methodology <details> blocks (inner_text skips hidden text)
-        full = " ".join(page.locator("main").text_content().split())
-        check(words in body or words in full, f"Outlook: says '{words}'")
-    check(page.locator(".method details").count() >= 8, f"Outlook: {page.locator('.method details').count()} methodology sections")
-    check(not re.search(r"\b(nan|NaN|None|undefined)\b", body), "Outlook: no 'nan' / 'None' in the page text")
-    # Review WP2: one headline colour badge, the confirmation-trigger heading, the event table's new column
-    head_badges = page.locator(".outlook-head .signal").count()     # the score panel
-    check(head_badges == 1, f"Outlook: exactly one colour badge in the header section ({head_badges})")
-    check(page.locator("#tr-title").inner_text().strip() == "Confirmation triggers", "Outlook: heading 'Confirmation triggers'")
-    check(not re.search(r"Layer 1|[Ww]arning triggers|trigger 1 or 2", body), "Outlook: no 'Layer 1' / 'warning triggers' wording")
-    ev = page.locator("#track table:not(#hit-rates)").first   # WP1: the hit-rate table comes first
-    heads = [h.strip() for h in ev.locator("thead th").all_inner_texts()]
-    rises = [t.strip() for t in ev.locator("tbody tr td:nth-child(4)").all_inner_texts()]
-    check("Unemployment rise" in heads and len(rises) == 7, f"Outlook: event table has 'Unemployment rise' for 7 events {rises}")
-    check(rises == ["+2.2 pt", "+0.5 pt", "+0.1 pt", "+5.6 pt", "+11.3 pt", "+0.5 pt", "+0.9 pt"],
-          f"Outlook: unemployment rises match events.csv (#9-#15) {rises}")
-    # Review WP1: the track record states the range, the first-published figure and the long 2022-2025 run, and the
-    # hit-rate table (3 rows) matches data/model/score_skill_summary.csv
-    track = " ".join(page.locator("#track").text_content().split())
-    method = " ".join(page.locator(".method").first.text_content().split())     # closed <details> included
-    for words in ["90% range", "as first published", "Episode counts understate long warnings"]:
-        check(words in track, f"Outlook track record: says '{words}'")
-    for words in ["38 months in a row", "so those results lean favourable"]:
-        check(words in method, f"Outlook methodology: says '{words}'")
-    check(page.locator("details#stretch-2022-2025").count() == 1, "Outlook: the 2022–2025 note has its anchor")
-    # Review WP3: forecast-range wording, the split coverage columns, the nowcast row in the forecast table
-    check("weakest when it mattered most" in method, "Outlook methodology: says 'weakest when it mattered most'")
-    # Review WP4 Part D: the forecast tests now date events in real time, so WP3's live-dating Limits item is gone
-    check("live ranges will react more slowly than the tests suggest" not in method,
-          "Outlook Limits: no live-dating item (forecast tests use real-time event dating since WP4)")
-    fan_heads = [h.strip() for h in page.locator("#track table").last.locator("thead th").all_inner_texts()]
-    check("80%, before an event" in fan_heads and "80%, during an event" in fan_heads
-          and "80%, around events" not in fan_heads, f"Outlook: backtest table splits coverage {fan_heads}")
+                  "weakest when it mattered most"]:            # the last one: review WP3, forecast-range wording
+        check(words in full, f"Recession & Fed: says '{words}'")
+    check(not re.search(r"\b(nan|NaN|None|undefined)\b", full), "Recession & Fed: no 'nan' / 'None' in the page text")
+    check(page.locator("#tr-title").text_content().strip() == "Confirmation triggers", "Recession & Fed: heading 'Confirmation triggers'")
+    check(not re.search(r"Layer 1|[Ww]arning triggers|trigger 1 or 2", full), "Recession & Fed: no 'Layer 1' / 'warning triggers' wording")
     fc_rows = [" ".join(r.split()) for r in page.locator("#fc-title ~ .table-scroll tbody tr").all_inner_texts()]
-    check(any("nowcast" in r and "9 times in 10" in r for r in fc_rows), "Outlook: forecast table has the nowcast row")
-    check(any("12 months" in r and "FOMC Q4 2027" in r for r in fc_rows), "Outlook: 12-month row benchmarks FOMC Q4 2027")
+    check(any("nowcast" in r and "9 times in 10" in r for r in fc_rows), "Recession & Fed: forecast table has the nowcast row")
+    check(any("12 months" in r and "FOMC Q4 2027" in r for r in fc_rows), "Recession & Fed: 12-month row benchmarks FOMC Q4 2027")
     import csv
     # Review WP8 T1: the chance of a 0.5 pt rise only at the unemployment-rate horizons that passed the test, in words
     with open(ROOT / "data" / "model" / "forecast_tail_reliability.csv", encoding="utf-8") as f:
@@ -661,20 +653,57 @@ def check_phase3(browser, base) -> None:
                    if r["target"] == "ur" and r["bin"] == "base_rate" and r["show"] == "True"}
     heads = [h.strip() for h in page.locator("#fc-title ~ .table-scroll thead th").all_inner_texts()]
     check(("Chance of a rise of 0.5 pt or more" in heads) == bool(tail_ok),
-          f"Outlook: tail-chance column present only if a horizon passed T1 ({sorted(tail_ok)})")
+          f"Recession & Fed: tail-chance column present only if a horizon passed T1 ({sorted(tail_ok)})")
     phrases = ("under 1 in 10", "about 1 in 8", "about 1 in 4", "about 1 in 3 to 1 in 2", "above 50%")
     for hz in (3, 6, 12):
         row = next((r for r in fc_rows if r.startswith(f"{hz} months")), "")
         has = any(p in row for p in phrases) and "usual:" in row
         check(has == (hz in tail_ok) and (hz not in tail_ok or f"usual: {tail_ok[hz] * 100:.0f}%" in row),
-              f"Outlook: {hz}-month row {'shows' if hz in tail_ok else 'has no'} tail chance ({row[:120]!r})")
+              f"Recession & Fed: {hz}-month row {'shows' if hz in tail_ok else 'has no'} tail chance ({row[:120]!r})")
+    page.goto(base + "about.html")
+    page.wait_for_selector("body[data-ready=true]")
+    body = page.inner_text("main")
+    full = " ".join(page.locator("main").text_content().split())
+    for words in ["Tested on history (not live forecasts)", "44% on claims as first published", "about 1 red month in 5",
+                  "does not measure the duration of unemployment"]:
+        check(words in full, f"Methods: says '{words}'")
+    # 8 boxes: "What the forecast ranges can and can't do" is beside the ranges (Recession & Fed) since redesign stage 6
+    check(page.locator(".method details").count() >= 8, f"Methods: {page.locator('.method details').count()} methodology sections")
+    check(not re.search(r"\b(nan|NaN|None|undefined)\b", body), "Methods: no 'nan' / 'None' in the page text")
+    # Review WP2: one headline colour badge, the confirmation-trigger heading, the event table's new column
+    head_badges = page.locator(".outlook-head .signal").count()     # the score panel
+    check(head_badges == 1, f"Methods: exactly one colour badge in the header section ({head_badges})")
+    check(not re.search(r"Layer 1|[Ww]arning triggers|trigger 1 or 2", body), "Methods: no 'Layer 1' / 'warning triggers' wording")
+    ev = page.locator("#track table:not(#hit-rates)").first   # WP1: the hit-rate table comes first
+    heads = [h.strip() for h in ev.locator("thead th").all_inner_texts()]
+    rises = [t.strip() for t in ev.locator("tbody tr td:nth-child(4)").all_inner_texts()]
+    check("Unemployment rise" in heads and len(rises) == 7, f"Methods: event table has 'Unemployment rise' for 7 events {rises}")
+    check(rises == ["+2.2 pt", "+0.5 pt", "+0.1 pt", "+5.6 pt", "+11.3 pt", "+0.5 pt", "+0.9 pt"],
+          f"Methods: unemployment rises match events.csv (#9-#15) {rises}")
+    # Review WP1: the track record states the range, the first-published figure and the long 2022-2025 run, and the
+    # hit-rate table (3 rows) matches data/model/score_skill_summary.csv
+    track = " ".join(page.locator("#track").text_content().split())
+    method = " ".join(page.locator(".method").first.text_content().split())     # closed <details> included
+    for words in ["90% range", "as first published", "Episode counts understate long warnings"]:
+        check(words in track, f"Methods track record: says '{words}'")
+    for words in ["38 months in a row", "so those results lean favourable"]:
+        check(words in method, f"Methods methodology: says '{words}'")
+    check(page.locator("details#stretch-2022-2025").count() == 1, "Methods: the 2022–2025 note has its anchor")
+    # Review WP3: forecast-range wording, the split coverage columns, the nowcast row in the forecast table
+    # Review WP4 Part D: the forecast tests now date events in real time, so WP3's live-dating Limits item is gone
+    check("live ranges will react more slowly than the tests suggest" not in method,
+          "Methods Limits: no live-dating item (forecast tests use real-time event dating since WP4)")
+    fan_heads = [h.strip() for h in page.locator("#track table").last.locator("thead th").all_inner_texts()]
+    check("80%, before an event" in fan_heads and "80%, during an event" in fan_heads
+          and "80%, around events" not in fan_heads, f"Methods: backtest table splits coverage {fan_heads}")
+    import csv
     with open(ROOT / "data" / "model" / "score_skill_summary.csv", encoding="utf-8") as f:
         rv = next(r for r in csv.DictReader(f) if r["basis"] == "revised")
     cells = [[c.strip() for c in r] for r in page.eval_on_selector_all(
         "#hit-rates tbody tr", "rows => rows.map(r => [...r.cells].map(c => c.innerText))")]
     want = [[str(int(rv[f"n_{k}"])), f"{float(rv[f'hit_{k}']) * 100:.0f}%"] for k in ("red", "amber", "green")]
     check(len(cells) == 3 and [c[1:] for c in cells] == want,
-          f"Outlook: hit-rate table has 3 rows matching score_skill_summary.csv ({[c[1:] for c in cells]} vs {want})")
+          f"Methods: hit-rate table has 3 rows matching score_skill_summary.csv ({[c[1:] for c in cells]} vs {want})")
     live = json.loads((ROOT / "data" / "model" / "live_latest.json").read_text(encoding="utf-8"))
     change = page.locator(".score-change").inner_text()
     # Review WP9 C2: a first live run says only "First live run" (no arrow, no number); otherwise the line names
@@ -683,7 +712,7 @@ def check_phase3(browser, base) -> None:
         ok = change.split(" · ")[0] == "First live run" and not re.search(r"[▲▼]|\d", change.split(" · ")[0])
     else:
         ok = "vs." in change or change == "no new claims data"
-    check(ok and "backtest" not in change, f"Outlook: the change line says what it compares with ({change!r})")
+    check(ok and "backtest" not in change, f"Methods: the change line says what it compares with ({change!r})")
     # Review WP9 C5: the two rate tiles show the 4-week average, as in the latest row of the DOL rates file
     import csv
     with open(ROOT / "data" / "processed" / "dol" / "claims_rates_weekly.csv", encoding="utf-8") as f:
@@ -743,7 +772,7 @@ def check_phase3(browser, base) -> None:
         check(not re.search(r"\b(nan|NaN|None|undefined)\b", page.inner_text("main")), f"{href}: no 'nan' / 'None'")
 
     # ---- Leading: signal colours and context labels ----
-    page.goto(base + "leading.html")
+    page.goto(base + "recession.html#indicators")
     page.wait_for_selector("body[data-ready=true]")
     cells = page.eval_on_selector_all(".summary tbody tr", """rows => rows.map(r => ({
         name: r.cells[0].innerText.split('\\n')[0], signal: r.querySelector('.signal-cell').innerText.replace(/\\s+/g, ' ')}))""")
@@ -759,9 +788,9 @@ def check_phase3(browser, base) -> None:
     th = next((c for c in ctx if "Temporary-help" in c["signal"]), None)
     th_live = next(c for c in live["score"]["contributions"] if c["input"] == "temp_help")
     check(th is not None and th_live["sentence"] in th["signal"],
-          f"Leading: temp help uses the Outlook driver's wording ({th_live['sentence']!r})")
+          f"Leading: temp help uses the score driver's wording ({th_live['sentence']!r})")
 
-    # ---- Data & Downloads: model files ----
+    # ---- Data for Analysts: model files ----
     from openpyxl import load_workbook
     page.goto(base + "data.html")
     links = page.eval_on_selector_all("#model a[download]", "els => els.map(e => e.getAttribute('href'))")
@@ -776,11 +805,11 @@ def check_phase3(browser, base) -> None:
     check("UNRATEMD" in page.locator("#model").inner_text() and not any("UNRATEMD" in l for l in links),
           "Data: FOMC median named as a FRED reference, not offered as a file")
     page.goto(base + "about.html")
-    check(page.locator("#updates a[href='outlook.html#methodology']").count() == 1, "About: Updates links to the methodology")
+    check(page.locator("#updates a[href='#methodology']").count() == 1, "Methods: Updates links to the methodology")
     about = page.inner_text("main")
-    check("No forecast yet" not in about and page.locator("a[href='outlook.html']").count() >= 1,
-          "About: no 'No forecast yet'; points to the Outlook page")
-    check("manual" in about, "About: says which model steps are manual")
+    check("No forecast yet" not in about and page.locator("#methods a[href='recession.html#forecast-ranges']").count() == 1,
+          "Methods: no 'No forecast yet'; points to the forecast ranges")
+    check("manual" in about, "Methods: says which model steps are manual")
     # Review X5: the Model card section, its table read from score_skill_summary.csv, and its contents link
     import pandas as pd
     summ = pd.read_csv(ROOT / "data" / "model" / "score_skill_summary.csv").set_index("basis")
@@ -789,9 +818,9 @@ def check_phase3(browser, base) -> None:
     want_red = [f"{int(summ.loc[b, 'n_red'])} months, {summ.loc[b, 'hit_red'] * 100:.0f}% followed by an event"
                 for b in ("first_published", "revised")]
     check(page.locator("nav.toc a[href='#model-card']").count() == 1 and card_rows.count() == 4
-          and red_cells == want_red, f"About: Model card with 4 rows; red row {red_cells} = {want_red}")
+          and red_cells == want_red, f"Methods: Model card with 4 rows; red row {red_cells} = {want_red}")
     check("not a recession forecast" in page.locator("#model-card").inner_text(),
-          "About: Model card says 'not a recession forecast'")
+          "Methods: Model card says 'not a recession forecast'")
     check(not errors, f"no browser errors {errors[:3] if errors else ''}")
     page.context.close()
 
@@ -1004,7 +1033,7 @@ def check_estimates(browser, base) -> None:
     pages = {p.name: p.read_text(encoding="utf-8") for p in SITE.glob("*.html")}
     active = "estimate (release delayed)" in pages["job-losses.html"].lower()
     check(bool(re.search(r"estimates\s+national claims from the state filings", pages["about.html"])),
-          "About explains the fallback and its tested error")
+          "Methods explains the fallback and its tested error")
     if not active:
         hits = [n for n, h in pages.items() if re.search(r"estimated from state filings ·|Estimate \(release delayed\)|"
                                                          r"Provisional: the score", h)]
@@ -1018,7 +1047,11 @@ def check_estimates(browser, base) -> None:
     check("estimated from state filings" in page.locator("main > .model-note").first.inner_text(), "Summary: note on the estimated claims")
     week = page.locator(".sum-tile").first.locator(".sum-asof").inner_text()
     check(week.endswith(", estimated"), f"Summary: the Job losses tile marks its week as estimated ({week})")
-    page.goto(base + "outlook.html")
+    page.goto(base + "recession.html")
+    page.wait_for_selector("body[data-ready=true]")
+    note = " ".join(page.locator("main > .model-note").all_inner_texts())
+    check("Provisional" in note, f"Recession & Fed: the forecasts say provisional: {note[:120]}")
+    page.goto(base + "about.html")
     page.wait_for_selector("body[data-ready=true]")
     note = page.locator(".score-panel .model-note").inner_text() if page.locator(".score-panel .model-note").count() else ""
     check("Provisional" in note, f"score panel says provisional: {note[:120]}")
@@ -1079,20 +1112,36 @@ SUMMARY_WORDS = {
 WORD_LIMIT = 250
 # Everything the front page showed before redesign stage 4, and where it is now: (page, CSS selector, what it is)
 MOVED = [
-    ("outlook.html", ".score-panel .score-value", "early-warning score"),
-    ("outlook.html", ".score-panel .drivers li", "what is moving the score"),
-    ("outlook.html", "#chart-score-history", "score, last 2 years"),
-    ("outlook.html", "#warning-levels li", "distance to each warning level"),
-    ("outlook.html", "#card-unemployment-rate", "unemployment rate with forecast ranges"),
-    ("outlook.html", "input[data-whatif='unemployment-rate']", "what-if paths"),
-    ("outlook.html", "[data-csv-menu='unemployment-rate']", "unemployment rate download"),
-    ("outlook.html", ".number-tiles .tile", "unemployment rate tile"),
+    ("about.html", ".score-panel .score-value", "early-warning score"),
+    ("about.html", ".score-panel .drivers li", "what is moving the score"),
+    ("about.html", "#chart-score-history", "score, last 2 years"),
+    ("recession.html", "#warning-levels li", "distance to each warning level"),
+    ("recession.html", "#card-unemployment-rate", "unemployment rate with forecast ranges"),
+    ("recession.html", "input[data-whatif='unemployment-rate']", "what-if paths"),
+    ("recession.html", "[data-csv-menu='unemployment-rate']", "unemployment rate download"),
+    ("recession.html", ".number-tiles .tile", "unemployment rate tile"),
     ("job-losses.html", ".changes li", "what changed this week"),
     ("job-losses.html", ".number-tiles .tile", "new claims tiles"),
     ("job-losses.html", "#card-ic-rate", "initial claims rate chart"),
     ("duration.html", ".number-tiles .tile", "benefit tiles"),
     ("duration.html", "#card-cc-rate", "continuing claims rate chart"),
     ("about.html", "#updates", "release dates and updates"),
+    # ... and everything the Outlook and Leading pages showed before redesign stage 6
+    ("about.html", "#recession-test", "score tested on recessions"), ("about.html", "#three-things li", "three things to know"),
+    ("about.html", "#colour-guide tbody tr", "how to use the colours"), ("about.html", "#horizons tbody tr", "other horizons"),
+    ("about.html", "#chart-score-history-long", "score since 1980"), ("about.html", "[data-csv-menu='score-history-long']", "score download"),
+    ("about.html", "#test-evidence", "what the test shows"), ("about.html", "#hit-rates tbody tr", "hit rates by colour"),
+    ("about.html", "#forecast-accuracy tbody tr", "forecast accuracy"), ("about.html", "#episodes tbody tr", "every episode"),
+    ("about.html", ".method details", "methodology"),
+    ("recession.html", "#triggers", "confirmation triggers"), ("recession.html", "#trt-title", "trigger detail"),
+    ("recession.html", "#fc-title", "forecasts table"), ("recession.html", "#ranges", "what the ranges can and can't do"),
+    ("recession.html", ".summary tbody tr", "leading indicators table"),
+    ("recession.html", "#card-yield-curve", "yield curve"), ("recession.html", "#card-financial-conditions", "financial conditions"),
+    ("recession.html", "#card-bank-standards", "bank lending standards"),
+    ("hiring.html", "#card-temp-help", "temporary help"), ("hiring.html", "#card-factory-hours", "factory hours"),
+    ("hiring.html", "#card-part-time-economic", "involuntary part-time work"),
+    ("economy.html", "#card-permits", "building permits"), ("economy.html", "#card-regional-surveys", "factory surveys"),
+    ("economy.html", "#card-sentiment", "consumer sentiment"),
 ]
 
 
@@ -1177,14 +1226,16 @@ def check_summary(browser, base) -> None:
         page.wait_for_selector("body[data-ready=true]")
 
         # The closed boxes
+        links = tiles.locator("a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+        check(links == ["job-losses.html", "hiring.html", "duration.html", "recession.html", "economy.html"], f"{at}: each tile links to its page {links}")
         boxes = page.locator("details.sum-more")
         check(boxes.count() == 3 and not any(boxes.evaluate_all("els => els.map(e => e.open)")), f"{at}: three boxes, all closed")
         for box, rows_ in (("recession-gauges", 4), ("credit-figures", 3)):
-            page.click(f".sum-tile a[href='#{box}']")
+            page.locator(f"#{box} summary").first.click()
             page.wait_for_timeout(200)
             loc = page.locator(f"#{box}")
             check(loc.evaluate("e => e.open") and loc.locator("tbody tr").count() == rows_ and loc.locator("tbody").is_visible(),
-                  f"{at}: the tile's link opens the box '{box}' with {rows_} rows")
+                  f"{at}: the box '{box}' opens with {rows_} rows")
         page.locator("#status-rules summary").click()
         overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(overflow <= 0, f"{at}: still nothing wider than the screen with every box open ({overflow} px)")
@@ -1208,16 +1259,17 @@ def check_summary(browser, base) -> None:
 
 
 def check_wp7(browser, base) -> None:
-    """Review WP7: warning levels, moved tiles and 'What changed', chart caveats and the Outlook cards."""
+    """Review WP7: warning levels, moved tiles and 'What changed', chart caveats and the score's cards."""
     import re
-    print("\n=== Review WP7: warning levels, tiles, caveats, Outlook cards ===")
+    print("\n=== Review WP7: warning levels, tiles, caveats, the score's cards ===")
     want = wp7_expected()
     for width, height in ((1280, 900), (400, 860)):
         page = browser.new_context(viewport={"width": width, "height": height}).new_page()
-        page.goto(base + "outlook.html")
+        page.goto(base + "recession.html#warning-levels")          # in a closed box: the address opens it
         page.wait_for_selector("body[data-ready=true]")
+        check(page.locator("#warning-levels").is_visible(), f"{width} px: an address inside a closed box opens the box")
         watch = page.locator("#warning-levels li").count()
-        check(1 <= watch <= 3, f"{width} px: Outlook 'What to watch' has 1-3 items ({watch})")
+        check(1 <= watch <= 3, f"{width} px: Recession & Fed 'What to watch' has 1-3 items ({watch})")
         text = page.locator("#warning-levels").inner_text()
         levels = [v for v in want.values() if v in text]
         meters = page.eval_on_selector_all("#warning-levels .meter", "els => els.map(e => e.getAttribute('role') + '|' + e.getAttribute('aria-label'))")
@@ -1227,10 +1279,10 @@ def check_wp7(browser, base) -> None:
         page.context.close()
 
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
-    page.goto(base + "outlook.html")
+    page.goto(base + "recession.html")
     page.wait_for_selector("body[data-ready=true]")
     tiles = page.locator(".number-tiles .tile").all_inner_texts()
-    check(page.locator("#card-unemployment-rate .chart-caveat").count() == 1, "Outlook: unemployment chart has its caveat")
+    check(page.locator("#card-unemployment-rate .chart-caveat").count() == 1, "Recession & Fed: unemployment chart has its caveat")
     for name in ("job-losses.html", "duration.html"):
         page.goto(base + name)
         page.wait_for_selector("body[data-ready=true]")
@@ -1254,23 +1306,23 @@ def check_wp7(browser, base) -> None:
         opened = page.eval_on_selector_all("details.chart-source", "els => els.filter(e => e.open).length")
         total = page.locator("details.chart-source").count()
         check(total >= 1 and opened == 0, f"{name}: {total} 'Source and method' boxes, all closed by default")
-    page.goto(base + "leading.html")
+    page.goto(base + "recession.html#indicators")
     page.wait_for_selector("body[data-ready=true]")
     check(page.locator(".summary .chart-caveat").count() == 1, "Leading: caveat above the summary table")
 
-    page.goto(base + "outlook.html")
+    page.goto(base + "about.html")
     page.wait_for_selector("body[data-ready=true]")
     traces = page.evaluate("""() => document.getElementById('chart-score-history-long').data.map(t => ({
         name: t.name || '', x: t.x || [], y: t.y || []}))""")
     check(any(t["name"] == "During an event (not a forecast)" for t in traces),
-          "Outlook: history has a trace 'During an event (not a forecast)'")
+          "Methods: history has a trace 'During an event (not a forecast)'")
     blue = next(t for t in traces if t["name"] == "2000 on: out of sample")
     inside = [x for x, y in zip(blue["x"], blue["y"]) if y is not None and
               ("2001-01" <= x[:7] <= "2002-11" or "2008-03" <= x[:7] <= "2010-05")]
-    check(not inside, f"Outlook: the blue 2000-on line has no points during the 2001 and 2008 events {inside[:3]}")
+    check(not inside, f"Methods: the blue 2000-on line has no points during the 2001 and 2008 events {inside[:3]}")
     for title in ("Three things to know", "How to use the colours"):
         loc = page.locator(f"section.card h2:text-is('{title}')")
-        check(loc.count() == 1 and loc.is_visible(), f"Outlook: card '{title}' visible without clicking")
+        check(loc.count() == 1 and loc.is_visible(), f"Methods: card '{title}' visible without clicking")
     page.context.close()
 
 
@@ -1330,13 +1382,13 @@ def check_wp5(browser, base) -> None:
 
 def check_wp4(browser, base) -> None:
     """Review WP4: no 'deterioration under way' banner in a normal build; with UW_PREVIEW_EVENT=YYYY-MM set when the
-    site was built AND when this check runs, the banner shows on Summary and Outlook with that month."""
+    site was built AND when this check runs, the banner shows on Summary, Recession & Fed and Methods with that month."""
     import os
     from datetime import datetime as _dt
     print("\n=== Review WP4: event-under-way banner ===")
     preview = os.environ.get("UW_PREVIEW_EVENT")
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
-    for name in ("index.html", "outlook.html"):
+    for name in ("index.html", "recession.html", "about.html"):
         page.goto(base + name)
         page.wait_for_selector("body[data-ready=true]")
         notes = page.locator(".event-note").all_inner_texts()
@@ -1348,19 +1400,14 @@ def check_wp4(browser, base) -> None:
     page.context.close()
 
 
-WP6_ORDER = ["yield-curve", "temp-help", "factory-hours", "part-time-economic", "permits", "regional-surveys",
-             "financial-conditions", "bank-standards", "sentiment"]
-
-
 def check_wp6(browser, base) -> None:
-    """Review WP6: Leading page chart order, table columns and sort, sentiment last, merged NFCI chart, Job Losses
+    """Review WP6: the leading-indicators table (columns, sort, sentiment last, links), merged NFCI chart, Job Losses
     'job-losers' card."""
-    print("\n=== Review WP6: Leading page ===")
+    print("\n=== Review WP6: leading indicators ===")
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
-    page.goto(base + "leading.html")
+    page.goto(base + "recession.html#indicators")
     page.wait_for_selector("body[data-ready=true]")
-    cards = page.eval_on_selector_all("main .chart-card", "els => els.map(e => e.id.replace('card-', ''))")
-    check(cards == WP6_ORDER, f"Leading: 9 chart cards in the WP6 order {cards}")
+    check(page.locator(".summary").is_visible(), "Leading: the address of the closed box opens it")
     head = page.eval_on_selector_all(".summary thead th", "els => els.map(e => e.innerText.trim())")
     check("Reading vs. history" in head and "Lead in our tests" in head and "Direction" not in head
           and "Percentile" not in head, f"Leading: table header {head}")
@@ -1376,15 +1423,24 @@ def check_wp6(browser, base) -> None:
           f"Leading: sentiment row last, 'not ranked', lead 'none found' ({last['id']})")
     nf = [r["link"] for r in rows if r["id"] in ("NFCI", "NFCICREDIT")]
     check(nf == ["#card-financial-conditions"] * 2, f"Leading: both NFCI rows link to the merged chart {nf}")
-    html = (SITE / "leading.html").read_text(encoding="utf-8")
+    lost = []
+    for r in rows:
+        target, _, anchor = r["link"].partition("#")
+        if anchor and f'id="{anchor}"' not in (SITE / (target or "recession.html")).read_text(encoding="utf-8"):
+            lost.append(r["link"])
+    check(len([r for r in rows if r["link"]]) >= 12 and not lost, f"Leading: every row's link leads to its chart {lost}")
+    html = (SITE / "recession.html").read_text(encoding="utf-8")
     check("3-9 mo" not in html and "toward risk" not in html, "Leading: no '3-9 mo' or 'toward risk'")
     check("Sorted by how unusual each reading is on the risky side, most unusual first." in " ".join(html.split()),
           "Leading: sort sentence above the table")
-    n_dl = page.locator("[data-csv-menu='sentiment'], [data-png='sentiment']").count()
-    check(n_dl == 0, f"Leading: sentiment chart offers no download ({n_dl})")
     pdata = json.loads(page.locator("#page-data").text_content())
     fc = next(c for c in pdata["charts"] if c["id"] == "financial-conditions")
     check(fc["table"]["columns"] == ["date", "nfci", "nfci_credit_subindex"], f"Leading: merged NFCI chart columns {fc['table']['columns']}")
+    page.goto(base + "economy.html")
+    page.wait_for_selector("body[data-ready=true]")
+    n_dl = page.locator("[data-csv-menu='sentiment'], [data-png='sentiment']").count()
+    check(n_dl == 0, f"Economy & Credit: sentiment chart offers no download ({n_dl})")
+    pdata = json.loads(page.locator("#page-data").text_content())
     pm = next(c for c in pdata["charts"] if c["id"] == "permits")
     check(pm["table"]["columns"] == ["date", "permits_pct_change_vs_year_ago"], f"Leading: permits download column {pm['table']['columns']}")
     page.goto(base + "job-losses.html")
@@ -1396,10 +1452,10 @@ def check_wp6(browser, base) -> None:
 def check_wp9b(browser, base) -> None:
     """Review WP9 items C7, C8, C12, C13, C14 (after the meeting)."""
     import re
-    print("\n=== Review WP9b: what-if tables, Outlook order and trigger names, benchmarks, episodes, States ===")
+    print("\n=== Review WP9b: what-if tables, order on Methods and trigger names, benchmarks, episodes, States ===")
     page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
     # C7: a what-if table under each chart with the toggle: hidden by default, shown when ticked, 2 rows
-    for name, cid in (("outlook.html", "unemployment-rate"), ("job-losses.html", "ic-rate"), ("duration.html", "cc-rate")):
+    for name, cid in (("recession.html", "unemployment-rate"), ("job-losses.html", "ic-rate"), ("duration.html", "cc-rate")):
         page.goto(base + name)
         page.wait_for_selector("body[data-ready=true]")
         tbl = page.locator(f"[data-whatif-table='{cid}']")
@@ -1411,32 +1467,32 @@ def check_wp9b(browser, base) -> None:
         check("A what-if, not a forecast." in tbl.inner_text(), f"{name}: what-if table sentence")
         page.uncheck(f"input[data-whatif='{cid}']")
         check(not tbl.is_visible(), f"{name}: what-if table hidden again when unticked")
-    # C8: Outlook order, no '#' column, named rule, lead-time sentence; C12 benchmark sentence; C13 episode list
-    page.goto(base + "outlook.html")
+    # C8: order on Methods, no '#' column, named rule, lead-time sentence; C12 benchmark sentence; C13 episode list
+    page.goto(base + "about.html")
     page.wait_for_selector("body[data-ready=true]")
     order = page.evaluate("""() => { const ids = ['three-things', 'colour-guide', 'horizons', 'card-score-history-long'];
         const els = ids.map(i => document.getElementById(i));
         if (els.some(e => !e)) return null;
         return els.every((e, k) => k === 0 || (els[k - 1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)); }""")
-    check(order is True, "Outlook: three things, colour guide, other horizons / triggers, then the history chart")
-    heads = page.eval_on_selector_all("table.model-table thead th", "els => els.map(e => e.innerText.trim())")
-    check("#" not in heads, "Outlook: trigger table has no '#' column")
+    check(order is True, "Methods: three things, colour guide, other horizons, then the history chart")
+    check("<th>#</th>" not in (SITE / "recession.html").read_text(encoding="utf-8"), "Recession & Fed: trigger table has no '#' column")
     body = " ".join(page.inner_text("main").split())
-    check("Red if the Sahm indicator, new claims or continuing claims is red." in body, "Outlook: rule names the triggers")
+    rec_page = " ".join((SITE / "recession.html").read_text(encoding="utf-8").split())
+    check("Red if the Sahm indicator, new claims or continuing claims is red." in rec_page, "Recession & Fed: rule names the triggers")
     check("A warning can show more than 6 months before an event" in body
           and re.search(r"The \d+ tested months are those from 2000 on", body) is not None,
-          "Outlook: lead-time and tested-months sentences under the event table")
+          "Methods: lead-time and tested-months sentences under the event table")
     full = " ".join(page.text_content("main").split())     # includes text inside closed <details> boxes
     check("new claims against their past-year low alone gives about half the full model's skill" in full,
-          "Outlook: simple-rule benchmark sentence")
+          "Methods: simple-rule benchmark sentence")
     ep = page.locator("#episodes")
-    check(ep.count() == 1 and not ep.evaluate("e => e.open"), "Outlook: episode list present, closed by default")
+    check(ep.count() == 1 and not ep.evaluate("e => e.open"), "Methods: episode list present, closed by default")
     ep_rows = page.eval_on_selector_all("#episodes tbody tr",
                                         "rows => rows.map(r => [...r.cells].map(c => c.textContent.trim()))")
     long_run = [r for r in ep_rows if r[1] == "Nov 2022" and r[0].startswith("Amber")]
-    check(len(long_run) == 1 and int(long_run[0][3]) >= 36, f"Outlook: 2022-2026 amber run is one long row {long_run}")
+    check(len(long_run) == 1 and int(long_run[0][3]) >= 36, f"Methods: 2022-2026 amber run is one long row {long_run}")
     html = " ".join((SITE / name).read_text(encoding="utf-8") for name in
-                    ("index.html", "outlook.html", "duration.html", "job-losses.html", "leading.html"))
+                    ("index.html", "recession.html", "about.html", "duration.html", "job-losses.html", "hiring.html", "economy.html"))
     check(not re.search(r"trigger [124]\b|triggers? 1, 2", html), "no numbered triggers in reader-facing text")
     # C14: States: fixed colour scale, older-reading dots, flag line in the drill-down
     scales = []
@@ -1575,7 +1631,7 @@ def check_quarterly_page(browser, base) -> None:
         page.close()
 
 
-SWITCH_PAGES = {"outlook.html": 1, "job-losses.html": 5, "duration.html": 10, "leading.html": 6}
+SWITCH_PAGES = {"job-losses.html": 5, "duration.html": 10, "hiring.html": 3, "recession.html": 8, "economy.html": 6, "ai-work.html": 2}
 
 
 def check_switch(browser, base, href) -> None:
@@ -1590,7 +1646,6 @@ def check_switch(browser, base, href) -> None:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base + href + "?range=5y")
         page.wait_for_selector("body[data-ready='true']")
-        # (Outlook's small score chart sits in the score panel, not in a chart card: it has no title of its own)
         specs = {c["id"]: c for c in json.loads(page.locator("#page-data").text_content())["charts"]
                  if page.locator(f"#card-{c['id']} [data-show-note]").count()}
         have = [i for i, c in specs.items() if c.get("quarterly")]
@@ -1671,6 +1726,107 @@ def check_switch(browser, base, href) -> None:
         page.close()
 
 
+MENU = [("Summary", "index.html"), ("Losses", "job-losses.html"), ("Hiring", "hiring.html"), ("Duration", "duration.html"),
+        ("Recession & Fed", "recession.html"), ("AI & Work", "ai-work.html"), ("Economy & Credit", "economy.html"),
+        ("States", "states.html"), ("Data for Analysts", "data.html"), ("Methods", "about.html")]
+
+
+def check_menu(browser, base) -> None:
+    """Redesign stage 6: one row of links on a computer; on a phone a Menu button naming the page, usable by keyboard."""
+    print("\n=== Menu ===")
+    read = "els => els.map(e => [e.innerText.trim(), e.getAttribute('href')])"
+    for width in (1280, 1120, 1119, 400):
+        page = browser.new_context(viewport={"width": width, "height": 860}).new_page()
+        wrong, wide = [], width >= 1120
+        for label, href in MENU:
+            page.goto(base + href, wait_until="domcontentloaded")
+            row, button = page.locator("nav.pages"), page.locator(".phone-menu > summary")
+            if row.is_visible() != wide or button.is_visible() == wide:
+                wrong.append((href, "wrong menu for this width"))
+                continue
+            nav_ = row if wide else page.locator(".phone-menu nav")
+            if not wide:
+                if nav_.is_visible() or label not in button.inner_text():
+                    wrong.append((href, "should start closed and name the page"))
+                button.focus()
+                page.keyboard.press("Enter")
+            items = [tuple(x) for x in nav_.locator("a").evaluate_all(read)]
+            if items != MENU:
+                wrong.append((href, items))
+            if nav_.locator("a[aria-current='page']").evaluate_all(read) != [[label, href]]:
+                wrong.append((href, "current page not marked"))
+            group = nav_.get_by_role("group", name="Job Market").locator("a").all_inner_texts()
+            if [g.strip() for g in group] != ["Losses", "Hiring", "Duration"]:
+                wrong.append((href, group))
+            boxes = [b for b in (a.bounding_box() for a in nav_.locator("a").all())]
+            if wide and max(b["y"] for b in boxes) - min(b["y"] for b in boxes) > 6:
+                wrong.append((href, "more than one row"))
+            if not wide and min(b["height"] for b in boxes) < 40:
+                wrong.append((href, "links too small to tap"))
+            if max(b["x"] + b["width"] for b in boxes) > width:
+                wrong.append((href, "wider than the screen"))
+        check(not wrong, f"{width} px: menu right on all {len(MENU)} pages {wrong[:3]}")
+        page.screenshot(path=str(SHOTS / f"menu_{width}.png"))
+        page.context.close()
+
+
+def check_old_addresses(browser, base) -> None:
+    """Redesign stage 6: every address that worked before (outlook.html, leading.html, each of their sections) opens the
+    new page at that section with the same settings (config/moved_pages.csv); without scripts there are plain links."""
+    import csv
+    print("\n=== Old addresses ===")
+    with open(ROOT / "config" / "moved_pages.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(line for line in f if not line.startswith("#")))
+    page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+    # Which page a script asks for, without loading the charts of 200 pages: the new page is answered with an empty one
+    page.route(re.compile(r"/(recession|about|hiring|economy)\.html"), lambda route: route.fulfill(body="<title>arrived</title>", content_type="text/html"))
+    settings = ["", "?range=5y", "?range=2008-09&show=yoy", "?from=2006-01-01&to=2010-12-31", "?show=qoq"]
+    wrong = []
+    for r in rows:
+        target, _, anchor = r["new"].partition("#")
+        for q in settings:
+            page.goto("about:blank")
+            page.goto(base + r["old_page"] + q + ("#" + r["section"] if r["section"] else ""))
+            page.wait_for_function("document.title === 'arrived'", timeout=5000)
+            default = next(x["range"] for x in rows if x["old_page"] == r["old_page"] and not x["section"])
+            want_q = q if not default or "range=" in q or "from=" in q else q + ("&" if q else "?") + f"range={default}"
+            want = base + target + want_q + ("#" + anchor if anchor else "")
+            if page.url != want:
+                wrong.append((r["old_page"], q, r["section"], page.url.replace(base, "")))
+    check(not wrong, f"{len(rows)} old addresses, each with {len(settings)} settings, open the right page {wrong[:3]}")
+    pages = {n: (SITE / n).read_text(encoding="utf-8") for n in {r["new"].partition("#")[0] for r in rows}}
+    lost = [r["new"] for r in rows if "#" in r["new"] and f'id="{r["new"].partition("#")[2]}"' not in pages[r["new"].partition("#")[0]]]
+    check(not lost, f"every section they lead to exists {lost}")
+    page.context.close()
+
+    # A few for real, charts and all: the reader ends up looking at the section, with the settings applied
+    for old, section, start in (("outlook.html?range=2008-09#card-unemployment-rate", "card-unemployment-rate", "2007-01-01"),
+                                ("outlook.html?from=2001-01-01&to=2004-12-31#triggers", "triggers", "2001-01-01"),
+                                ("outlook.html#stretch-2022-2025", "stretch-2022-2025", None),
+                                ("leading.html?range=2020&show=yoy#card-permits", "card-permits", "2019-01-01"),
+                                ("leading.html", "indicators", None)):
+        page = browser.new_context(viewport={"width": 1280, "height": 900}).new_page()
+        page.goto(base + old)
+        page.wait_for_selector("body[data-ready=true]", timeout=30000)
+        page.wait_for_timeout(600)
+        box = page.locator("#" + section).bounding_box()
+        check(box is not None and -5 <= box["y"] < 900, f"{old}: the section is on the screen ({page.url.replace(base, '')}, {box and round(box['y'])} px from the top)")
+        if start:
+            shown = [c["x"][0] for c in page.evaluate(STATE_JS) if c["id"] in ("chart-unemployment-rate", "chart-permits")]
+            check(shown == [start], f"{old}: the chart starts at {start} {shown}")
+        if "show=yoy" in old:
+            check(page.locator("[data-show='yoy'][aria-pressed='true']").count() == 1, f"{old}: still shows YoY")
+        page.context.close()
+    page = browser.new_context(java_script_enabled=False).new_page()
+    for old in ("outlook.html", "leading.html"):
+        page.goto(base + old)
+        hrefs = page.locator("main a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+        bad = [h for h in hrefs if not (SITE / h.split("#")[0].split("?")[0]).exists()
+               or ("#" in h and f'id="{h.split("#")[1]}"' not in (SITE / h.split("#")[0].split("?")[0]).read_text(encoding="utf-8"))]
+        check(len(hrefs) >= 2 and not bad and page.locator("main").is_visible(), f"{old} without scripts: {len(hrefs)} plain links {bad}")
+    page.context.close()
+
+
 def TODAY_OF(page) -> str:
     return json.loads(page.locator("#page-data").text_content())["today"]
 
@@ -1685,14 +1841,12 @@ def main() -> int:
         # Every page that has a real link in the top bar
         nav = browser.new_page()
         nav.goto(base)
-        links = nav.eval_on_selector_all(".pages a[href]", "els => els.map(e => e.getAttribute('href'))")
+        links = nav.eval_on_selector_all("nav.pages a[href]", "els => els.map(e => e.getAttribute('href'))")
         nav.close()
         check(len(links) >= 1, f"top bar links: {links}")
         # The checks don't depend on each other, so each one goes to exactly one part (see PART at the top).
         jobs = [check_wording, lambda: check_estimates(browser, base), lambda: check_summary(browser, base)]
-        if "outlook.html" in links:
-            jobs += [lambda f=f: f(browser, base)
-                     for f in (check_phase3, check_wp7, check_wp5, check_wp4, check_wp6, check_wp9b)]
+        jobs += [lambda f=f: f(browser, base) for f in (check_menu, check_old_addresses, check_phase3, check_wp7, check_wp5, check_wp4, check_wp6, check_wp9b)]
         jobs.append(lambda: check_quarterly_page(browser, base))
         jobs += [lambda h=h: check_switch(browser, base, h) for h in SWITCH_PAGES]
         for href in links:

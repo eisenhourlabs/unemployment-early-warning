@@ -1,0 +1,16 @@
+{#- What to watch: the warning levels nearest to being reached (overview.warning_levels) -#}
+{%- if watch %}
+<section class="card outlook-section" id="warning-levels" aria-labelledby="wl-title">
+  <h2 id="wl-title">What to watch</h2>
+  <ol class="stand-watch">
+    {%- for w in watch["items"] %}
+    <li><strong>{{ w.bold }}</strong>
+      {%- if w.meter is not none %} <span class="meter" role="img" aria-label="{{ w.label }}"><i style="width:{{ [w.meter, 2]|max }}%"></i><b></b></span>{% endif %}
+      {{- w.text }}</li>
+    {%- endfor %}
+  </ol>
+  {%- if watch.closing %}
+  <p class="stand-small">{{ watch.closing }}</p>
+  {%- endif %}
+</section>
+{%- endif %}

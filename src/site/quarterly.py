@@ -339,12 +339,15 @@ def page_table(d: pd.DataFrame) -> dict:
 
 def add_to_charts(charts: list[dict], d: pd.DataFrame) -> int:
     """Give each chart named in the settings its quarterly figures, for the Level / QoQ / YoY control (site.js).
-    Returns how many of these charts have it."""
+    Returns how many of these charts have it. The settings' chart column can name several charts, separated by ";"; a chart
+    that lists its measures ("measures") gets them in its own drawing order."""
     ms, n = measures(), 0
     for c in charts:
-        mine = ms[ms.chart == c["id"]]
+        mine = ms[ms.chart.map(lambda names: c["id"] in names.split(";"))]
         if mine.empty:
             continue
+        if c.get("measures"):
+            mine = mine.set_index("measure_id", drop=False).loc[c["measures"]]
         series = []
         for m in mine.itertuples(index=False):
             t = d[d.measure_id == m.measure_id]

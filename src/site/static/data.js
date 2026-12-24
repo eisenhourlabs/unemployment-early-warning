@@ -1,4 +1,4 @@
-/* Data & Downloads page: filter the table by search text, page, source, frequency, and state series. */
+/* Data for Analysts page: filter the table by search text, page, source, frequency, and state series. */
 (function () {
   "use strict";
   var form = document.getElementById("filters");

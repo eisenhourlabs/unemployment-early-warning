@@ -1,6 +1,6 @@
 """
-About page: what the site is, definitions, sources (from the catalog), update schedule, revisions,
-method notes and the disclaimer. Called by build_site.py.
+Methods page (about.html): what the site is, definitions, sources (from the catalog), update schedule, revisions,
+method notes, the early-warning score in full (values from outlook.py), the model card and the disclaimer. Called by build_site.py.
 """
 
 import csv
@@ -112,7 +112,8 @@ def model_card() -> dict | None:
             "cover_during": " / ".join(pc(during.loc[h].cover80) for h in hs)}
 
 
-def build() -> dict:
+def build(ou: dict) -> dict:
+    """ou: what outlook.build returned. Its score sections and charts are shown here, the rest on Recession & Fed."""
     max_diff, since = iur_check()
-    return {"sources": source_rows(), "iur_max_diff": f"{max_diff:.2f}", "iur_since": since,
+    return {**ou, "charts": ou["score_charts"], "sources": source_rows(), "iur_max_diff": f"{max_diff:.2f}", "iur_since": since,
             "weighted_sentence": WEIGHTED_SENTENCE, "fallback": fallback_accuracy(), "card": model_card()}

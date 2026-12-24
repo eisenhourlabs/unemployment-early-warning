@@ -1,6 +1,9 @@
 """
-Outlook page (Phase 3): the early-warning score in full. Score history since 1980, the 3 / 6 / 12-month
-probabilities, the confirmation triggers (Layer 1 in docs/model.md), the forecast table, the track record and the methodology.
+The model's output for two pages (one page of its own, Outlook, until redesign stage 6):
+  Methods (about.html)            the early-warning score in full: score history since 1980, the 3 / 6 / 12-month
+                                  probabilities, the track record and the methodology (templates/parts/score.html)
+  Recession & Fed (recession.py)  the unemployment rate with forecast ranges, the forecast table and the confirmation
+                                  triggers (Layer 1 in docs/model.md)
 Called by build_site.py. Everything comes from the model output files (src/model/live.py); if they are missing
 the page still builds and says so.
 """
@@ -388,7 +391,7 @@ def colour_guide() -> dict | None:
             ("Score red", f"{cap(red)}; about 1 time in 5 an event tied to a recession",
              "Treat as “prepare”: review assumptions that depend on stable unemployment; it is not a forecast "
              "of recession"),
-            ("New claims amber or red (Job Losses)", "The thing the score warns about has begun",
+            ("New claims amber or red (Losses)", "The thing the score warns about has begun",
              "Expect more new unemployment claims within 1 to 3 months"),
             ("Benefit claims amber or red (Duration watch)", "Durations have usually lengthened within a year",
              "Expect longer claims, peaking a year or more after layoffs peak"),
@@ -513,7 +516,7 @@ def build(built: datetime) -> dict:
     live = m["live"]
     if live is None:
         ur_chart = unemployment_chart()             # no model output: the published rate, without forecast ranges
-        return {"available": False, "note": m["note"], "charts": [ur_chart], "grid_charts": [ur_chart]}
+        return {"available": False, "note": m["note"], "charts": [ur_chart], "score_charts": []}
     s = live["score"]
     d6 = s["display"]["6"]
     chart = history_chart(live, built)
@@ -527,7 +530,7 @@ def build(built: datetime) -> dict:
         "tiles": build_tiles(claims, live)[:1], "recession_test": recession_test(),
         "available": True, "note": m["note"], "asof": asof_line(live), "asof_date": fmt_date(live["asof"]),
         "signal": signal(s["colour"]), "value": d6["text"], "tooltip": d6["tooltip"], "words": d6["words"],
-        "charts": [c for c in (mini, ur_chart, chart) if c], "grid_charts": [c for c in (ur_chart, chart) if c],
+        "charts": [c for c in (mini, ur_chart, chart) if c], "score_charts": [c for c in (mini, chart) if c], "history": chart,
         "horizons": horizons_table(live),
         "triggers": triggers_table(live),
         "forecasts": forecast_rows(live),

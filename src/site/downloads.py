@@ -1,5 +1,5 @@
 """
-Data & Downloads page: writes every downloadable file into site/data/ and lists them on the page.
+Data for Analysts page (data.html): writes every downloadable file into site/data/ and lists them on the page.
 
 What it writes (each file has a permanent address, so Excel's Data > From Web can refresh it):
   site/data/series/<ID>.csv / .xlsx   every public FRED series (national and state)
@@ -35,8 +35,31 @@ from common import DOL, PROCESSED, ROOT, fmt_date, fmt_month
 sys.path.insert(0, str(ROOT / "src" / "fetchers"))
 from fred_fetcher import series_to_fetch  # noqa: E402  (the same series list the fetcher uses)
 
-PAGE_LABELS = {"overview": "Summary", "job_losses": "Job Losses", "duration": "Duration", "leading": "Leading",
-               "states": "States", "all": "All pages"}
+PAGE_LABELS = {"overview": "Summary", "job_losses": "Losses", "duration": "Duration",
+               "states": "States", "all": "All pages", "hiring": "Hiring", "recession_fed": "Recession & Fed",
+               "economy_credit": "Economy & Credit", "ai_work": "AI & Work"}
+# The licences that let us offer a file. "attribution-required" (New York Fed): its terms, read on 2026-12-23, allow copying and
+# distribution with attribution, so its files carry the credit (OTHER_FILES).
+OFFERED = ("public", "attribution-required")
+# Series added in redesign stage 6. In the side-by-side files their columns come after all earlier ones, so that a
+# spreadsheet that reads a column by its position still finds it. Add later series at the end.
+ADDED_LATER = ["MANEMP", "USCONS", "USTRADE", "USLAH", "CES6562000001", "USGOVT", "USPBS", "USINFO", "LNS11300060", "RECPROUSM156N",
+               "DFEDTARU", "DFEDTARL", "DGS2", "DGS10", "DRCCLACBS", "DRTSCLCC", "DSPIC96", "PSAVERT", "GDPC1", "CPIAUCSL", "PCEPILFE",
+               "LNS14000036", "LNS14027662", "CES6054150001", "JTS540099HIR"]
+# Sources that are neither on FRED nor from DOL: units, credit line, and what each column is
+NYFED_TERMS = "Subject to the Federal Reserve Bank of New York's Terms of Use (https://www.newyorkfed.org/privacy/termsofuse)."
+OTHER_FILES = {
+    "NYFED_RECPROB": ("Percent", f"Federal Reserve Bank of New York, The Yield Curve as a Leading Indicator. {NYFED_TERMS}",
+                      [["date", "Month of the Treasury yields used"], ["NYFED_RECPROB", "Probability that the US is in recession in target_month, percent"],
+                       ["target_month", "The month the probability is for (12 months later)"]]),
+    "FED_EBP": ("Percentage points; percent", "Federal Reserve Board staff, FEDS Notes, Updating the Recession Risk and the Excess Bond "
+                "Premium (Favara, Gilchrist, Lewis and Zakrajsek). A staff research product, not an official Board statistic.",
+                [["date", "Month"], ["FED_EBP", "Excess bond premium, percentage points"],
+                 ["recession_prob_pct", "Probability of a recession within 12 months based on it, percent"]]),
+    "NYFED_HHDC": ("Percent of balance", f"New York Fed Consumer Credit Panel / Equifax, Quarterly Report on Household Debt and Credit. {NYFED_TERMS}",
+                   [["date", "First day of the quarter"], ["card_pct", "Credit card balances that became 90+ days late, percent of balance"],
+                    ["auto_pct", "Auto loan balances that became 90+ days late, percent of balance"]]),
+}
 SA_SHORT = {"Seasonally Adjusted": "SA", "Not Seasonally Adjusted": "NSA",
             "Seasonally Adjusted Annual Rate": "SAAR", "Smoothed Seasonally Adjusted": "SA (smoothed)"}
 STATE_TEMPLATES = {"ICLAIMS": "STATE_ICLAIMS", "CCLAIMS": "STATE_CCLAIMS", "UR": "STATE_UR"}
@@ -139,7 +162,7 @@ def excluded() -> list[dict]:
                "restricted": "licence does not allow redistribution",
                "reference-only": "a published forecast, shown only as a comparison marker on the charts"}
     return [{"name": r["name"], "id": r["series_id"], "reason": reasons.get(r["license"], r["license"])}
-            for r in catalog().values() if r["status"] == "active" and r["license"] != "public"]
+            for r in catalog().values() if r["status"] == "active" and r["license"] not in OFFERED]
 
 
 def fred_entries() -> list[dict]:
@@ -163,6 +186,22 @@ def fred_entries() -> list[dict]:
             "updated": str(m["last_updated"])[:10], "csv": f"data/series/{sid}.csv", "xlsx": f"data/series/{sid}.xlsx",
             "path": PROCESSED / f"{sid}.csv",
         })
+    return entries
+
+
+def other_entries() -> list[dict]:
+    """One entry per downloadable source that is neither on FRED nor from DOL."""
+    meta = pd.read_csv(PROCESSED / "_metadata_other.csv").set_index("series_id")
+    entries = []
+    for sid, r in catalog().items():
+        if r["fetcher"] != "other" or r["status"] != "active" or r["license"] not in OFFERED:
+            continue
+        units, credit, columns = OTHER_FILES[sid]
+        entries.append({
+            "kind": "OTHER", "id": sid, "name": r["name"], "title": meta.loc[sid, "title"], "source": r["source"],
+            "source_url": meta.loc[sid, "source_url"], "frequency": r["frequency"], "sa": "—", "units": units, "page": r["dashboard_page"],
+            "state": "", "updated": str(meta.loc[sid, "last_changed"])[:10], "csv": f"data/series/{sid}.csv", "xlsx": f"data/series/{sid}.xlsx",
+            "path": PROCESSED / f"{sid}.csv", "citation": credit, "columns": columns})
     return entries
 
 
@@ -443,6 +482,8 @@ def about_sheet(e: dict, df: pd.DataFrame) -> list[list]:
         rows.append(["Citation", "U.S. Department of Labor, Employment and Training Administration, unemployment "
                                  f"insurance data; {DOL_PAGE}. Derived columns: see the Columns sheet."])
     rows.append(["Note", "Public data only. Not an official forecast. Figures are revised by their publishers."])
+    if e.get("columns"):
+        rows += [["", ""], ["Column", "Meaning"]] + e["columns"]
     return rows
 
 
@@ -455,7 +496,7 @@ def write_entry_files(e: dict, out) -> pd.DataFrame:
     """
     text = pd.read_csv(e["path"], dtype=str, keep_default_na=False)
     df = pd.read_csv(e["path"]).convert_dtypes()
-    if e["kind"] == "FRED":
+    if e["kind"] in ("FRED", "OTHER"):
         text = text.rename(columns={"value": e["id"]})
         df = df.rename(columns={"value": e["id"]})
         df["date"] = df["date"].astype(str)
@@ -475,6 +516,8 @@ def latest(e: dict, df: pd.DataFrame) -> tuple[str, str]:
         date_col = next(c for c in df.columns if c in DATE_COLUMNS)
         d = pd.to_datetime(df[date_col])
         return f"{fmt_date(d.min())} to {fmt_date(d.max())}", f"{len(df):,} rows"
+    if e["kind"] == "OTHER" and e["id"] not in df:       # more than one measure in the file
+        return fmt_date(df["date"].iloc[-1]), f"{len(df):,} rows"
     s = df.set_index("date")[e["id"]].dropna()
     when = fmt_month(s.index[-1]) if e["frequency"] == "monthly" else fmt_date(s.index[-1])
     v = s.iloc[-1]
@@ -499,8 +542,9 @@ def build(out) -> dict:
     """Write every file under out/data/ and return what the Data page needs."""
     fred = fred_entries()
     dol = dol_entries()
+    other = other_entries()
     frames = {}
-    for e in fred + dol:
+    for e in fred + dol + other:
         frames[e["id"]] = write_entry_files(e, out)
         e["latest_date"], e["latest_value"] = latest(e, frames[e["id"]])
 
@@ -528,6 +572,9 @@ def build(out) -> dict:
         dictionary_rows.append({"file": "bundles/dol_weekly_claims.csv", "column": col, "definition": desc, "units": units})
     pd.DataFrame(dictionary_rows).to_csv(out / "data" / "data_dictionary.csv", index=False)
 
+    listed = fred            # the page keeps the catalog's order; the side-by-side files put later additions last
+    place = {sid: i for i, sid in enumerate(ADDED_LATER, 1)}
+    fred = sorted(fred, key=lambda e: place.get(e["id"], 0))
     by_freq = {"daily": wide(fred, frames, "daily"),
                "weekly": wide(fred, frames, "weekly", "Saturday"),          # claims weeks end on Saturday
                "weekly_friday": wide(fred, frames, "weekly", "Friday"),     # NFCI weeks end on Friday
@@ -565,7 +612,7 @@ def build(out) -> dict:
     rows = [{k: e[k] for k in ("kind", "id", "name", "source", "source_url", "frequency", "units", "sa", "page",
                                "state", "updated", "csv", "xlsx", "latest_date", "latest_value")}
             | {"dictionary": "data/data_dictionary.csv" if e["kind"] == "DOL" else ""}
-            | {"page_label": PAGE_LABELS.get(e["page"], e["page"])} for e in dol + fred]
+            | {"page_label": PAGE_LABELS.get(e["page"], e["page"])} for e in dol + listed + other]
     model = write_model_files(out)
     return {"rows": rows, "bundles": bundles, "excluded": excluded(), "model_files": model,
-            "n_files": len(fred) * 2 + len(dol) * 2 + 7 + len(model) * 2}
+            "n_files": (len(fred) + len(dol) + len(other)) * 2 + 7 + len(model) * 2}

@@ -210,7 +210,7 @@ def add_fomc_next(live: dict) -> None:
         fm["next"] = nxt
 
 
-# Review WP4: the provisional "event under way" banner (Outlook header; one line on the Summary page)
+# Review WP4: the provisional "event under way" banner (Recession & Fed and the score on Methods; one line on the Summary page)
 EVENT_REASON = {"claims": "new claims are 25% or more above their low of the past year",
                 "unemployment": "unemployment's 3-month average is 0.5 point or more above its low"}
 EVENT_REASON["both"] = EVENT_REASON["claims"] + " and " + EVENT_REASON["unemployment"]
@@ -225,8 +225,8 @@ def event_banner(live: dict | None) -> str | None:
         return None
     since = pd.Timestamp(e["provisional_start"] + "-01")
     return (f"Deterioration under way since {since:%b %Y}{'' if e.get('confirmed') else ' (provisional)'}: "
-            f"{EVENT_REASON.get(e.get('leg'), EVENT_REASON['claims'])}. The score below is the chance of a further, new "
-            "event and is less informative during one; watch the claims and duration pages.")
+            f"{EVENT_REASON.get(e.get('leg'), EVENT_REASON['claims'])}. The early-warning score is the chance of a further, "
+            "new event and is less informative during one; watch the claims and duration pages.")
 
 
 def fan_is_provisional(f: dict) -> bool:
@@ -318,7 +318,7 @@ def model_output(built) -> dict:
             notes.append(f"Release delayed: the {pd.Timestamp(n['month']):%B} jobs report (scheduled "
                          f"{fmt_date(n['release_date'])}) has not been published. Until it is, our estimate of the "
                          "unemployment rate (the nowcast, not a published value) is in the Forecasts table on the "
-                         "Outlook page.")
+                         "Recession & Fed page.")
     return {"live": live, "note": " ".join(notes), "claims_delayed": claims_delayed}
 
 
@@ -771,6 +771,18 @@ def split_preliminary(d: pd.DataFrame, source_col: str):
     return official, tail, labels
 
 
+def by_id(charts: list[dict], *ids: str) -> list[dict]:
+    """The named charts, in the order asked for."""
+    found = {c["id"]: c for c in charts}
+    return [found[i] for i in ids]
+
+
+def quarter_note(s: pd.Series) -> str:
+    """'Last data: Q3 2026.' for a quarterly series dated by the first day of the quarter."""
+    last = s.dropna().index[-1]
+    return f" Last data: Q{last.quarter} {last.year}."
+
+
 def last_data_note(d: pd.DataFrame, date_col: str, source_col: str | None = None, monthly=False) -> str:
     """'Last data: Oct 31, 2026, preliminary (advance).'"""
     last = d.dropna().iloc[-1] if source_col is None else d.iloc[-1]
@@ -782,8 +794,9 @@ def last_data_note(d: pd.DataFrame, date_col: str, source_col: str | None = None
 
 def line_chart(id, title, why, footer, s: pd.Series, name, y_title, hover, csv_col,
                monthly=True, zero_line=False, prelim: pd.Series | None = None, wide=False, freq="MS",
-               x_hover: str | None = None, downloadable=True, caveat: str | None = None) -> dict:
+               x_hover: str | None = None, downloadable=True, caveat: str | None = None, note=None) -> dict:
     """One series as a line, with recession shading.
+    note: a function that writes the "Last data" sentence (quarter_note for quarterly series).
 
     Monthly series get missing months put back as blanks, so a gap (e.g. no October 2025 survey,
     federal government shutdown) shows as a break instead of a straight line across it.
@@ -813,8 +826,8 @@ def line_chart(id, title, why, footer, s: pd.Series, name, y_title, hover, csv_c
     add_recession_shading(fig, d.date.iloc[0])
     base_layout(fig, y_title, x_hover or ("%b %Y" if monthly else "Week ending %b %-d, %Y"), legend=len(tail) > 0)
 
-    footer += (hollow_note(tail.source) if len(tail) else "") + " Grey bands: NBER recessions." + last_data_note(
-        d.dropna(subset=["value"]), "date", "source" if prelim is not None else None, monthly)
+    footer += (hollow_note(tail.source) if len(tail) else "") + " Grey bands: NBER recessions." + (note(s) if note else last_data_note(
+        d.dropna(subset=["value"]), "date", "source" if prelim is not None else None, monthly))
     columns = ["date", csv_col] + (["source"] if prelim is not None else [])
     rows = [[x, v] + ([src] if prelim is not None else [])
             for x, v, src in zip(dates(d.date), plain(d.value), d.source)]
@@ -912,11 +925,12 @@ def weekly_claims_chart(id, title, why, footer, d: pd.DataFrame, weekly_col, avg
 
 
 def lines_chart(id, title, why, footer, lines: list[tuple], y_title, hover, csv_names, zero_line=False,
-                freq="MS", monthly=True) -> dict:
+                freq="MS", monthly=True, x_hover: str | None = None, note=None) -> dict:
     """Two or more series in the same units, e.g. the Philadelphia and New York Fed surveys.
     lines: [(series, name, short label), ...]; the first is drawn in the accent color, the rest in greys.
     Each line is labelled at its end as well as in the legend.
-    monthly=False (weekly series, e.g. NFCI): weekly dates in the tooltip and the "Last data" note (review WP6)."""
+    monthly=False (weekly series, e.g. NFCI): weekly dates in the tooltip and the "Last data" note (review WP6).
+    x_hover, note: as in line_chart."""
     fig = go.Figure()
     ends, table = [], {}
     for i, (s, name, label) in enumerate(lines):
@@ -931,12 +945,13 @@ def lines_chart(id, title, why, footer, lines: list[tuple], y_title, hover, csv_
         add_zero_line(fig)
     first = min(t.index[0] for t in table.values())
     add_recession_shading(fig, first)
-    base_layout(fig, y_title, "%b %Y" if monthly else "Week ending %b %-d, %Y")
+    base_layout(fig, y_title, x_hover or ("%b %Y" if monthly else "Week ending %b %-d, %Y"))
     fig.update_layout(margin=dict(l=60, r=70, t=8, b=36))
     all_values = pd.concat(table.values())
     add_end_labels(fig, ends, all_values.min(), all_values.max())
     latest = max(t.dropna().index[-1] for t in table.values())
-    footer += f" Grey bands: NBER recessions. Last data: {fmt_month(latest) if monthly else fmt_date(latest)}."
+    footer += " Grey bands: NBER recessions." + (note(pd.concat(table.values()).dropna().sort_index()) if note else
+                                                 f" Last data: {fmt_month(latest) if monthly else fmt_date(latest)}.")
     df = pd.DataFrame(table).dropna(how="all")
     rows = [[d.strftime("%Y-%m-%d")] + plain(r) for d, r in zip(df.index, df.values)]
     return card(id, title, why, footer, fig, csv_names, rows, zero=zero_line)

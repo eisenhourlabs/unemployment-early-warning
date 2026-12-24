@@ -1,0 +1,33 @@
+<!doctype html>
+{#- An address that no longer has a page of its own (config/moved_pages.csv). The script opens the new page at the right
+    section and passes on every ?setting. Without scripts the reader gets plain links. -#}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ title }} has moved · Unemployment Watch</title>
+  <link rel="icon" href="data:,">
+  <script>
+    (function () {
+      var to = {{ sections | tojson }}, id = decodeURIComponent(location.hash.slice(1)), query = location.search;
+      var page = Object.prototype.hasOwnProperty.call(to, id) ? to[id] : to[""] + (id ? "#" + id : "");
+      var range = {{ default_range | tojson }}, parts = page.split("#");
+      if (range && !/[?&](range|from)=/.test(query)) query += (query ? "&" : "?") + "range=" + range;
+      location.replace(parts[0] + query + (parts[1] ? "#" + parts[1] : ""));
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>This page has moved</h1>
+  <p>What was on the {{ title }} page is now here:</p>
+  <ul>
+    {%- for href, label in links %}
+    <li><a href="{{ href }}">{{ label }}</a></li>
+    {%- endfor %}
+  </ul>
+</main>
+</body>
+</html>

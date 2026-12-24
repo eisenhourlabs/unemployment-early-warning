@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{#- Data & Downloads page: bundles, a searchable table of every download, the Excel how-to, and what's excluded. -#}
+{#- Data for Analysts page (data.html): bundles, a searchable table of every download, the Excel how-to, and what's excluded. -#}
 
 {% block content %}
 <div class="page-intro">
-  <h1>Data &amp; downloads</h1>
+  <h1>Data for analysts</h1>
   <p>Every public series behind the site, as CSV or Excel, refreshed with the site. Each file keeps the same
     address, so a spreadsheet linked to it stays current.</p>
 </div>
@@ -116,7 +116,8 @@
 {%- if model_files %}
 <section class="card outlook-section" id="model" aria-labelledby="model-title">
   <h2 id="model-title">Early-warning model</h2>
-  <p class="why">What the model on the <a href="outlook.html">Outlook</a> page produces. Model output, not official
+  <p class="why">What the model behind the <a href="about.html#score">early-warning score</a> and the
+    <a href="recession.html#forecast-ranges">forecast ranges</a> produces. Model output, not official
     statistics; each Excel file has an About sheet describing every column.</p>
   <div class="table-scroll">
   <table class="model-table">

@@ -90,11 +90,14 @@ Columns (dictionary), Revisions (quarters whose figure has changed), About. Colu
 new ones go at the end. No build time inside, so same data = same bytes.
 
 ## C. The switch
-One "Show: Level / QoQ / YoY" control per page beside the time control. 22 of 37 charts change:
-- Outlook: unemployment rate. Job Losses: claims rate, claims, layoffs, newly unemployed, by reason.
+One "Show: Level / QoQ / YoY" control per page beside the time control. 34 of 55 charts change (redesign stage 6 pages):
+- Losses: claims rate, claims, layoffs, newly unemployed, by reason.
 - Duration: claims rate, claims, claims per new claim, median weeks, 27+ weeks, job-finding, openings per unemployed,
   hires; exhaustion and benefit duration (Level and YoY only).
-- Leading: yield curve, factory hours, factory surveys, financial conditions, bank standards, sentiment (no download).
+- Hiring: hires / quits / layoffs, prime-age participation, factory hours.
+- Recession & Fed: all eight charts. Unemployment rate, yield curve, financial conditions, bank standards, the gauges, rates.
+- Economy & Credit: late payments, new late balances, card standards, saving rate, factory surveys, sentiment (no download).
+- AI & Work: two charts.
 Unchanged, with the words "Level only": charts that already show a change (claims vs a year ago, payrolls, ADP vs BLS,
 temp help, part-time, permits), the fixed seasonal chart, the score charts, all States charts. Summary has no switch.
 On QoQ or YoY:

@@ -1,0 +1,24 @@
+{#- Trigger detail table (outlook.triggers_table) -#}
+<section class="card outlook-section" aria-labelledby="trt-title">
+  <h2 id="trt-title">Trigger detail</h2>
+  <div class="table-scroll">
+  <table class="model-table">
+    <thead><tr><th>Trigger</th><th>Rule</th><th class="num">Value</th><th>Colour</th><th>Last change</th></tr></thead>
+    <tbody>
+      {%- for r in triggers.panel %}
+      <tr><td>{{ r.name }}{% if r.note %}<span class="block muted">{{ r.note }}</span>{% endif %}</td>
+        <td class="small">{{ r.rule }}</td><td class="num">{{ r.value }}</td>
+        <td><span class="signal signal-sm signal-{{ r.signal.colour }}"><span aria-hidden="true">{{ r.signal.icon }}</span> {{ r.signal.label }}</span></td>
+        <td class="small">{{ r.change }}</td></tr>
+      {%- endfor %}
+      {%- for r in triggers.context %}
+      <tr class="muted"><td>{{ r.name }}<span class="block">shown for context</span></td>
+        <td class="small">{{ r.rule }}</td><td class="num">{{ r.value }}</td><td>—</td><td class="small"></td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="chart-footer">* The NFCI is revised after first publication; its values as published at the time exist only
+    from 2011, so earlier tests use revised values. Monthly triggers are judged as of each month's last day with the data
+    published by then; "this week" = today's run.</p>
+</section>

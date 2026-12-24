@@ -100,7 +100,7 @@
         }),
         width: 74 * 864e5 / q.series.length, offset: (i - q.series.length / 2) * 74 * 864e5 / q.series.length,
         marker: { line: { width: 0 }, pattern: { shape: rows.map(function (r) { return r[5] === "partial" ? "/" : ""; }), size: 7, solidity: 0.45 } },
-        meta: { role: i ? "grey1" : "main" },
+        meta: { role: !i ? "main" : q.series.length < 3 ? "grey1" : i === 1 ? "grey0" : "grey2" },   // three bars: dark and light grey
         hovertemplate: "%{customdata[0]}: %{y:+,.2f}" + q.suffix + "%{customdata[1]}<extra>" + (q.series.length > 1 ? s.name : "") + "</extra>"
       };
     });
@@ -472,7 +472,10 @@
   // A link to a closed box (Summary page: gauges, credit figures) opens it.
   function openTarget() {
     var el = window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
-    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+    var box = el && el.closest("details");           // the box itself, or the box the section is in
+    if (!box) return;
+    for (; box; box = box.parentElement.closest("details")) box.open = true;
+    el.scrollIntoView();
   }
   window.addEventListener("hashchange", openTarget);
   document.addEventListener("click", function (e) {      // the same link again: no hashchange

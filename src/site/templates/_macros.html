@@ -54,7 +54,9 @@
         {%- endif %}
       </div>
     </div>
+    {%- if not c.no_image %}
     <button type="button" class="btn" data-png="{{ c.id }}">Download image</button>
+    {%- endif %}
   </div>
   {%- else %}
   <p class="chart-footer">{{ c.no_download_note or "Not available for download (licensed data)." }}</p>
@@ -92,5 +94,16 @@
     <li>{{ s }}</li>
     {%- endfor %}
   </ul>
+</section>
+{%- endmacro %}
+
+{#- The status card at the top of a page: the same word and colour as the Summary tile (summary.status_card).
+    The caller's block, if any, goes under the text. -#}
+{% macro status_card(s) -%}
+<section class="card status-card" id="status" aria-labelledby="status-title">
+  <h2 id="status-title">{{ s.title }}</h2>
+  <p class="status-line"><span class="stand-badge signal-{{ s.colour }}"><span aria-hidden="true">{{ s.icon }}</span> {{ s.word }}</span></p>
+  <p class="status-text">{{ s.text }}</p>
+  {%- if caller %}{{ caller() }}{% endif %}
 </section>
 {%- endmacro %}

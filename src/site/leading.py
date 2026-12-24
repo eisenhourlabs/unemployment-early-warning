@@ -1,24 +1,18 @@
 """
-Leading Indicators page: a summary table, then nine charts.
-Review WP6: each indicator in the form that carries information (year-ago or 6-month changes), the table sorted by
-how unusual each reading is on the risky side, a "Lead in our tests" column, and two new charts.
+The table of leading indicators, shown on the Recession & Fed page (a page of its own until redesign stage 6; its nine
+charts are now built by hiring.py, recession.py and economy.py).
+Review WP6: each indicator in the form that carries information (year-ago or 6-month changes, page_series), the table
+sorted by how unusual each reading is on the risky side, and a "Lead in our tests" column.
 Phase 3: the table shows the Layer 1 colours of the two panel triggers measured here (yield curve, NFCI); temp help
 and the regional factory surveys are labeled as context (not counted in the overall status).
-Called by build_site.py.
 """
 
 import csv
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import pandas as pd
 
-from common import (PROCESSED, ROOT, fmt_date, fmt_month, fred, fred_metadata, line_chart, lines_chart, model_output,
-                    signal, value_on_or_before)
-
-INTRO = ("Indicators often cited as moving before layoffs. In our own tests most gave little or no extra warning "
-         "beyond jobless claims; the yield curve and financial conditions gave the longest. Two of them are "
-         "confirmation triggers with a colour (the yield curve and financial conditions); temporary help and the "
-         "regional surveys are shown for context. The triggers and the early-warning score are on the Outlook page.")
+from common import PROCESSED, ROOT, fmt_date, fmt_month, fred, fred_metadata, signal, value_on_or_before
 
 # Layer 1 links (Phase 3): catalog series -> (trigger id, note). Panel triggers get their colour; context rows a label.
 SIGNAL_FOR = {"T10Y3M": ("yield_curve", "long lead, often 12+ months; the trigger uses monthly averages"),
@@ -38,7 +32,7 @@ def signal_cell(sid: str, live: dict | None) -> dict | None:
         out = {"context": "Shown for context"}
         c = next((c for c in live["score"]["contributions"] if c["input"] == CONTEXT[sid]), None)
         if sid == "TEMPHELPS" and c and c.get("sentence"):
-            # Same words as the Outlook driver, so the two pages never seem to disagree (3e-1 review)
+            # Same words as the score's drivers on the Methods page, so the two pages never seem to disagree (3e-1 review)
             effect = "pushes the score up" if c["contribution"] > 0 else "pulls the score down"
             out["detail"] = f"{c['sentence']}; in the early-warning score this {effect}."
         return out
@@ -65,11 +59,14 @@ SIX_MONTH_CHANGE = {"JTSQUR"}
 # Consumer sentiment is kept for reference (Troy, review WP6): its row is always last and is not ranked.
 REFERENCE_ONLY = {"UMCSENT"}
 
-# Which chart card each summary-table row links to (rows without a chart have no link).
-CHART_FOR = {"T10Y3M": "yield-curve", "TEMPHELPS": "temp-help", "AWHMAN": "factory-hours", "PERMIT": "permits",
-             "GACDFSA066MSFRBPHI": "regional-surveys", "GACDISA066MSFRBNY": "regional-surveys",
-             "UMCSENT": "sentiment", "NFCICREDIT": "financial-conditions", "NFCI": "financial-conditions",
-             "LNS12032194": "part-time-economic", "DRTSCILM": "bank-standards",
+# Where each row's chart is: a card on the Recession & Fed page, or the full address of a card on another page
+# (rows without a chart have no link).
+CHART_FOR = {"T10Y3M": "yield-curve", "NFCI": "financial-conditions", "NFCICREDIT": "financial-conditions",
+             "DRTSCILM": "bank-standards",
+             "TEMPHELPS": "hiring.html#card-temp-help", "AWHMAN": "hiring.html#card-factory-hours",
+             "LNS12032194": "hiring.html#card-part-time-economic", "JTSQUR": "hiring.html#card-hiring-flows",
+             "PERMIT": "economy.html#card-permits", "GACDFSA066MSFRBPHI": "economy.html#card-regional-surveys",
+             "GACDISA066MSFRBNY": "economy.html#card-regional-surveys", "UMCSENT": "economy.html#card-sentiment",
              "STATE_DIFFUSION": "states.html#card-diffusion"}
 
 
@@ -142,7 +139,7 @@ def ranking_series(s: pd.Series, sid: str, frequency: str) -> pd.Series:
 
 
 def summary_table(live: dict | None = None) -> list[dict]:
-    """One row per active catalog series on the 'leading' page (add a catalog row to add a table row).
+    """One row per active catalog series with leading_table = yes (add a catalog row to add a table row).
 
     Sorted by how unusual the latest reading is on the risky side (review WP6): risk_pct = share of values since
     PERCENTILE_START that are at or below the latest, after turning the series so that higher = riskier (catalog
@@ -151,8 +148,7 @@ def summary_table(live: dict | None = None) -> list[dict]:
     meta = fred_metadata()
     with open(ROOT / "config" / "series_catalog.csv", newline="") as f:
         rows = [r for r in csv.DictReader(f)
-                if r["status"] == "active" and ((r["dashboard_page"] == "leading" and r["fetcher"] == "fred")
-                                                or r["series_id"] in DERIVED)]
+                if r["status"] == "active" and r["leading_table"] == "yes"]
     table = []
     for r in rows:
         sid = r["series_id"]
@@ -214,102 +210,3 @@ def summary_table(live: dict | None = None) -> list[dict]:
             "signal": signal_cell(sid, live),
         })
     return sorted(table, key=lambda row: row["sort"])
-
-
-def build(built: datetime) -> dict:
-    live = model_output(built)["live"]
-    charts = []
-
-    # 1. Yield curve: 10-year minus 3-month Treasury (daily)
-    charts.append(line_chart(
-        "yield-curve", "Yield curve: 10-year minus 3-month",
-        "When short rates rise above long rates (below zero), recessions have often followed within about a year.",
-        "Source: U.S. Treasury via FRED (T10Y3M). 10-year minus 3-month Treasury constant-maturity yield, "
-        "percentage points, daily.",
-        fred("T10Y3M"), "10-year minus 3-month", "Percentage points", "%{y:.2f} pp", "spread_10y_3m_pp",
-        monthly=False, zero_line=True, x_hover="%b %-d, %Y"))
-
-    # 2. Temporary help jobs, % change vs. a year ago
-    charts.append(line_chart(
-        "temp-help", "Temporary help jobs vs. a year ago",
-        "Firms usually cut temporary staff before permanent staff.",
-        "Source: BLS Current Employment Statistics via FRED (TEMPHELPS). Percent change in temporary help services "
-        "employment vs. 12 months earlier, seasonally adjusted, monthly.",
-        page_series(fred("TEMPHELPS"), "TEMPHELPS"), "% change vs. a year ago", "% change vs. a year ago",
-        "%{y:+.1f}%", "temp_help_pct_change_vs_year_ago", zero_line=True))
-
-    # 3. Average weekly hours, manufacturing
-    charts.append(line_chart(
-        "factory-hours", "Average weekly hours, manufacturing",
-        "Employers usually cut hours before they cut jobs.",
-        "Source: BLS Current Employment Statistics via FRED (AWHMAN). Average weekly hours of production and "
-        "nonsupervisory employees, manufacturing, seasonally adjusted, monthly.",
-        fred("AWHMAN"), "Weekly hours", "Hours", "%{y:.1f} hours", "avg_weekly_hours_manufacturing"))
-
-    # 4. Involuntary part-time work, % change vs. a year ago (review WP6)
-    charts.append(line_chart(
-        "part-time-economic", "Involuntary part-time work vs. a year ago",
-        "Employers cut hours before they cut jobs.",
-        "Source: BLS Current Population Survey via FRED (LNS12032194). Percent change in the number working part "
-        "time for economic reasons vs. 12 months earlier; seasonally adjusted, monthly.",
-        page_series(fred("LNS12032194"), "LNS12032194"), "% change vs. a year ago", "% change vs. a year ago",
-        "%{y:+.1f}%", "part_time_economic_pct_change_vs_year_ago", zero_line=True))
-
-    # 5. Building permits, % change vs. a year ago (review WP6: as a level they carried no warning in our screen)
-    charts.append(line_chart(
-        "permits", "Building permits vs. a year ago",
-        "Housing turns early in the cycle; fewer permits mean less construction work ahead.",
-        "Source: U.S. Census Bureau via FRED (PERMIT). Percent change in new private housing units authorized by "
-        "building permits vs. 12 months earlier; monthly.",
-        page_series(fred("PERMIT"), "PERMIT"), "% change vs. a year ago", "% change vs. a year ago", "%{y:+.1f}%",
-        "permits_pct_change_vs_year_ago", zero_line=True))
-
-    # 6. Regional manufacturing surveys (Philadelphia and New York Fed), same units
-    charts.append(lines_chart(
-        "regional-surveys", "Regional manufacturing surveys",
-        "Early monthly reads on factory activity; below zero means more firms report declines than gains.",
-        "Source: Federal Reserve Banks of Philadelphia and New York via FRED (GACDFSA066MSFRBPHI, GACDISA066MSFRBNY). "
-        "Current general activity diffusion indexes, seasonally adjusted, monthly; Empire State starts Jul 2001.",
-        [(fred("GACDFSA066MSFRBPHI"), "Philadelphia Fed", "Philly Fed"),
-         (fred("GACDISA066MSFRBNY"), "Empire State (New York Fed)", "Empire")],
-        "Diffusion index", "%{y:.1f}", ["date", "philadelphia_fed_general_activity", "empire_state_general_activity"],
-        zero_line=True))
-
-    # 7. Financial and credit conditions: NFCI and its credit subindex in one chart (weekly; review WP6)
-    charts.append(lines_chart(
-        "financial-conditions", "Financial and credit conditions (NFCI)",
-        "Broad financial conditions and their credit component; above zero means tighter than average. Tighter "
-        "credit makes it harder for firms to fund payrolls.",
-        "Source: Federal Reserve Bank of Chicago via FRED (NFCI, NFCICREDIT). Zero = average since 1971, positive = "
-        "tighter. Weekly, week ending Friday.",
-        [(fred("NFCI"), "NFCI", "NFCI"), (fred("NFCICREDIT"), "Credit subindex", "Credit")],
-        "Index (0 = average)", "%{y:.2f}", ["date", "nfci", "nfci_credit_subindex"],
-        zero_line=True, freq="W-FRI", monthly=False))
-
-    # 8. Banks tightening standards on business loans (Senior Loan Officer Survey, quarterly; review WP6)
-    charts.append(line_chart(
-        "bank-standards", "Banks tightening standards on business loans",
-        "When banks tighten credit to firms, hiring freezes and layoffs have followed two to four quarters later.",
-        "Source: Federal Reserve Board, Senior Loan Officer Opinion Survey, via FRED (DRTSCILM). Net percentage of "
-        "domestic banks tightening standards for commercial and industrial loans to large and middle-market firms; "
-        "quarterly; above zero = more banks tightening than easing.",
-        fred("DRTSCILM"), "Net % of banks tightening", "Net % of banks tightening", "%{y:.1f}",
-        "net_pct_banks_tightening_ci_loans", zero_line=True, freq="QS", x_hover="%b %Y survey"))
-
-    # 9. Consumer sentiment (licensed: citation required, no downloads). Last on the page, for reference (WP6).
-    charts.append(line_chart(
-        "sentiment", "Consumer sentiment",
-        "Widely quoted. In our checks it has not helped separate risky months from quiet ones, so it is shown for "
-        "reference.",
-        f"FRED publishes this series with about a one-month delay (latest: {fmt_month(fred('UMCSENT').index[-1])}). "
-        # Review WP9 C11: the permission in FRED's series notes is FRED's, not this site's; the FRED citation
-        # asks for an access date, which is the build date.
-        "Source: Surveys of Consumers, University of Michigan, University of Michigan: Consumer Sentiment © "
-        "[UMCSENT], retrieved from FRED, Federal Reserve Bank of St. Louis "
-        f"(https://fred.stlouisfed.org/series/UMCSENT/), accessed {fmt_date(built)}. Copyright Surveys of "
-        "Consumers, University of Michigan. Shown as a chart with this citation; the data are not offered for "
-        "download here. Index, 1966 Q1 = 100, not seasonally adjusted, monthly.",
-        fred("UMCSENT"), "Consumer sentiment", "Index (1966 Q1 = 100)", "%{y:.1f}", "consumer_sentiment_index",
-        downloadable=False))
-
-    return {"intro": INTRO, "summary": summary_table(live), "charts": charts}

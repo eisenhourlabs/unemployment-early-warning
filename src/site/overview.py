@@ -1,7 +1,8 @@
 """
 Pieces of the front page as it was before the redesign (stage 4, 2026-12-23), now shown on the detail pages:
-  Outlook     score panel and its 2-year chart, warning levels to watch, unemployment tile and chart with forecast ranges
-  Job Losses  "What changed this week", new-claims tiles, claims rate chart
+  Methods     score panel and its 2-year chart
+  Recession   warning levels to watch, unemployment tile and chart with forecast ranges
+  Losses      "What changed this week", new-claims tiles, claims rate chart
   Duration    benefit tiles, continuing claims rate chart
 The front page itself is summary.py.
 """
@@ -35,7 +36,7 @@ def unemployment_chart(live: dict | None = None) -> dict:
         confidence is lower);
       - the FOMC median for this year's Q4 and, when published, next year's Q4 (triangles at mid-Q4);
       - the 2001-type and 2008-type what-if paths (dashed, hidden until the reader ticks the toggle).
-    The next-release nowcast is shown only in the Outlook forecast table (review WP3).
+    The next-release nowcast is shown only in the Forecasts table (Recession & Fed) (review WP3).
     All of these carry meta.today: site.js shows them only when the time range includes today."""
     c = line_chart(
         "unemployment-rate", "Unemployment rate",
@@ -90,7 +91,7 @@ def fan_coverage_sentence() -> str:
 
 
 def ur_notes(live: dict) -> list[str]:
-    """Line under the unemployment-rate chart: the FOMC comparison (the nowcast moved to the Outlook table, WP3)."""
+    """Line under the unemployment-rate chart: the FOMC comparison (the nowcast moved to the Forecasts table, WP3)."""
     fm = live.get("fomc")
     if not fm:
         return []
@@ -317,7 +318,7 @@ def score_mini_chart(live: dict | None, built: datetime) -> dict | None:
              ["date", "score_6m_pct", "basis", "colour"],
              [[d, p, b, col] for d, p, b, col in zip(dates(shown.date), plain(shown.pct.round(2)), shown.basis,
                                                      shown.colour)],
-             fixed=[x0, x1], downloadable=False)   # downloads: the full history on the Outlook page
+             fixed=[x0, x1], downloadable=False)   # downloads: the the long chart below it
     c["fixed_note"] = "Fixed view: the last 2 years, whatever the time setting."
     c["stretch_note"] = stretch_note(shown[shown.date >= start])
     return c
@@ -327,7 +328,7 @@ def stretch_note(window: pd.DataFrame) -> str | None:
     """Review WP7 Part B: when any week in the plotted window BEFORE the current colour run was amber or red, the
     footer starts with a sentence on the long amber / red stretch without a recession. The years and the
     unemployment range are those of the longest amber-or-red run in data/model/score_skill_summary.csv (review WP1,
-    the stretch the Outlook link explains), so the sentence and the Outlook note always agree. None otherwise."""
+    the stretch the link explains), so the sentence and that note always agree. None otherwise."""
     if window.empty:
         return None
     col = list(window.colour)
@@ -408,7 +409,7 @@ def weekly_tile(name, s: pd.Series, decimals, unit, change_unit, since_label, no
 
 
 def build_tiles(claims: pd.DataFrame, live: dict | None = None) -> list[dict]:
-    """Five tiles, shown on Outlook (1), Job Losses (2, 3) and Duration (4, 5) (review WP7, Part E): unemployment rate; new job losses (frequency): new claims 4-week average and
+    """Five tiles, shown on Recession & Fed (1), Losses (2, 3) and Duration (4, 5) (review WP7, Part E): unemployment rate; new job losses (frequency): new claims 4-week average and
     new claims rate; duration (severity): people on benefits vs. a year ago and the continuing claims rate.
     The Sahm indicator tile was removed (Troy's decision 9)."""
     tiles = []
