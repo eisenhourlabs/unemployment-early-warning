@@ -134,6 +134,9 @@ pushing into `main`.
 | `config/bls_release_dates.csv` | BLS's published jobs report and JOLTS dates, used only when FRED lists none; update each December |
 | `src/site/states.py` | States page (Phase 4b): diffusion chart, weighted-vs-national charts (Weighted view only, no download), and `site/assets/states.json` (per-state history for the map, tiles, table); browser side in `static/states.js`, map outline `static/usa_110m.json` |
 | `src/site/about.py` | About page: definitions, sources (from the catalog), updates, revisions, method notes, model card (from the model files), disclaimer |
+| `src/site/quarterly.py`, `config/quarterly_measures.csv` | Quarterly figures (FP&A): the one place the rules live (`docs/quarterly_rules.md`), used by the Data page table, the file `data/quarterly/quarterly.csv` / `.xlsx` and the Level / QoQ / YoY view of the charts. One settings row per measure (`chart` = chart that shows it, `in_file` = no when the licence forbids a download). **File columns are never renamed, removed or reordered**; `--record` (refresh workflow) adds to `data/quarterly/first_published.csv`, whose rows are never changed |
+| `src/site/compare.py`, `static/compare.js` | Compare tool on the Data page: today beside 2001, 2008 and 2020, lined up at the month unemployment was lowest |
+| `src/checks/quarterly_check.py` | Second calculation of the quarterly file, sharing no code with the first (also run by `check_site.py`) |
 | `src/site/downloads.py` | Data & Downloads page: writes every CSV / XLSX and bundle under `site/data/` (public licences only) |
 | `config/derived_columns.csv` | Descriptions of the columns we calculate in DOL files (used in download Columns sheets) |
 | `src/site/templates/`, `src/site/static/` | Templates (`base.html` = shared frame, `_macros.html` = chart card, `charts_page.html` = chart-grid pages) and the site's CSS / JavaScript (time control, dark mode, downloads) |
@@ -177,6 +180,7 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
 - Build the site: `.venv/bin/python src/site/build_site.py`; preview: `.venv/bin/python -m http.server 8000 --directory site`,
   then open http://localhost:8000 (Ctrl+C stops the server; run the server in Troy's terminal, because one started
   in the sandbox cannot be reached)
+- Quarterly figures: draft file `.venv/bin/python src/site/quarterly.py --draft <folder>`, then `.venv/bin/python src/checks/quarterly_check.py <folder>/quarterly.csv`
 - Check the built site in a browser (build it first): `.venv/bin/python src/checks/check_site.py` (`--part 1/2` and `--part 2/2` can run side by side). Setup once, in Troy's
   terminal: see "Setup once" at the top of the script (pip packages, Playwright's headless Chromium, four Ubuntu packages)
 - Phase 3 modeling data, in order (the fetchers and `benchmarks.py` are (key)): `.venv/bin/python src/model/build_claims_history.py`, `.venv/bin/python src/model/alfred_fetcher.py`
@@ -469,10 +473,13 @@ Run from the project folder. "(key)" = reads `config/.env`, so Troy runs it (see
   replay: Duration may be red on the survey alone, and a low hires rate alone means "Slow". Next: stage 3 (new data),
   branch claude/new-data.
 - 2026-12-23: redesign stage 3 (new data) merged (PR #21, and the `other_sources.py` step of `refresh-data.yml` in PR #22): 29 FRED series and 4 other sources, all with status `collected`, so the site does not change (list, licences and reasons in decisions.md, same date). WARN stays manual. The refresh of 2026-12-24 01:15 UTC ran with them: every new series and all four other sources saved, none stale.
-- 2026-12-23: redesign stage 4 (Summary page) built and approved by Troy on branch claude/summary-page (not yet merged): new front page (`summary.py`), score moved to
+- 2026-12-23: redesign stage 4 (Summary page) merged (PR #23, branch claude/summary-page) and the live page checked: new front page (`summary.py`), score moved to
   Outlook as experimental with the recession test, three new status rules replayed (Job losses and Recession risk failed their own tests; kept
   as Troy decided, and the page says so). 176 unit tests OK, browser check 1,263 pass. Model unchanged. Not claimed to be easier to read: that is stage 7.
-  Merge before about 2027-01-08 or after the January 15 re-fit is merged. Next: stage 5 (FP&A tools).
+  Next: stage 5 (FP&A tools).
+- 2026-12-23: redesign stage 5 (FP&A tools) built on branch claude/fpa-tools (NOT merged): quarterly table and file (75 measures), Level / QoQ / YoY
+  switch on 22 charts, compare tool; table and tool live on Data & Downloads until stage 6. Needs one new step in `refresh-data.yml` (Troy, on GitHub):
+  `python src/site/quarterly.py --record`. Merge before about Jan 7 or after the January re-fit is merged. Next: stage 6 (new pages).
 - Watch: DOL refuses our downloads (403) since Dec 16, but its data page opens in Troy's normal browser (2026-12-23), so
   automated requests are being blocked, not the connection; the Thursday run fails again from Jan 7 if nothing has arrived by then.
   If three Thursdays pass without success, bring Troy the options. FRED has state claims and covered employment, but no

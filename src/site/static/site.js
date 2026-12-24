@@ -12,11 +12,12 @@
     // fixed: [from, to] for a chart that ignores the time control; zero: y-axis always includes 0
     // ahead: last date a forecast reaches (Phase 3); whatifAhead: last date of the what-if paths
     return { id: c.id, title: c.title, figure: c.figure, table: c.table, fixed: c.fixed, zero: c.zero,
-             ahead: c.ahead, whatifAhead: c.whatif_ahead, whatif: false,
+             ahead: c.ahead, whatifAhead: c.whatif_ahead, whatif: false, quarterly: c.quarterly,
              el: document.getElementById("chart-" + c.id) };
   });
   var phone = window.matchMedia("(max-width: 759px)");
   var current = { key: data.defaultRange, from: null, to: null };   // the page's time setting
+  var show = "level";     // the page's Level / QoQ / YoY setting (charts with quarterly figures only)
 
   // ---------------------------------------------------------------- colors per theme (same tokens as style.css)
   var THEMES = {
@@ -78,6 +79,59 @@
     return f;
   }
 
+  // ---------------------------------------------------------------- Level / QoQ / YoY (redesign stage 5)
+  // The figures come from quarterly.py, the same calculation as the quarterly file; nothing is calculated here.
+  var SHOW_WORDS = { qoq: "change from the quarter before", yoy: "change from a year earlier" };
+  // Which view a chart is in: "level" when it has no quarterly figures, or no QoQ (not seasonally adjusted, 12-month averages)
+  function viewOf(chart) {
+    if (show === "level" || !chart.quarterly || (show === "qoq" && chart.quarterly.no_qoq)) return "level";
+    return show;
+  }
+  function figureOf(chart) {
+    var v = viewOf(chart);
+    if (v === "level") return chart.figure;
+    var q = chart.quarterly, col = v === "qoq" ? 3 : 4, cmp = v === "qoq" ? 7 : 8, base = chart.figure.layout;
+    var bars = q.series.map(function (s, i) {
+      var rows = s.rows.filter(function (r) { return r[col] !== null; });
+      return {
+        type: "bar", name: s.name, x: rows.map(function (r) { return r[1]; }), y: rows.map(function (r) { return r[col]; }),
+        customdata: rows.map(function (r) {
+          return [r[0].slice(0, 4) + " " + r[0].slice(4) + (r[5] === "partial" ? " so far" : ""), r[cmp] ? " (" + r[cmp] + ")" : "", r[5]];
+        }),
+        width: 74 * 864e5 / q.series.length, offset: (i - q.series.length / 2) * 74 * 864e5 / q.series.length,
+        marker: { line: { width: 0 }, pattern: { shape: rows.map(function (r) { return r[5] === "partial" ? "/" : ""; }), size: 7, solidity: 0.45 } },
+        meta: { role: i ? "grey1" : "main" },
+        hovertemplate: "%{customdata[0]}: %{y:+,.2f}" + q.suffix + "%{customdata[1]}<extra>" + (q.series.length > 1 ? s.name : "") + "</extra>"
+      };
+    });
+    var unit = q.series[0].change_unit;
+    return { data: bars, layout: {
+      margin: base.margin, height: base.height, hovermode: "closest", showlegend: q.series.length > 1, legend: base.legend, font: base.font,
+      bargap: 0, barmode: "overlay",
+      shapes: (base.shapes || []).filter(function (s) { return s.name === "recession"; })
+        .concat([{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0, y1: 0, line: { width: 1 }, layer: "below" }]),
+      xaxis: { type: "date", showgrid: false, ticks: "outside" },
+      yaxis: { title: { text: unit === "Percent" ? "Change, percent" : "Change, " + unit.toLowerCase() }, zeroline: false, fixedrange: true }
+    } };
+  }
+  // The words around the charts that follow the setting: title, note, and the forecast pieces that only fit Level.
+  function markShow() {
+    document.querySelectorAll("button[data-show]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.show === show)); });
+    charts.forEach(function (c) {
+      var card = document.getElementById("card-" + c.id), note = card && card.querySelector("[data-show-note]");
+      if (!note) return;
+      var v = viewOf(c), title = document.getElementById(c.id + "-title");
+      title.textContent = c.title + (v === "level" ? "" : ": " + SHOW_WORDS[v] + ", by quarter");
+      c.el.setAttribute("aria-label", title.textContent + " chart");
+      note.hidden = show === "level";
+      note.textContent = show === "level" ? "" : !c.quarterly ? "Level only: this chart does not change with QoQ and YoY."
+        : v === "level" ? "Level shown: QoQ is left out because this is " + (c.quarterly.no_qoq === "12-month average" ? "a 12-month average." : c.quarterly.no_qoq + ".")
+        : "Quarterly " + (c.quarterly.series[0].basis.indexOf("average") === 0 ? "averages" : "figures") + ", not annualised. Striped bar: quarter to date, compared with the same part of the earlier quarter."
+          + (c.ahead || c.whatifAhead ? " Forecast ranges and what-if paths are shown on Level only." : "");
+      card.querySelectorAll("[data-level-only]").forEach(function (e) { e.hidden = v !== "level"; });
+    });
+  }
+
   // ---------------------------------------------------------------- time windows
   function iso(d) { return d.toISOString().slice(0, 10); }
   function yearsBefore(dateStr, n) {
@@ -106,6 +160,10 @@
   function showsToday(w) { return w[1] >= data.today; }
   function windowFor(chart) {
     var w = baseWindow(chart);
+    if (viewOf(chart) !== "level") {        // reach the middle of the quarter under way, where its bar stands
+      var rows = chart.quarterly.series[0].rows, mid = rows[rows.length - 1][1];
+      return [w[0], showsToday(w) && mid > w[1] ? mid : w[1]];
+    }
     if (chart.fixed || !(chart.ahead || chart.whatifAhead) || !showsToday(w)) return w;
     // a chart with what-if paths but no fan (initial claims) only reaches past today while they are shown
     var end = chart.whatif && chart.whatifAhead > (chart.ahead || "") ? chart.whatifAhead : (chart.ahead || w[1]);
@@ -172,7 +230,7 @@
   function setView(chart, x0, x1) {
     var gd = chart.el;
     var vis = hasTodayTraces(chart) ? visibility(chart, [x0, x1]) : null;
-    var y = yRange(gd, x0, x1, chart.zero, vis);
+    var y = yRange(gd, x0, x1, chart.zero || viewOf(chart) !== "level", vis);
     var update = { "xaxis.range": [x0, x1] };
     if (y) update["yaxis.range"] = y; else update["yaxis.autorange"] = true;
     if (gd.layout.meta && gd.layout.meta.refs) update.annotations = refLabels(gd, y);
@@ -199,6 +257,7 @@
     var r = p.get("range"), from = p.get("from"), to = p.get("to");
     if (isDate(from) && isDate(to) && from < to) { current = { key: "custom", from: from, to: to }; }
     else if (VALID.indexOf(r) >= 0) { current = { key: r, from: null, to: null }; }
+    if (["qoq", "yoy"].indexOf(p.get("show")) >= 0 && document.querySelector("button[data-show]")) show = p.get("show");
     if (p.get("view") === "weighted") document.documentElement.dataset.view = "weighted";
   }
   function writeUrl() {
@@ -206,6 +265,7 @@
     p.delete("range"); p.delete("from"); p.delete("to");
     if (current.key === "custom") { p.set("from", current.from); p.set("to", current.to); }
     else p.set("range", current.key);
+    if (show === "level") p.delete("show"); else p.set("show", show);
     history.replaceState(null, "", window.location.pathname + "?" + p.toString() + window.location.hash);
   }
 
@@ -246,9 +306,22 @@
     markButtons(); writeUrl(); applyPageRange();
   });
 
+  document.querySelectorAll("button[data-show]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      show = b.dataset.show;
+      markShow(); writeUrl();
+      Promise.all(charts.filter(function (c) { return c.quarterly; }).map(function (c) {
+        var f = themed(figureOf(c)), w = windowFor(c);
+        f.layout.xaxis.range = w;
+        busy = true;
+        return Plotly.react(c.el, f.data, f.layout).then(function () { busy = false; return setView(c, w[0], w[1]); });
+      })).then(function () { document.body.dataset.show = show; });
+    });
+  });
+
   // ---------------------------------------------------------------- drawing
   function draw(chart) {
-    var f = themed(chart.figure);
+    var f = themed(figureOf(chart));
     var w = windowFor(chart);
     f.layout.xaxis.range = w;
     var config = { responsive: true, displayModeBar: false, doubleClick: false, displaylogo: false };
@@ -278,7 +351,7 @@
     // Keep each chart's current x-range (it may be zoomed) while changing colors.
     return Promise.all(charts.map(function (c) {
       var r = c.el.layout && c.el.layout.xaxis.range.slice();
-      var f = themed(c.figure);
+      var f = themed(figureOf(c));
       if (r) f.layout.xaxis.range = r;
       busy = true;
       return Plotly.react(c.el, f.data, f.layout).then(function () {
@@ -317,8 +390,20 @@
     var s = String(v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
+  // On QoQ or YoY the CSV holds the quarterly rows behind the bars; on Level it is the chart's own table, as before.
+  function tableOf(chart) {
+    var v = viewOf(chart);
+    if (v === "level") return chart.table;
+    var col = v === "qoq" ? 3 : 4, cmp = v === "qoq" ? 7 : 8, rows = [];
+    chart.quarterly.series.forEach(function (s) {
+      s.rows.forEach(function (r) {
+        rows.push([r[1], s.id, s.name, r[0], r[2], s.unit, r[col], s.change_unit, r[cmp] || "full quarters", r[5], r[6]]);
+      });
+    });
+    return { columns: ["mid_quarter", "measure_id", "measure", "quarter", "value", "unit", v + "_change", "change_unit", v + "_compares", "status", "periods"], rows: rows };
+  }
   function downloadCsv(chart, scope) {
-    var rows = chart.table.rows, name = chart.id;
+    var table = tableOf(chart), rows = table.rows, name = chart.id + (viewOf(chart) === "level" ? "" : "_" + viewOf(chart));
     if (scope === "visible" && !chart.fixed) {
       var r = chart.el.layout.xaxis.range, x0 = String(r[0]).slice(0, 10), x1 = String(r[1]).slice(0, 10);
       rows = rows.filter(function (row) { return row[0] >= x0 && row[0] <= x1; });
@@ -326,19 +411,19 @@
     } else {
       name += "_full_history";
     }
-    var lines = [chart.table.columns.join(",")].concat(rows.map(function (row) { return row.map(csvCell).join(","); }));
+    var lines = [table.columns.join(",")].concat(rows.map(function (row) { return row.map(csvCell).join(","); }));
     saveFile(name + ".csv", new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
   }
   function downloadPng(chart) {
     var gd = chart.el;
     var layout = Object.assign({}, gd.layout, {
-      title: { text: chart.title + " · Unemployment Watch", x: 0.01, font: { size: 16 } },
+      title: { text: chart.title + (viewOf(chart) === "level" ? "" : ": " + SHOW_WORDS[viewOf(chart)] + ", by quarter") + " · Unemployment Watch", x: 0.01, font: { size: 16 } },
       margin: Object.assign({}, gd.layout.margin, { t: 70 }),
       legend: Object.assign({}, gd.layout.legend, { y: 1.02 }),
       width: 1200, height: 600
     });
     Plotly.toImage({ data: gd.data, layout: layout }, { format: "png", width: 1200, height: 600 }).then(function (url) {
-      fetch(url).then(function (r) { return r.blob(); }).then(function (b) { saveFile(chart.id + ".png", b); });
+      fetch(url).then(function (r) { return r.blob(); }).then(function (b) { saveFile(chart.id + (viewOf(chart) === "level" ? "" : "_" + viewOf(chart)) + ".png", b); });
     });
   }
   function byId(id) { return charts.filter(function (c) { return c.id === id; })[0]; }
@@ -363,7 +448,7 @@
   });
   // Review WP9 C7: the what-if numbers table under a chart follows the same toggle.
   function showWhatifTable(id, on) {
-    document.querySelectorAll("[data-whatif-table='" + id + "']").forEach(function (t) { t.hidden = !on; });
+    document.querySelectorAll("[data-whatif-table='" + id + "']").forEach(function (t) { t.hidden = !on || show !== "level"; });
   }
   // "Show what-if paths (not a forecast)": shows or hides the stress paths of one chart. They only appear in
   // today's view; while they show, the x-axis runs on to where they end.
@@ -405,5 +490,6 @@
     if (c) c.whatif = b.checked;
     showWhatifTable(b.dataset.whatif, b.checked);
   });
+  markShow();
   Promise.all(charts.map(draw)).then(function () { document.body.dataset.ready = "true"; openTarget(); });
 })();

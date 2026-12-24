@@ -8,6 +8,83 @@
     address, so a spreadsheet linked to it stays current.</p>
 </div>
 
+<section class="card fpa-section" id="quarterly" aria-labelledby="quarterly-title">
+  <h2 id="quarterly-title">Quarterly figures</h2>
+  <p class="why"><strong>QoQ</strong> (quarter over quarter) is the change from the quarter before. <strong>YoY</strong>
+    (year over year) is the change from the same quarter a year earlier. Calendar quarters; nothing is annualised.
+    <strong>{{ quarterly.current }} is not finished:</strong> it is compared only with the same months, weeks or date of the
+    earlier quarter, so its change can differ from the difference between the averages shown.</p>
+  <p><a href="data/quarterly/quarterly.xlsx" download>Excel</a> · <a href="data/quarterly/quarterly.csv" download>CSV</a>
+    <span class="muted">· {{ quarterly.n_measures }} measures, full history, one row per measure and quarter, with the column guide and
+    credits in the Excel file</span></p>
+  <table class="quarter-table" data-current="{{ quarterly.current_id }}">
+    <thead><tr><th>Measure</th>{% for h in quarterly.head %}<th class="num">{{ h }}</th>{% endfor %}<th class="num">QoQ</th><th class="num">YoY</th>
+      <th class="num sofar first">{{ quarterly.current }} so far</th><th class="num sofar">vs same part of {{ quarterly.before }}</th><th class="num sofar">vs same part of {{ quarterly.year_ago }}</th></tr></thead>
+    <tbody>
+      {%- set labels = quarterly.head + [quarterly.last ~ " QoQ", quarterly.last ~ " YoY"] %}
+      {%- set so_far = [quarterly.current ~ " so far", "vs same part of " ~ quarterly.before, "vs same part of " ~ quarterly.year_ago] %}
+      {%- for g in quarterly.groups %}
+      <tr class="group"><th colspan="9">{{ g.name }}</th></tr>
+      {%- for r in g.rows %}
+      <tr data-measure="{{ r.id }}"><td class="name">{{ r.name }}</td>
+        {%- for c in r.cells %}<td class="num" data-label="{{ labels[loop.index0] }}">{{ c.text }}{% if c.small %}<small>{{ c.small }}</small>{% endif %}</td>{% endfor %}
+        {%- if r.sofar %}{% for c in r.sofar %}<td class="num sofar{% if loop.first %} first{% endif %}" data-label="{{ so_far[loop.index0] }}">{{ c.text }}{% if c.small %}<small>{{ c.small }}</small>{% endif %}</td>{% endfor %}
+        {%- else %}<td class="num sofar first" colspan="3" data-label="{{ so_far[0] }}">not published yet</td>{% endif %}</tr>
+      {%- endfor %}
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- for n in quarterly.notes %}
+  <p class="chart-caveat quarter-note">{{ n }}</p>
+  {%- endfor %}
+  <p class="chart-footer">{% if quarterly.marked %}* A month was never published (for October 2025 there was no household survey or CPI), so only
+    the months published in both quarters are compared. {% endif %}The newest claims weeks are preliminary. Rates are published to one
+    decimal, so a change of less than 0.1 point is mostly rounding. Past quarters can be revised: the file keeps the first
+    complete figure beside today's. Sources: BLS, DOL, BEA and Federal Reserve Board via FRED; every measure's source and credit
+    is in the Excel file.</p>
+</section>
+
+<section class="card fpa-section" id="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">Today beside 2001, 2008 and 2020</h2>
+  <p class="why"><strong>Published history, not a forecast.</strong> Each line starts in the month unemployment was lowest in
+    that expansion and shows the change since then. Every expansion has a low point: being past it does not mean a
+    recession has begun or will begin.</p>
+  {%- if compare.now %}
+  <div class="compare-buttons" role="group" aria-label="Measure to compare">
+    {%- for v in compare.views %}
+    <button type="button" class="btn" data-compare="{{ v.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ v.name }}</button>
+    {%- endfor %}
+  </div>
+  <div class="chart" id="compare-chart" role="img" aria-label="Change since unemployment was lowest: today, 2001, 2008 and 2020"></div>
+  <p class="chart-caveat">Today is {{ compare.now }} months past its low ({{ compare.low }}). The recessions began {{ compare.months[0] }},
+    {{ compare.months[1] }} and {{ compare.months[2] }} months after theirs. The lines compare time since the low, not the stage of a downturn.</p>
+  <label class="whatif-toggle"><input type="checkbox" id="compare-fit"> Fit 2020 on the scale</label>
+  {%- for v in compare.views %}
+  <div class="table-scroll" data-compare-table="{{ v.id }}"{% if not loop.first %} hidden{% endif %}>
+  <table class="model-table">
+    <thead><tr><th>{{ v.name }}, change in {{ "percent" if v.unit == "%" else v.unit }}</th>{% for h in v.head %}<th class="num">{{ h }}</th>{% endfor %}<th>Unemployment lowest</th><th>Recession began</th></tr></thead>
+    <tbody>
+      {%- for r in v.table %}
+      <tr><td>{{ r.name }}</td>{% for c in r.cells %}<td class="num">{{ c }}</td>{% endfor %}<td class="num">{{ r.worst }}</td><td>{{ r.low }}</td><td>{{ r.recession }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+  {%- endfor %}
+  <p class="chart-footer">Today's line stops at the latest published month; nothing is drawn after it. A break means no figure was published (October 2025). The scale fits 2001, 2008 and
+    today unless the box is ticked. The low is the lowest 3-month average of the unemployment rate since the previous
+    recession; a tie takes the latest month. Changes are from each measure's 3-month average at the low. Weekly
+    claims are averaged by month.{% if compare.estimated %} The newest claims are partly estimated from state filings.{% endif %} Today's revised figures for all four. JOLTS hiring is
+    left out: it begins in December 2000. This differs from the what-if paths elsewhere on the site, which
+    apply a past recession to today's level. Sources: BLS and DOL via FRED; NBER recession dates.</p>
+  <div class="card-actions"><a class="btn" href="data/compare/episodes.csv" download>Download CSV</a>
+    <button type="button" class="btn" id="compare-png">Download image</button></div>
+  <script id="compare-data" type="application/json">{{ compare.json | safe }}</script>
+  {%- else %}
+  <p>Unemployment is at its lowest of this expansion, so there is nothing to compare yet.</p>
+  {%- endif %}
+</section>
+
 <div class="grid">
   <section class="card" aria-labelledby="bundles-title">
     <h2 id="bundles-title">Bundles</h2>
@@ -111,4 +188,4 @@
 </section>
 {% endblock %}
 
-{% block scripts %}<script src="assets/data.js"></script>{% endblock %}
+{% block scripts %}<script src="assets/plotly.min.js"></script><script src="assets/compare.js"></script><script src="assets/data.js"></script>{% endblock %}

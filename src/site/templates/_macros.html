@@ -4,11 +4,12 @@
 <section class="card chart-card{% if c.wide %} wide{% endif %}" id="card-{{ c.id }}" aria-labelledby="{{ c.id }}-title">
   <h2 id="{{ c.id }}-title">{{ c.title }}</h2>
   <p class="why">{{ c.why }}</p>
+  <p class="show-note" data-show-note hidden></p>
   {%- if c.fixed %}
   <p class="fixed-note">{{ c.fixed_note or "Fixed view: by week of year, whatever the time setting." }}</p>
   {%- endif %}
   {%- if c.whatif %}
-  <label class="whatif-toggle"><input type="checkbox" data-whatif="{{ c.id }}"> Show what-if paths (not a forecast)</label>
+  <label class="whatif-toggle"{% if c.quarterly %} data-level-only{% endif %}><input type="checkbox" data-whatif="{{ c.id }}"> Show what-if paths (not a forecast)</label>
   {%- endif %}
   <div class="chart" id="chart-{{ c.id }}" role="img" aria-label="{{ c.title }} chart"></div>
   {%- if c.whatif_table %}
@@ -29,10 +30,10 @@
   </div>
   {%- endif %}
   {%- if c.caveat %}
-  <p class="chart-caveat">{{ c.caveat }}</p>
+  <p class="chart-caveat"{% if c.quarterly and (c.ahead or c.whatif) %} data-level-only{% endif %}>{{ c.caveat }}</p>
   {%- endif %}
   {%- for n in c.notes %}
-  <p class="chart-note">{{ n }}</p>
+  <p class="chart-note"{% if c.quarterly and (c.ahead or c.whatif) %} data-level-only{% endif %}>{{ n }}</p>
   {%- endfor %}
   {#- Review WP7 (P3): a long footer, or any footer on a chart with a caveat, folds into a closed box -#}
   {%- if c.caveat or (c.footer.split()|length >= 40) %}

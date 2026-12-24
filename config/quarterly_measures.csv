@@ -1,0 +1,77 @@
+measure_id,measure,series_id,table,column,frequency,scale,unit,basis,change,change_unit,qoq,group,page_order,page_decimals,credit,note,chart,in_file
+UNRATE,Unemployment rate,UNRATE,,value,M,1,Percent,average,diff,Percentage points,yes,Jobs lost,1,2,,,unemployment-rate,yes
+U6RATE,Underemployment rate (U-6),U6RATE,,value,M,1,Percent,average,diff,Percentage points,yes,Jobs lost,,2,,,,yes
+ICSA,"New claims, average week",ICSA,,value,W,1,Claims,average,pct,Percent,yes,Jobs lost,2,0,,,ic-level,yes
+IC_RATE,"New claims rate, average week",DOL_CLAIMS_RATES,claims,ic_rate_sa,W,100,"Per 10,000 covered workers",average,pct,Percent,yes,Jobs lost,,1,,,ic-rate,yes
+ICNSA,"New claims, average week, not seasonally adjusted",ICNSA,,value,W,1,Claims,average,pct,Percent,not seasonally adjusted,Jobs lost,,1,,,,yes
+JTSLDR,Layoffs and discharges rate,JTSLDR,,value,M,1,Percent,average,diff,Percentage points,yes,Jobs lost,3,2,,,jolts-layoffs,yes
+UEMPLT5,Unemployed less than 5 weeks,UEMPLT5,,value,M,1,Thousands,average,pct,Percent,yes,Jobs lost,,1,,,newly-unemployed,yes
+LNS13026638,Unemployed: permanent job losers,LNS13026638,,value,M,1,Thousands,average,pct,Percent,yes,Jobs lost,,1,,,job-losers,yes
+LNS13023653,Unemployed: on temporary layoff,LNS13023653,,value,M,1,Thousands,average,pct,Percent,yes,Jobs lost,,1,,,job-losers,yes
+PAYEMS_CHANGE,"Payroll change, average month",PAYEMS,diff,value,M,1,Thousands a month,average,diff,Thousands a month,yes,Hiring,4,0,,,,yes
+PAYEMS_ADDED,"Payroll change, total for the quarter",PAYEMS,diff,value,M,1,Thousands,sum,diff,Thousands,yes,Hiring,,0,,A part quarter holds one or two months only,,yes
+PAYEMS,"Payroll jobs, average level",PAYEMS,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USPRIV,"Private payroll jobs (BLS), average level",USPRIV,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+ADPMNUSNERSA,"Private payroll jobs (ADP), average level",ADPMNUSNERSA,,value,M,0.001,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+JTSHIR,Hires rate,JTSHIR,,value,M,1,Percent,average,diff,Percentage points,yes,Hiring,5,2,,,jolts-hires,yes
+JTSQUR,Quits rate,JTSQUR,,value,M,1,Percent,average,diff,Percentage points,yes,Hiring,,2,,,,yes
+JTSJOL,Job openings,JTSJOL,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+OPENINGS_PER_UNEMPLOYED,Job openings per unemployed person,labor_flows_monthly,flows,vacancies_per_unemployed,M,1,Ratio,average,diff,Ratio,yes,Hiring,,2,,,vacancies-per-unemployed,yes
+TEMPHELPS,Jobs: temporary help,TEMPHELPS,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+AWHMAN,"Average weekly hours, manufacturing",AWHMAN,,value,M,1,Hours,average,diff,Hours,yes,Hiring,,1,,,factory-hours,yes
+MANEMP,Jobs: manufacturing,MANEMP,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USCONS,Jobs: construction,USCONS,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USTRADE,Jobs: retail trade,USTRADE,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USLAH,Jobs: leisure and hospitality,USLAH,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+CES6562000001,Jobs: health care and social assistance,CES6562000001,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USGOVT,Jobs: government,USGOVT,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USPBS,Jobs: professional and business services,USPBS,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+USINFO,Jobs: information,USINFO,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+CES6054150001,Jobs: computer systems design,CES6054150001,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+JTS540099HIR,"Hires rate, professional and business services",JTS540099HIR,,value,M,1,Percent,average,diff,Percentage points,yes,Hiring,,2,,,,yes
+LNS11300060,"Labour force participation rate, ages 25-54",LNS11300060,,value,M,1,Percent,average,diff,Percentage points,yes,Hiring,,2,,,,yes
+LNS14027662,"Unemployment rate, bachelor's degree or higher, ages 25+",LNS14027662,,value,M,1,Percent,average,diff,Percentage points,yes,Hiring,,2,,,,yes
+LNS14000036,"Unemployment rate, ages 20-24",LNS14000036,,value,M,1,Percent,average,diff,Percentage points,yes,Hiring,,2,,,,yes
+LNS12032194,Part-time for economic reasons,LNS12032194,,value,M,1,Thousands,average,pct,Percent,yes,Hiring,,1,,,,yes
+CCSA,"Continuing claims, average week",CCSA,,value,W,1,Claims,average,pct,Percent,yes,Time out of work,6,0,,,cc-level,yes
+CC_RATE,"Continuing claims rate, average week",DOL_CLAIMS_RATES,claims,cc_rate_sa,W,1,Percent of covered workers,average,pct,Percent,yes,Time out of work,,1,,,cc-rate,yes
+CCNSA,"Continuing claims, average week, not seasonally adjusted",CCNSA,,value,W,1,Claims,average,pct,Percent,not seasonally adjusted,Time out of work,,1,,,,yes
+IURSA,Insured unemployment rate,IURSA,,value,W,1,Percent,average,diff,Percentage points,yes,Time out of work,,2,,,,yes
+IURNSA,"Insured unemployment rate, not seasonally adjusted",IURNSA,,value,W,1,Percent,average,diff,Percentage points,not seasonally adjusted,Time out of work,,2,,,,yes
+UEMPMED,Median weeks unemployed,UEMPMED,,value,M,1,Weeks,average,diff,Weeks,yes,Time out of work,7,1,,,median-weeks,yes
+UEMPMEAN,Average weeks unemployed,UEMPMEAN,,value,M,1,Weeks,average,diff,Weeks,yes,Time out of work,,1,,,,yes
+LNS13025703,"Out of work 27 weeks or more, share of unemployed",LNS13025703,,value,M,1,Percent,average,diff,Percentage points,yes,Time out of work,8,1,,,long-term-share,yes
+UNEMPLOY,Unemployed people,UNEMPLOY,,value,M,1,Thousands,average,pct,Percent,yes,Time out of work,,1,,,,yes
+JOB_FINDING,"Job-finding rate, 3-month average",labor_flows_monthly,flows,job_finding_rate_3m,M,1,Percent,end,diff,Percentage points,yes,Time out of work,,1,,,job-finding,yes
+CC_PER_NEW_CLAIM,Continuing claims per new claim,labor_flows_monthly,flows,cc_per_new_claim,M,1,Weeks of new claims,average,diff,Weeks of new claims,yes,Time out of work,,1,,,claims-stock-flow,yes
+EXHAUSTION,"Exhaustion rate, 12-month",DOL_AR5159,exhaustion,exhaustion_rate_12m,M,1,Percent,end,diff,Percentage points,12-month average,Time out of work,,1,,,exhaustion-rate,yes
+WEEKS_PAID,"Average weeks of benefits paid, 12-month",DOL_AR5159,exhaustion,avg_duration_12m,M,1,Weeks,end,diff,Weeks,12-month average,Time out of work,,1,,,benefit-duration,yes
+WEEKS_ENTITLED,Average weeks of benefits entitled,DOL_AR218,ar218,potential_avg_weeks,Q,1,Weeks,published,diff,Weeks,not seasonally adjusted,Time out of work,,1,,,benefit-duration,yes
+WEEKS_EXHAUSTEES,Average weeks used by those who ran out of benefits,DOL_AR218,ar218,actual_avg_weeks,Q,1,Weeks,published,diff,Weeks,not seasonally adjusted,Time out of work,,1,,,,yes
+GDPC1,Real GDP,GDPC1,,value,Q,1,"Billions of 2017 dollars, annual rate",published,pct,Percent,yes,Economy and credit,9,0,,QoQ is not annualised; the official headline is,,yes
+CPIAUCSL,Consumer prices (CPI),CPIAUCSL,,value,M,1,"Index, 1982-84 = 100",average,pct,Percent,yes,Economy and credit,10,1,,QoQ is not annualised,,yes
+PCEPILFE,Core PCE prices,PCEPILFE,,value,M,1,"Index, 2017 = 100",average,pct,Percent,yes,Economy and credit,,1,,QoQ is not annualised,,yes
+DSPIC96,Real disposable personal income,DSPIC96,,value,M,1,"Billions of 2017 dollars, annual rate",average,pct,Percent,yes,Economy and credit,,1,,,,yes
+PSAVERT,Personal saving rate,PSAVERT,,value,M,1,Percent,average,diff,Percentage points,yes,Economy and credit,,2,,,,yes
+RSAFS,"Retail and food services sales, average month",RSAFS,,value,M,1,Millions of dollars,average,pct,Percent,yes,Economy and credit,,1,,,,yes
+PERMIT,Building permits,PERMIT,,value,M,1,"Thousands of units, annual rate",average,pct,Percent,yes,Economy and credit,,1,,,,yes
+DRCCLACBS,Card delinquency rate,DRCCLACBS,,value,Q,1,Percent,published,diff,Percentage points,yes,Economy and credit,11,2,,,,yes
+NYFED_CARDS,Card balances newly 90+ days late,NYFED_HHDC,,card_pct,Q,1,Percent,published,diff,Percentage points,yes,Economy and credit,,2,New York Fed Consumer Credit Panel / Equifax. Subject to the Terms of Use at newyorkfed.org,,,yes
+NYFED_AUTOS,Auto loan balances newly 90+ days late,NYFED_HHDC,,auto_pct,Q,1,Percent,published,diff,Percentage points,yes,Economy and credit,,2,New York Fed Consumer Credit Panel / Equifax. Subject to the Terms of Use at newyorkfed.org,,,yes
+DRTSCLCC,"Banks tightening card standards, net share",DRTSCLCC,,value,Q,1,Percent,published,diff,Percentage points,yes,Economy and credit,,2,,,,yes
+DRTSCILM,"Banks tightening business loan standards, net share",DRTSCILM,,value,Q,1,Percent,published,diff,Percentage points,yes,Economy and credit,,2,,,bank-standards,yes
+GACDFSA066MSFRBPHI,Philadelphia Fed factory survey,GACDFSA066MSFRBPHI,,value,M,1,Index points,average,diff,Index points,yes,Economy and credit,,1,,,regional-surveys,yes
+GACDISA066MSFRBNY,New York factory survey (Empire State),GACDISA066MSFRBNY,,value,M,1,Index points,average,diff,Index points,yes,Economy and credit,,1,,,regional-surveys,yes
+DFEDTARU,"Fed funds target, upper limit, quarter end",DFEDTARU,,value,D,1,Percent,end,diff,Percentage points,yes,Rates and recession gauges,12,2,,,,yes
+DFEDTARL,"Fed funds target, lower limit, quarter end",DFEDTARL,,value,D,1,Percent,end,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+DGS2,2-year Treasury yield,DGS2,,value,D,1,Percent,average,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+DGS10,10-year Treasury yield,DGS10,,value,D,1,Percent,average,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+T10Y3M,Yield curve: 10-year minus 3-month,T10Y3M,,value,D,1,Percent,average,diff,Percentage points,yes,Rates and recession gauges,,2,,,yield-curve,yes
+NFCI,Financial conditions index (NFCI),NFCI,,value,W,1,Index,average,diff,Index points,yes,Rates and recession gauges,,2,,,financial-conditions,yes
+NFCICREDIT,Credit conditions (NFCI credit subindex),NFCICREDIT,,value,W,1,Index,average,diff,Index points,yes,Rates and recession gauges,,2,,,financial-conditions,yes
+SAHMREALTIME,"Sahm recession indicator, quarter end",SAHMREALTIME,,value,M,1,Percentage points,end,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+NYFED_RECPROB,"Recession probability 12 months ahead, yield curve",NYFED_RECPROB,,value,M,1,Percent,average,diff,Percentage points,yes,Rates and recession gauges,,2,Federal Reserve Bank of New York. Subject to the Terms of Use at newyorkfed.org,"Dated by the month of the yields, not the month it is about",,yes
+RECPROUSM156N,Recession probability from current data (Chauvet-Piger),RECPROUSM156N,,value,M,1,Percent,average,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+FED_EBP,Excess bond premium,FED_EBP,,value,M,1,Percentage points,average,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+FED_EBP_PROB,Recession probability from the excess bond premium,FED_EBP,,recession_prob_pct,M,1,Percent,average,diff,Percentage points,yes,Rates and recession gauges,,2,,,,yes
+UMCSENT,Consumer sentiment (University of Michigan),UMCSENT,,value,M,1,Index,average,diff,Index points,yes,Economy and credit,,1,,Charted with its citation; never in the file (licence),sentiment,no
