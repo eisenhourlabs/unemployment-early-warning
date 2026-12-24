@@ -16,15 +16,23 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="index.html">Unemployment Watch</a>
-    <nav class="pages" aria-label="Pages">
-      {%- for key, label, href in nav %}
-        {%- if href %}
+    {#- One row of links on a wide screen; on a narrow one the same links behind a Menu button naming this page -#}
+    {%- macro menu_links() %}
+      {%- for group, key, label, href in nav %}
+        {%- if not loop.first and loop.previtem[0] and loop.previtem[0] != group %}</span>{% endif %}
+        {%- if group and (loop.first or loop.previtem[0] != group) %}
+      <span class="menu-group" role="group" aria-label="{{ group }}"><span class="menu-group-name" aria-hidden="true">{{ group }}</span>{% endif %}
       <a href="{{ href }}"{% if key == page %} aria-current="page"{% endif %}>{{ label }}</a>
-        {%- else %}
-      <span class="soon" title="Coming soon">{{ label }}</span>
-        {%- endif %}
+        {%- if loop.last and group %}</span>{% endif %}
       {%- endfor %}
+    {%- endmacro %}
+    <nav class="pages" aria-label="Pages">{{ menu_links() }}
     </nav>
+    <details class="phone-menu">
+      <summary>Menu <span class="muted">· {% for group, key, label, href in nav if key == page %}{{ label }}{% endfor %}</span></summary>
+      <nav aria-label="Pages">{{ menu_links() }}
+      </nav>
+    </details>
     <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
       <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Dark mode</span>
     </button>
@@ -39,23 +47,8 @@
     {%- endif %}
   </p>
 
-  {%- if has_charts and not chart_views %}
-  <div class="timecontrol" role="group" aria-label="Time range for the charts on this page">
-    <span class="tc-label">Time:</span>
-    {%- for key, label in range_buttons %}
-    <button type="button" data-range="{{ key }}"{% if key == default_range %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ label }}</button>
-    {%- endfor %}
-    <span class="tc-sep" aria-hidden="true"></span>
-    {%- for r in recession_views %}
-    <button type="button" data-range="{{ r.key }}" aria-pressed="false" title="{{ r.start[:7] }} to {{ r.end[:7] }}">{{ r.label }}</button>
-    {%- endfor %}
-    <button type="button" data-range="custom" aria-pressed="false" aria-expanded="false" aria-controls="tc-custom">Custom</button>
-    <form class="tc-custom" id="tc-custom" hidden>
-      <label>From <input type="date" name="from" required></label>
-      <label>To <input type="date" name="to" required></label>
-      <button type="submit">Apply</button>
-    </form>
-  </div>
+  {%- if has_charts and not chart_views and not time_beside_chart %}
+  {% include "parts/timecontrol.html" %}
   {%- endif %}
   {%- if show_control %}
   <div class="showcontrol" role="group" aria-label="What the charts on this page show">

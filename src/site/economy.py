@@ -11,8 +11,8 @@ import plotly.graph_objects as go
 import leading
 import summary
 from ai_work import year_change
-from common import (ACCENT, GREYS, add_recession_shading, add_zero_line, base_layout, by_id, card, dates, fred, line_chart, lines_chart, plain,
-                    quarter_note)
+from common import (ACCENT, GREYS, add_recession_shading, add_zero_line, base_layout, card, dates, fmt_date, fmt_month, fred, line_chart, lines_chart,
+                    plain, quarter_note)
 
 INTRO = "Are households keeping up with their payments, and is the economy giving them the income to do it?"
 QUARTER = "Q%q %Y"      # how a quarterly date reads in a tooltip
@@ -94,7 +94,41 @@ def build(built: datetime) -> dict:
         "Sources: BLS (CPIAUCSL) and BEA (PCEPILFE) via FRED. Percent change vs. 12 months earlier, monthly, from 1960. Gap: no October 2025 CPI.",
         [(year_change("CPIAUCSL"), "Consumer prices (CPI)", "CPI"), (year_change("PCEPILFE"), "Core PCE (no food or energy)", "Core PCE")],
         "% change vs. a year ago", "%{y:.1f}%", ["date", "cpi_pct_change", "core_pce_pct_change"], zero_line=True)
-    wider = [gdp_chart(), inflation, *by_id(leading.build(built)["charts"], "permits", "regional-surveys", "sentiment")]
+    # Moved from the Leading page (redesign stage 6)
+    # Building permits, % change vs. a year ago (review WP6: as a level they carried no warning in our screen)
+    permits = line_chart(
+        "permits", "Building permits vs. a year ago",
+        "Housing turns early in the cycle; fewer permits mean less construction work ahead.",
+        "Source: U.S. Census Bureau via FRED (PERMIT). Percent change in new private housing units authorized by "
+        "building permits vs. 12 months earlier; monthly.",
+        leading.page_series(fred("PERMIT"), "PERMIT"), "% change vs. a year ago", "% change vs. a year ago", "%{y:+.1f}%",
+        "permits_pct_change_vs_year_ago", zero_line=True)
+    # Regional manufacturing surveys (Philadelphia and New York Fed), same units
+    surveys = lines_chart(
+        "regional-surveys", "Regional manufacturing surveys",
+        "Early monthly reads on factory activity; below zero means more firms report declines than gains.",
+        "Source: Federal Reserve Banks of Philadelphia and New York via FRED (GACDFSA066MSFRBPHI, GACDISA066MSFRBNY). "
+        "Current general activity diffusion indexes, seasonally adjusted, monthly; Empire State starts Jul 2001.",
+        [(fred("GACDFSA066MSFRBPHI"), "Philadelphia Fed", "Philly Fed"),
+         (fred("GACDISA066MSFRBNY"), "Empire State (New York Fed)", "Empire")],
+        "Diffusion index", "%{y:.1f}", ["date", "philadelphia_fed_general_activity", "empire_state_general_activity"],
+        zero_line=True)
+    # Consumer sentiment (licensed: citation required, no downloads). Last on the page, for reference (WP6).
+    sentiment = line_chart(
+        "sentiment", "Consumer sentiment",
+        "Widely quoted. In our checks it has not helped separate risky months from quiet ones, so it is shown for "
+        "reference.",
+        f"FRED publishes this series with about a one-month delay (latest: {fmt_month(fred('UMCSENT').index[-1])}). "
+        # Review WP9 C11: the permission in FRED's series notes is FRED's, not this site's; the FRED citation
+        # asks for an access date, which is the build date.
+        "Source: Surveys of Consumers, University of Michigan, University of Michigan: Consumer Sentiment © "
+        "[UMCSENT], retrieved from FRED, Federal Reserve Bank of St. Louis "
+        f"(https://fred.stlouisfed.org/series/UMCSENT/), accessed {fmt_date(built)}. Copyright Surveys of "
+        "Consumers, University of Michigan. Shown as a chart with this citation; the data are not offered for "
+        "download here. Index, 1966 Q1 = 100, not seasonally adjusted, monthly.",
+        fred("UMCSENT"), "Consumer sentiment", "Index (1966 Q1 = 100)", "%{y:.1f}", "consumer_sentiment_index",
+        downloadable=False)
+    wider = [gdp_chart(), inflation, permits, surveys, sentiment]
     households = [late, new, standards, income, saving]
     table = summary.credit_table(data)
     asof = sorted({r["asof"] for r in table})

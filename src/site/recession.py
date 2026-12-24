@@ -2,7 +2,7 @@
 Recession & Fed page (recession.html, redesign stage 6), in this order:
   1. the Summary tile's status, its four published gauges with what each measures and its past record, and their charts;
   2. what the Fed expects, interest rates, financial conditions and bank lending;
-  3. our own forecast ranges and what-if paths (the model output that was on Outlook), and reference tables in closed boxes.
+  3. our own forecast ranges and what-if paths (outlook.py), and reference tables in closed boxes.
 The gauge record comes from src/model/gauge_record.py. The Fed projections are reference markers, never a download.
 Called by build_site.py.
 """
@@ -14,13 +14,10 @@ import pandas as pd
 import leading
 import outlook
 import summary
-from common import MODEL, by_id, fmt_date, fred, line_chart, lines_chart
+from common import MODEL, fmt_date, fred, line_chart, lines_chart, model_output
 
 INTRO = "Is a recession coming, or already here? Four published gauges first, then what the Fed expects, then our own forecast ranges."
 RECENT = ["2001-04", "2008-01", "2020-03"]      # first month of each recession since 2001 (NBER, as in the replay)
-# Charts of the leading-indicators table that are on other pages
-CHART_HOME = {"temp-help": "hiring.html", "factory-hours": "hiring.html", "part-time-economic": "hiring.html",
-              "permits": "economy.html", "regional-surveys": "economy.html", "sentiment": "economy.html"}
 
 
 def gauge_records() -> dict[str, str]:
@@ -95,7 +92,7 @@ def rates_chart() -> dict:
 
 
 def build(built: datetime, ou: dict | None = None) -> dict:
-    """ou: what outlook.build returned (the model output), if it is already there."""
+    """ou: what outlook.build returned (the model output), if it is already there. Its score goes to the Methods page."""
     ou = ou or outlook.build(built)
     data = summary.today_statuses(built)[0]
     ahead = lines_chart(
@@ -118,12 +115,37 @@ def build(built: datetime, ou: dict | None = None) -> dict:
         "Source: Sahm rule, real-time version, via FRED (SAHMREALTIME). Three-month average of the unemployment rate above its low of the "
         "past year, percentage points, monthly, from 1959.",
         data["sahm"], "Sahm indicator", "Percentage points", "%{y:.2f}", "sahm_indicator_pp", zero_line=True)
-    lead = leading.build(built)
-    curve, conditions, banks = by_id(lead["charts"], "yield-curve", "financial-conditions", "bank-standards")
+    # Moved from the Leading page (redesign stage 6)
+    # Yield curve: 10-year minus 3-month Treasury (daily)
+    curve = line_chart(
+        "yield-curve", "Yield curve: 10-year minus 3-month",
+        "When short rates rise above long rates (below zero), recessions have often followed within about a year.",
+        "Source: U.S. Treasury via FRED (T10Y3M). 10-year minus 3-month Treasury constant-maturity yield, "
+        "percentage points, daily.",
+        fred("T10Y3M"), "10-year minus 3-month", "Percentage points", "%{y:.2f} pp", "spread_10y_3m_pp",
+        monthly=False, zero_line=True, x_hover="%b %-d, %Y")
+    # Financial and credit conditions: NFCI and its credit subindex in one chart (weekly; review WP6)
+    conditions = lines_chart(
+        "financial-conditions", "Financial and credit conditions (NFCI)",
+        "Broad financial conditions and their credit component; above zero means tighter than average. Tighter "
+        "credit makes it harder for firms to fund payrolls.",
+        "Source: Federal Reserve Bank of Chicago via FRED (NFCI, NFCICREDIT). Zero = average since 1971, positive = "
+        "tighter. Weekly, week ending Friday.",
+        [(fred("NFCI"), "NFCI", "NFCI"), (fred("NFCICREDIT"), "Credit subindex", "Credit")],
+        "Index (0 = average)", "%{y:.2f}", ["date", "nfci", "nfci_credit_subindex"],
+        zero_line=True, freq="W-FRI", monthly=False)
+    # Banks tightening standards on business loans (Senior Loan Officer Survey, quarterly; review WP6)
+    banks = line_chart(
+        "bank-standards", "Banks tightening standards on business loans",
+        "When banks tighten credit to firms, hiring freezes and layoffs have followed two to four quarters later.",
+        "Source: Federal Reserve Board, Senior Loan Officer Opinion Survey, via FRED (DRTSCILM). Net percentage of "
+        "domestic banks tightening standards for commercial and industrial loans to large and middle-market firms; "
+        "quarterly; above zero = more banks tightening than easing.",
+        fred("DRTSCILM"), "Net % of banks tightening", "Net % of banks tightening", "%{y:.1f}",
+        "net_pct_banks_tightening_ci_loans", zero_line=True, freq="QS", x_hover="%b %Y survey")
     gauges, fed = [ahead, now, sahm, curve], [rates_chart(), conditions, banks]
     forecast = [c for c in ou["charts"] if c["id"] == "unemployment-rate"]
-    table = [{**r, "link": f"{CHART_HOME[r['link']]}#card-{r['link']}" if r["link"] in CHART_HOME else r["link"]} for r in lead["summary"]]
     model = {k: ou.get(k) for k in ("available", "note", "event", "tiles", "forecasts", "tail_horizons", "triggers", "watch")}
-    return {**model, "intro": INTRO, "status": status_card(built), "fed": fed_table(), "indicators": table,
-            "triggers_link": "#triggers", "score_link": "outlook.html#score", "charts": gauges + fed + forecast,
+    return {**model, "intro": INTRO, "status": status_card(built), "fed": fed_table(), "indicators": leading.summary_table(model_output(built)["live"]),
+            "triggers_link": "#triggers", "score_link": "about.html#score", "charts": gauges + fed + forecast,
             "gauge_charts": gauges, "fed_charts": fed, "forecast_charts": forecast}

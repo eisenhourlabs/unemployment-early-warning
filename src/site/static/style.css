@@ -52,25 +52,32 @@ h2 { font-size: 1.05rem; margin: 0 0 0.25rem; }
 h3 { font-size: 0.85rem; margin: 0; color: var(--text-2); font-weight: 600; }
 .wrap { max-width: 1200px; margin: 0 auto; padding-inline: 16px; }
 .muted { color: var(--muted); }
-.soon { color: var(--muted); opacity: 0.6; cursor: default; }
 
 /* ---- Top bar ---- */
 .topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
 .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-block: 10px; }
-.brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
-.pages { display: flex; flex-wrap: wrap; gap: 4px 16px; flex: 1; }
+.brand { flex: 1; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.pages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; order: 3; flex-basis: 100%; }
+.menu-group { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 1px 10px; }
+.menu-group-name { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 .pages a { color: var(--text-2); text-decoration: none; padding-block: 2px; }
 .pages a[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--accent); }
 .theme-toggle {
   display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--chip);
   color: var(--text); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer;
 }
-/* Phones: name and toggle on the first row, page links on their own row below */
-@media (max-width: 759px) {
-  .topbar-inner { gap: 6px 12px; }
-  .brand { flex: 1; }
-  .theme-toggle { order: 2; }
-  .pages { order: 3; flex-basis: 100%; gap: 2px 14px; font-size: 0.9rem; }
+/* Name and toggle on the first row, the menu below: one row of links, or a Menu button where they would not fit */
+.phone-menu { display: none; order: 3; flex-basis: 100%; }
+.phone-menu summary { padding: 8px 0; font-weight: 600; cursor: pointer; }
+.phone-menu a { display: block; padding: 10px 4px; color: var(--text); text-decoration: none; border-top: 1px solid var(--border); }
+.phone-menu a[aria-current="page"] { font-weight: 700; border-left: 3px solid var(--accent); padding-left: 10px; }
+.phone-menu .menu-group { display: block; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 0; }
+.phone-menu .menu-group-name { display: block; padding: 10px 4px 4px; }
+.phone-menu .menu-group a { margin-left: 16px; }
+@media (max-width: 1119px) {
+  .topbar-inner { gap: 2px 12px; }
+  .pages { display: none; }
+  .phone-menu { display: block; }
 }
 .theme-icon::before { content: "☾"; }
 :root[data-theme="dark"] .theme-icon::before { content: "☀"; }
@@ -90,6 +97,7 @@ h3 { font-size: 0.85rem; margin: 0; color: var(--text-2); font-weight: 600; }
 .badge:hover .badge-detail, .badge:focus .badge-detail { display: block; }
 
 .timecontrol, .showcontrol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.grid.time-below { margin-top: 8px; }
 .tc-label { color: var(--text-2); font-size: 0.9rem; margin-right: 2px; }
 .tc-sep { width: 1px; height: 20px; background: var(--border); margin-inline: 4px; }
 .timecontrol > button, .showcontrol > button, .tc-custom button, .btn {
@@ -143,7 +151,7 @@ main { padding-block: 12px 24px; }
   padding: 8px 12px; cursor: pointer; }
 .menu-list button:hover { background: var(--chip); }
 
-/* ---- Summary table (Leading page) ---- */
+/* ---- Summary table (leading indicators, on Recession & Fed) ---- */
 .summary { margin-bottom: 16px; }
 .summary .units { display: block; font-size: 0.78rem; }
 .summary td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -151,16 +159,16 @@ main { padding-block: 12px 24px; }
 .summary table { min-width: 820px; }
 .summary td.signal-cell { min-width: 190px; }
 
-/* ---- Data & Downloads page ---- */
+/* ---- Data for Analysts page ---- */
 .bundle-list { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 .bundle-list li { margin-bottom: 0.5rem; }
 .howto ol { margin: 0.4rem 0; padding-left: 1.2rem; }
 code { font-size: 0.85em; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-end; margin: 8px 0; font-size: 0.85rem; }
-.filters label { display: flex; flex-direction: column; gap: 2px; color: var(--text-2); }
+.filters label { min-width: 0; display: flex; flex-direction: column; gap: 2px; color: var(--text-2); }
 .filters label.grow { flex: 1 1 220px; }
 .filters label.check { flex-direction: row; align-items: center; gap: 6px; }
-.filters input[type=search], .filters select { font: inherit; padding: 4px 6px; border: 1px solid var(--border);
+.filters input[type=search], .filters select { font: inherit; max-width: 100%; padding: 4px 6px; border: 1px solid var(--border);
   border-radius: 6px; background: var(--surface); color: var(--text); min-height: 32px; }
 table.files { min-width: 900px; font-size: 0.85rem; }
 table.files td.num { white-space: nowrap; }
@@ -168,7 +176,7 @@ table.files td.dl, table.files td.nowrap { white-space: nowrap; }
 .block { display: block; font-size: 0.78rem; }
 .excluded ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 
-/* ---- About page ---- */
+/* ---- Methods page ---- */
 .toc { margin-bottom: 16px; font-size: 0.9rem; }
 .prose { margin-bottom: 16px; max-width: 100%; }
 .prose dl { margin: 0.5rem 0 0; }
@@ -222,7 +230,7 @@ th { color: var(--text-2); font-weight: 600; font-size: 0.8rem; }
   color: var(--text-2); cursor: pointer; }
 .whatif-toggle input { width: 16px; height: 16px; }
 
-/* ---- Outlook page ---- */
+/* ---- The model's output: Methods and Recession & Fed ---- */
 .outlook-head { margin-bottom: 16px; }
 .outlook-head .score-line { margin-top: 8px; }
 .outlook-cards { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
@@ -375,7 +383,7 @@ svg.tile-spark polyline { vector-effect: non-scaling-stroke; }
 .compare-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .compare-buttons .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 [data-compare-table][hidden] { display: none; }
-@media (max-width: 759px) {
+@media (max-width: 999px) {      /* the table needs about 970 px */
   .quarter-table thead { display: none; }
   .quarter-table, .quarter-table tbody { display: block; }
   .quarter-table tr { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); padding: 8px 0; }

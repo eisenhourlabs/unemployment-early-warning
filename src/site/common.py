@@ -210,7 +210,7 @@ def add_fomc_next(live: dict) -> None:
         fm["next"] = nxt
 
 
-# Review WP4: the provisional "event under way" banner (Outlook header; one line on the Summary page)
+# Review WP4: the provisional "event under way" banner (Recession & Fed and the score on Methods; one line on the Summary page)
 EVENT_REASON = {"claims": "new claims are 25% or more above their low of the past year",
                 "unemployment": "unemployment's 3-month average is 0.5 point or more above its low"}
 EVENT_REASON["both"] = EVENT_REASON["claims"] + " and " + EVENT_REASON["unemployment"]
@@ -225,8 +225,8 @@ def event_banner(live: dict | None) -> str | None:
         return None
     since = pd.Timestamp(e["provisional_start"] + "-01")
     return (f"Deterioration under way since {since:%b %Y}{'' if e.get('confirmed') else ' (provisional)'}: "
-            f"{EVENT_REASON.get(e.get('leg'), EVENT_REASON['claims'])}. The score below is the chance of a further, new "
-            "event and is less informative during one; watch the claims and duration pages.")
+            f"{EVENT_REASON.get(e.get('leg'), EVENT_REASON['claims'])}. The early-warning score is the chance of a further, "
+            "new event and is less informative during one; watch the claims and duration pages.")
 
 
 def fan_is_provisional(f: dict) -> bool:
@@ -318,7 +318,7 @@ def model_output(built) -> dict:
             notes.append(f"Release delayed: the {pd.Timestamp(n['month']):%B} jobs report (scheduled "
                          f"{fmt_date(n['release_date'])}) has not been published. Until it is, our estimate of the "
                          "unemployment rate (the nowcast, not a published value) is in the Forecasts table on the "
-                         "Outlook page.")
+                         "Recession & Fed page.")
     return {"live": live, "note": " ".join(notes), "claims_delayed": claims_delayed}
 
 

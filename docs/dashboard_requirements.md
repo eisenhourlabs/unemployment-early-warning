@@ -38,7 +38,15 @@ The data files keep percent.
   short line above the sentence, only while they last.
 
 ## Detail pages
-- Outlook: the score, labelled experimental, with the recession test beside it; "What to watch"; the unemployment rate with forecast
-  ranges; "Three things to know" and "How to use the colours" without clicking.
-- Job Losses: "What changed this week" (unusual moves first) and the new-claims tiles. Duration: the benefit tiles.
+Menu (redesign stage 6): Summary; Job Market (Losses, Hiring, Duration); Recession & Fed; AI & Work; Economy & Credit; States;
+Data for Analysts; Methods. One row of links on a computer, one Menu button naming the page on narrower screens.
+- Methods (`about.html`): definitions, sources, updates; the score, labelled experimental, with the recession test beside it, its
+  track record and method; "Three things to know" and "How to use the colours" without clicking.
+- Recession & Fed: the Summary tile's status with its four gauges and their record; what the Fed expects, rates and lending; the
+  unemployment rate with forecast ranges; closed boxes for "What to watch", the triggers and the leading-indicators table.
+- Hiring, Economy & Credit: the Summary tile's status, then charts. AI & Work: the caution first, no status, and nothing that
+  attributes job losses to AI.
+- Old addresses (`outlook.html`, `leading.html` and each of their sections) open the new page with the same settings
+  (`config/moved_pages.csv`; checked in the browser).
+- Losses: "What changed this week" (unusual moves first) and the new-claims tiles. Duration: the benefit tiles.
 - Charts with an important limit show it as a caveat under the chart; long footers fold into "Source and method".

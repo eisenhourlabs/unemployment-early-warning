@@ -234,7 +234,7 @@ class Tiles(unittest.TestCase):
         self.assertEqual(self.tiles(monthly_change=-20.0)[1]["figure"], "−20,000")
         by_rate = self.tiles(hires=3.3)[1]                                # payrolls fine, slow because of the hires rate alone
         self.assertEqual((by_rate["status"]["word"], by_rate["figure"]), ("Slow", "3.3%"))
-        self.assertIn("jolts-hires", by_rate["link"][0])
+        self.assertEqual(by_rate["link"][0], "hiring.html")
 
     def test_estimated_week_is_labelled(self):
         self.assertTrue(self.tiles(estimated=True)[0]["asof"].endswith(", estimated"))

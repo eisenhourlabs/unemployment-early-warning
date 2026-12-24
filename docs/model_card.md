@@ -1,6 +1,7 @@
 # Model card: Unemployment Watch early-warning score and forecast ranges
 
-A two-page summary of the model behind the Outlook page. Quote numbers from this card, not from
+A two-page summary of the model behind the early-warning score (Methods page) and the forecast ranges
+(Recession & Fed page). Quote numbers from this card, not from
 `docs/model.md`. That file is the full working record, and it still holds results that were later replaced, for
 example section 5.2 "before review". This card is reviewed at each January re-fit. A unit test
 (`tests/test_model_card.py`) checks its key numbers against the model files, so the card cannot quietly go out of date.

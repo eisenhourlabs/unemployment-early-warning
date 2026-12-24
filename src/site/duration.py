@@ -105,7 +105,7 @@ WATCH_WHY = ("For involuntary unemployment insurance, this is the guide to claim
 WATCH_FOOTER = ("Overall status: the worse of the two parts. Survey rule: 3-month averages vs. a year earlier. "
                 "Lengthening = both measures up, and the median by 0.75 week or the 27+ week share by 1.5 points; "
                 "fast = up 1.5 weeks and 3 points. Benefit-claims rule: 4-week average of SA continuing claims vs. the same weeks a year earlier; amber from +10%, red "
-                "from +20% (the same thresholds as the continuing-claims confirmation trigger on the Outlook page). \u2018Risen sharply\u2019 = "
+                "from +20% (the same thresholds as the continuing-claims confirmation trigger on the Recession & Fed page). \u2018Risen sharply\u2019 = "
                 "share of unemployed out of work 27+ weeks up 3 points or more within 12 months; 1968–2026 excluding "
                 "2019–21; today's revised data. Continuing claims rise when more people start claiming as well as "
                 "when people stay on benefits longer, so this is an early read on duration, not a direct measure of "

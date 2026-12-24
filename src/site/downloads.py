@@ -1,5 +1,5 @@
 """
-Data & Downloads page: writes every downloadable file into site/data/ and lists them on the page.
+Data for Analysts page (data.html): writes every downloadable file into site/data/ and lists them on the page.
 
 What it writes (each file has a permanent address, so Excel's Data > From Web can refresh it):
   site/data/series/<ID>.csv / .xlsx   every public FRED series (national and state)
@@ -35,7 +35,7 @@ from common import DOL, PROCESSED, ROOT, fmt_date, fmt_month
 sys.path.insert(0, str(ROOT / "src" / "fetchers"))
 from fred_fetcher import series_to_fetch  # noqa: E402  (the same series list the fetcher uses)
 
-PAGE_LABELS = {"overview": "Summary", "job_losses": "Job Losses", "duration": "Duration", "leading": "Leading",
+PAGE_LABELS = {"overview": "Summary", "job_losses": "Losses", "duration": "Duration",
                "states": "States", "all": "All pages", "hiring": "Hiring", "recession_fed": "Recession & Fed",
                "economy_credit": "Economy & Credit", "ai_work": "AI & Work"}
 # The licences that let us offer a file. "attribution-required" (New York Fed): its terms, read on 2026-12-23, allow copying and

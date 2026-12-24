@@ -1,9 +1,11 @@
 {% extends "base.html" %}
-{#- About page: what the site is, definitions, sources, updates, revisions, method notes, disclaimer. -#}
+{#- Methods page (about.html): what the site is, definitions, sources, updates, revisions, method notes, the early-warning
+    score in full, model card, disclaimer. -#}
+{% from "_macros.html" import chart_card %}
 
 {% block content %}
 <div class="page-intro">
-  <h1>About Unemployment Watch</h1>
+  <h1>Methods: how this site works</h1>
   <p>An early-warning view of US unemployment built from public data (one series is shown under its publisher's
     citation terms). It follows two things:
     <strong>new job losses</strong> (how often people start claiming state UI benefits) and <strong>how long
@@ -15,7 +17,8 @@
 
 <nav class="card toc" aria-label="On this page">
   <a href="#definitions">Definitions</a> · <a href="#sources">Sources</a> · <a href="#updates">Updates</a> ·
-  <a href="#revisions">Revisions</a> · <a href="#methods">Method notes</a> · {% if card %}<a href="#model-card">Model card</a> · {% endif %}<a href="#disclaimer">Disclaimer</a>
+  <a href="#revisions">Revisions</a> · <a href="#methods">Method notes</a> ·
+  <a href="#score">Early-warning score (experimental)</a> · {% if card %}<a href="#model-card">Model card</a> · {% endif %}<a href="#disclaimer">Disclaimer</a>
 </nav>
 
 <section class="card prose" id="definitions" aria-labelledby="def-title">
@@ -133,7 +136,7 @@
     <li><strong>Revelio Labs Public Labor Statistics (RPLS)</strong>: monthly employment, hiring, attrition and
       layoff-notice estimates from online profiles. Revelio's Terms of Service do not allow its content to be posted
       on another website without written consent, or downloaded automatically, so it is not shown. ADP private payrolls
-      (Job Losses page) serve as the second, non-government read on jobs instead.</li>
+      (Losses page) serve as the second, non-government read on jobs instead.</li>
     <li><strong>WARN layoff notices</strong> (advance notices employers must file before large layoffs): planned as
       a context chart; not yet added, because the free sources that compile them need a registered account. The
       Federal Reserve Bank of Cleveland researchers' compilation (published under a Creative Commons licence) is the
@@ -159,7 +162,7 @@
         Thursday claims release and each jobs report (other days the last run stays), with weights fixed for the year.
         Two steps are manual: the January re-fit of the weights is reviewed before it is used, and a new event
         (a claims jump or unemployment rise) is added to the history only after review. If a model run fails or a release is late, the pages say so
-        and keep the last good values. How it works: <a href="outlook.html#methodology">Outlook → Methodology</a>.</li>
+        and keep the last good values. How it works: <a href="#methodology">Methodology</a>.</li>
       <li>The <span class="badge-inline">⚠ stale</span> badge next to "Data through" appears if a series is older than
         its normal release schedule allows (for example, a missed weekly claims release).</li>
     </ul>
@@ -214,8 +217,8 @@
     <li><strong>Weighted view (States page).</strong> {{ weighted_sentence }} The weighted figures are each state's
       value times its weight, summed; when a state has no figure for a period, the remaining weights are scaled to
       sum to one. The weighted % change in claims is the sum of the states' contributions (weight × change in the
-      state's claims rate ÷ the weighted rate a year earlier). The weighted series can be downloaded on the Data
-      page.</li>
+      state's claims rate ÷ the weighted rate a year earlier). The weighted series can be downloaded on
+      <a href="data.html">Data for Analysts</a>.</li>
     {%- if fallback %}
     <li><strong>When DOL's weekly claims release is delayed</strong> (for example during a federal government
       shutdown, when states keep filing to DOL's database but no national release comes out), the site estimates
@@ -237,17 +240,22 @@
       so when it affects a comparison.</li>
     <li><strong>High-yield credit spread.</strong> Planned originally, but its licence does not allow republishing, so
       the Chicago Fed's NFCI credit subindex is shown instead.</li>
-    <li><strong>Forecasts.</strong> The early-warning score and the forecast ranges are on the
-      <a href="outlook.html">Outlook</a> page, with their method, track record and limits. They are model output,
-      not official forecasts.</li>
+    <li><strong>Forecasts.</strong> The early-warning score is <a href="#score">below</a>, with its method, track record and
+      limits. The forecast ranges are on <a href="recession.html#forecast-ranges">Recession &amp; Fed</a>. Both are model
+      output, not official forecasts.</li>
   </ul>
 </section>
+
+<h2 class="section-title">The early-warning score (experimental)</h2>
+<p class="section-why">What the model says about the next 3 to 12 months, how it got there, and how it has done in testing. Model output,
+  not official statistics or an official forecast.</p>
+{% include "parts/score.html" %}
 
 {%- if card %}
 <section class="card prose" id="model-card" aria-labelledby="card-title">
   <h2 id="card-title">Model card</h2>
-  <p>The early-warning score and the forecast ranges on the <a href="outlook.html">Outlook</a> page come from one
-    model, summarised here. The Outlook page has the full method, track record and limits.</p>
+  <p>The <a href="#score">early-warning score</a> above and the
+    <a href="recession.html#forecast-ranges">forecast ranges</a> come from one model, summarised here.</p>
   <ul>
     <li><strong>What it estimates.</strong> The chance that, within 6 months, new claims jump 25% or more above their
       low of the past year, or unemployment's 3-month average rises 0.5 point above its low. It is a labour-market

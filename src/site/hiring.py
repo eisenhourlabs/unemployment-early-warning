@@ -55,7 +55,8 @@ def industry_table() -> dict:
                      for r in rows]}
 
 
-def build(built: datetime) -> dict:
+def build(built: datetime, losses: dict | None = None) -> dict:
+    """losses: what job_losses.build returned, if it is already there."""
     flows = lines_chart(
         "hiring-flows", "Hires, quits and layoffs",
         "Few layoffs with few hires: people keep their jobs, but those without one wait longer.",
@@ -70,8 +71,32 @@ def build(built: datetime) -> dict:
         "from 1948. Gap: no October 2025 survey.",
         fred("LNS11300060"), "Participation rate", "Percent", "%{y:.1f}%", "participation_rate_25_54_pct")
     # The payrolls chart is the one on the Losses page, built by the same code
-    payrolls = by_id(job_losses.build(built)["charts"], "payrolls")
-    early = by_id(leading.build(built)["charts"], "temp-help", "factory-hours", "part-time-economic")
+    payrolls = by_id((losses or job_losses.build(built))["charts"], "payrolls")
+    # Three early signs, moved from the Leading page (redesign stage 6)
+    # Temporary help jobs, % change vs. a year ago
+    temp_help = line_chart(
+        "temp-help", "Temporary help jobs vs. a year ago",
+        "Firms usually cut temporary staff before permanent staff.",
+        "Source: BLS Current Employment Statistics via FRED (TEMPHELPS). Percent change in temporary help services "
+        "employment vs. 12 months earlier, seasonally adjusted, monthly.",
+        leading.page_series(fred("TEMPHELPS"), "TEMPHELPS"), "% change vs. a year ago", "% change vs. a year ago",
+        "%{y:+.1f}%", "temp_help_pct_change_vs_year_ago", zero_line=True)
+    # Average weekly hours, manufacturing
+    factory_hours = line_chart(
+        "factory-hours", "Average weekly hours, manufacturing",
+        "Employers usually cut hours before they cut jobs.",
+        "Source: BLS Current Employment Statistics via FRED (AWHMAN). Average weekly hours of production and "
+        "nonsupervisory employees, manufacturing, seasonally adjusted, monthly.",
+        fred("AWHMAN"), "Weekly hours", "Hours", "%{y:.1f} hours", "avg_weekly_hours_manufacturing")
+    # Involuntary part-time work, % change vs. a year ago (review WP6)
+    part_time = line_chart(
+        "part-time-economic", "Involuntary part-time work vs. a year ago",
+        "Employers cut hours before they cut jobs.",
+        "Source: BLS Current Population Survey via FRED (LNS12032194). Percent change in the number working part "
+        "time for economic reasons vs. 12 months earlier; seasonally adjusted, monthly.",
+        leading.page_series(fred("LNS12032194"), "LNS12032194"), "% change vs. a year ago", "% change vs. a year ago",
+        "%{y:+.1f}%", "part_time_economic_pct_change_vs_year_ago", zero_line=True)
+    early = [temp_help, factory_hours, part_time]
     return {"intro": INTRO, "status": status_card(built), "industries": industry_table(),
             "charts": [flows, *payrolls, participation, *early],
             "sections": [{"charts": [flows, *payrolls]}, {"industries": True, "charts": [participation, *early]}]}

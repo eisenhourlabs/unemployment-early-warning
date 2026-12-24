@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{#- A page that is a heading, a short intro and a grid of chart cards (Job Losses, Duration, ...). -#}
+{#- A page that is a heading, a short intro and a grid of chart cards (Losses, Duration). -#}
 {% from "_macros.html" import chart_card, number_tiles, changes_card %}
 
 {% block content %}
@@ -37,9 +37,6 @@
   {%- endif %}
   <p class="chart-footer">{{ watch.footer }}</p>
 </section>
-{%- endif %}
-{%- if summary %}
-{% with indicators = summary %}{% include "parts/leading_table.html" %}{% endwith %}
 {%- endif %}
 <div class="grid">
   {%- for c in charts %}

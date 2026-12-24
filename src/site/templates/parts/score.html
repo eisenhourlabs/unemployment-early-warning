@@ -1,17 +1,6 @@
-{% extends "base.html" %}
-{#- Outlook page (Phase 3): the early-warning score, triggers, forecasts, track record and methodology. -#}
-{% from "_macros.html" import chart_card, number_tiles %}
-
-{% block content %}
-<div class="page-intro">
-  <h1>Outlook: the early-warning score and forecast ranges</h1>
-  <p>What the model says about the next 3 to 12 months, how it got there, and how it has done in testing. Model output,
-    not official statistics or an official forecast.</p>
-</div>
-
+{#- The early-warning score in full, on the Methods page (moved from Outlook in redesign stage 6). Values: outlook.build -#}
 {%- if not available %}
-<section class="card outlook-head"><p class="model-note" role="status">⚠ {{ note }}</p></section>
-<div class="grid">{{ chart_card(grid_charts[0]) }}</div>
+<section class="card outlook-head" id="score"><p class="model-note" role="status">⚠ {{ note }}</p></section>
 {%- else %}
 <section class="card outlook-head score-panel" id="score" aria-labelledby="head-title">
   <div class="score-head">
@@ -96,40 +85,27 @@
 </section>
 {%- endif %}
 
-<div class="outlook-cards">
-  <section class="card" id="horizons" aria-labelledby="hz-title">
-    <h2 id="hz-title">Other horizons</h2>
-    <p class="why">The same model for windows of 3, 6 and 12 months, beside how often an event has started within such a
-      window since 2000. A longer window always has at least the chance of a shorter one.</p>
-    <div class="table-scroll">
-    <table class="model-table compact">
-      <thead><tr><th>Window</th><th class="num">Chance</th><th class="num">Long-run average</th><th></th></tr></thead>
-      <tbody>
-        {%- for h in horizons %}
-        <tr><td>{{ h.label }}</td><td class="num" title="{{ h.tooltip }}">{{ h.value }}</td><td class="num">{{ h.base }}</td>
-          <td class="muted small">{{ h.comment }}</td></tr>
-        {%- endfor %}
-      </tbody>
-    </table>
-    </div>
-  </section>
+<section class="card outlook-section" id="horizons" aria-labelledby="hz-title">
+  <h2 id="hz-title">Other horizons</h2>
+  <p class="why">The same model for windows of 3, 6 and 12 months, beside how often an event has started within such a
+    window since 2000. A longer window always has at least the chance of a shorter one.</p>
+  <div class="table-scroll">
+  <table class="model-table compact">
+    <thead><tr><th>Window</th><th class="num">Chance</th><th class="num">Long-run average</th><th></th></tr></thead>
+    <tbody>
+      {%- for h in horizons %}
+      <tr><td>{{ h.label }}</td><td class="num" title="{{ h.tooltip }}">{{ h.value }}</td><td class="num">{{ h.base }}</td>
+        <td class="muted small">{{ h.comment }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
 
-{% include "parts/triggers.html" %}
+{% include "parts/timecontrol.html" %}
+<div class="grid time-below">
+  {{ chart_card(history) }}
 </div>
-
-{% include "parts/warning_levels.html" %}
-
-{{ number_tiles(tiles) }}
-
-<div class="grid">
-  {%- for c in grid_charts %}
-  {{ chart_card(c) }}
-  {%- endfor %}
-</div>
-
-{% include "parts/trigger_detail.html" %}
-
-{% include "parts/forecasts.html" %}
 
 <section class="card outlook-section" id="track" aria-labelledby="tk-title">
   <h2 id="tk-title">Track record</h2>
@@ -185,7 +161,7 @@
     months ahead. The {{ backtest.score.months }} tested months are those from 2000 on with no event under way, outside
     the 2020 window, and old enough for the outcome to be known.</p>
   <div class="table-scroll">
-  <table class="model-table">
+  <table class="model-table" id="forecast-accuracy">
     <thead><tr><th>Forecast, 2000–2026 excluding 2020</th><th class="num">Error vs. no change</th><th class="num">Inside 50% range</th>
       <th class="num">Inside 80% range</th><th class="num">80%, before an event</th>
       <th class="num">80%, during an event</th></tr></thead>
@@ -205,6 +181,8 @@
 
 <section class="card outlook-section method" id="methodology" aria-labelledby="me-title">
   <h2 id="me-title">Methodology</h2>
+  <p class="why">What the forecast ranges can and can't do is beside them, on
+    <a href="recession.html#ranges">Recession &amp; Fed</a>.</p>
   <details>
     <summary>What counts as an event</summary>
     <p>An event starts in the first month that either of two things happens, measured on today's data:</p>
@@ -282,9 +260,6 @@
       50% and above, with the number only in the tooltip.</p>
   </details>
   <details>
-    <summary>What the forecast ranges can and can't do</summary>
-{% include "parts/ranges_limits.html" %}  </details>
-  <details>
     <summary>2020</summary>
     <p>The pandemic was not foreseeable from these inputs. The score was 51% in December 2019 (a claims bump), 5% in
       February 2020 and 97% at the end of March. 2020 is left out of every fit, and every forecast range failed that year:
@@ -332,4 +307,3 @@
   {%- endif %}
 </section>
 {%- endif %}
-{% endblock %}

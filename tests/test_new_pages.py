@@ -8,7 +8,8 @@ What these tests check:
   3. A measure can be on several charts, and a chart gets its measures in its own drawing order.
   4. Licences: nothing that may not be shared is offered; the New York Fed files carry their credit; later series come
      after the earlier columns of the side-by-side files.
-  5. AI & Work: the caution is there, and no text says AI caused job losses.
+  5. Old addresses: each row of config/moved_pages.csv leads to a page in the menu, and every series has a page name.
+  6. AI & Work: the caution is there, and no text says AI caused job losses.
 """
 
 import re
@@ -22,6 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "site"))
 import ai_work  # noqa: E402
+import build_site  # noqa: E402
 import downloads  # noqa: E402
 import economy  # noqa: E402
 import hiring  # noqa: E402
@@ -94,6 +96,22 @@ class TestLicences(unittest.TestCase):
         shown = {e["id"] for e in downloads.fred_entries()}
         self.assertEqual(len(downloads.ADDED_LATER), len(set(downloads.ADDED_LATER)))
         self.assertEqual(set(downloads.ADDED_LATER) - shown, set())
+
+
+class TestAddresses(unittest.TestCase):
+    def test_old_addresses_lead_to_menu_pages(self):
+        menu = {href for _, _, _, href in build_site.NAV}
+        moved = build_site.moved_pages()
+        self.assertEqual(set(moved.old_page), set(build_site.MOVED))
+        self.assertFalse(set(moved.old_page) & menu)
+        self.assertEqual(set(moved.new.str.split("#").str[0]) - menu, set())
+        self.assertFalse(moved.duplicated(["old_page", "section"]).any())
+        for _, rows in moved.groupby("old_page"):
+            self.assertIn("", set(rows.section))                                     # the page itself
+        self.assertTrue(moved[moved.section != ""].new.str.contains("#").all())      # the # part is not lost as a comment
+
+    def test_every_series_has_a_page_name(self):
+        self.assertEqual({r["dashboard_page"] for r in downloads.catalog().values()} - set(downloads.PAGE_LABELS), set())
 
 
 class TestAiPage(unittest.TestCase):
