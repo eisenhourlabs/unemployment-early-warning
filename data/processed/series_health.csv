@@ -1,14 +1,14 @@
 series_id,source,tier,frequency,first_date,last_date,age_days,max_age_days,gaps,gap_examples,latest_change_z,areas_latest,last_fetch,flags,status,on_site
 UNRATE,FRED,1,monthly,1948-01-01,2026-11-01,53,70,0,,-0.67,,ok,,OK,yes
 U6RATE,FRED,1,monthly,1994-01-01,2026-11-01,53,70,0,,-2.7,,ok,,OK,yes
-ICSA,FRED,1,weekly,1967-01-07,2026-12-12,12,14,0,,-1.57,,ok,,OK,yes
-ICNSA,FRED,1,weekly,1990-01-06,2026-12-12,12,14,0,,-3.56,,ok,,OK,yes
-IC4WSA,FRED,1,weekly,1967-01-28,2026-12-12,12,14,0,,-1.57,,ok,,OK,yes
-CCSA,FRED,1,weekly,1967-01-07,2026-12-05,19,21,0,,1.27,,ok,,OK,yes
-CCNSA,FRED,1,weekly,1990-01-06,2026-12-05,19,21,0,,-1.75,,ok,,OK,yes
-IURSA,FRED,1,weekly,1990-01-06,2026-12-05,19,21,0,,0.0,,ok,,OK,yes
-CC4WSA,FRED,1,weekly,1967-01-28,2026-12-05,19,21,0,,-4.2,,ok,,OK,yes
-IURNSA,FRED,1,weekly,1990-01-06,2026-12-05,19,21,0,,0.0,,ok,,OK,yes
+ICSA,FRED,1,weekly,1967-01-07,2026-12-19,5,14,0,,0.0,,ok,,OK,yes
+ICNSA,FRED,1,weekly,1990-01-06,2026-12-19,5,14,0,,0.77,,ok,,OK,yes
+IC4WSA,FRED,1,weekly,1967-01-28,2026-12-19,5,14,0,,-0.75,,ok,,OK,yes
+CCSA,FRED,1,weekly,1967-01-07,2026-12-12,12,21,0,,-0.67,,ok,,OK,yes
+CCNSA,FRED,1,weekly,1990-01-06,2026-12-12,12,21,0,,1.88,,ok,,OK,yes
+IURSA,FRED,1,weekly,1990-01-06,2026-12-12,12,21,0,,0.0,,ok,,OK,yes
+CC4WSA,FRED,1,weekly,1967-01-28,2026-12-12,12,21,0,,-1.27,,ok,,OK,yes
+IURNSA,FRED,1,weekly,1990-01-06,2026-12-12,12,21,0,,0.0,,ok,,OK,yes
 PAYEMS,FRED,1,monthly,1948-01-01,2026-11-01,53,70,0,,-0.64,,ok,,OK,yes
 UEMPLT5,FRED,1,monthly,1948-01-01,2026-11-01,53,70,0,,-1.47,,ok,,OK,yes
 UNEMPLOY,FRED,1,monthly,1948-01-01,2026-11-01,53,70,0,,-1.43,,ok,,OK,yes
@@ -184,54 +184,54 @@ WAUR,FRED,4,monthly,1990-01-01,2026-11-01,53,85,0,,-1.6,,ok,,OK,yes
 WVUR,FRED,4,monthly,1990-01-01,2026-11-01,53,85,0,,-0.67,,ok,,OK,yes
 WIUR,FRED,4,monthly,1990-01-01,2026-11-01,53,85,0,,0.0,,ok,,OK,yes
 WYUR,FRED,4,monthly,1990-01-01,2026-11-01,53,85,0,,1.6,,ok,,OK,yes
-DRCCLACBS,FRED,5,quarterly,1991-01-01,2026-07-01,176,255,0,,,,ok,,OK,no
-PSAVERT,FRED,5,monthly,1959-01-01,2026-11-01,53,105,0,,0.0,,ok,,OK,no
-DSPIC96,FRED,5,monthly,1959-01-01,2026-11-01,53,105,0,,0.81,,ok,,OK,no
-DRTSCLCC,FRED,5,quarterly,1996-01-01,2026-10-01,84,130,0,,,,ok,,OK,no
+DRCCLACBS,FRED,5,quarterly,1991-01-01,2026-07-01,176,255,0,,,,ok,,OK,yes
+PSAVERT,FRED,5,monthly,1959-01-01,2026-11-01,53,105,0,,0.0,,ok,,OK,yes
+DSPIC96,FRED,5,monthly,1959-01-01,2026-11-01,53,105,0,,0.81,,ok,,OK,yes
+DRTSCLCC,FRED,5,quarterly,1996-01-01,2026-10-01,84,130,0,,,,ok,,OK,yes
 UNRATEMD,FRED,4,monthly,,,,70,,,,,ok,not checked: FOMC median projection: a few year-end values (reference marker only),SKIP,yes
 LNS13026638,FRED,1,monthly,1994-01-01,2026-11-01,53,70,0,,-0.51,,ok,,OK,yes
 LNS13023653,FRED,1,monthly,1967-01-01,2026-11-01,53,70,0,,-0.19,,ok,,OK,yes
 LNS12032194,FRED,2,monthly,1955-05-01,2026-11-01,53,70,0,,-1.53,,ok,,OK,yes
 DRTSCILM,FRED,2,quarterly,1990-04-01,2026-10-01,84,130,0,,,,ok,,OK,yes
-RECPROUSM156N,FRED,4,monthly,1967-06-01,2026-10-01,84,110,0,,6.88,,ok,outlier: latest change z = +6.9,WARN,no
-DFEDTARU,FRED,4,daily,2008-12-16,2026-12-23,1,10,0,,0.0,,ok,,OK,no
-DFEDTARL,FRED,4,daily,2008-12-16,2026-12-23,1,10,0,,0.0,,ok,,OK,no
-DGS2,FRED,4,daily,1990-01-02,2026-12-22,2,10,0,,-0.22,,ok,,OK,no
-DGS10,FRED,4,daily,1990-01-02,2026-12-22,2,10,0,,0.0,,ok,,OK,no
-FEDTARMD,FRED,4,monthly,,,,70,,,,,ok,not checked: As UNRATEMD: a few year-end projections; not a monthly series,SKIP,no
+RECPROUSM156N,FRED,4,monthly,1967-06-01,2026-10-01,84,110,0,,6.88,,ok,outlier: latest change z = +6.9,WARN,yes
+DFEDTARU,FRED,4,daily,2008-12-16,2026-12-24,0,10,0,,0.0,,ok,,OK,yes
+DFEDTARL,FRED,4,daily,2008-12-16,2026-12-24,0,10,0,,0.0,,ok,,OK,yes
+DGS2,FRED,4,daily,1990-01-02,2026-12-22,2,10,0,,-0.22,,ok,,OK,yes
+DGS10,FRED,4,daily,1990-01-02,2026-12-22,2,10,0,,0.0,,ok,,OK,yes
+FEDTARMD,FRED,4,monthly,,,,70,,,,,ok,not checked: As UNRATEMD: a few year-end projections; not a monthly series,SKIP,yes
 UEMPMEAN,FRED,4,monthly,1948-01-01,2026-11-01,53,70,0,,0.11,,ok,,OK,no
-LNS11300060,FRED,4,monthly,1948-01-01,2026-11-01,53,70,0,,-1.35,,ok,,OK,no
-MANEMP,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,1.52,,ok,,OK,no
-USCONS,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,0.15,,ok,,OK,no
-USTRADE,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-0.62,,ok,,OK,no
-USLAH,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-1.57,,ok,,OK,no
-CES6562000001,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-1.49,,ok,,OK,no
-USGOVT,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-0.79,,ok,,OK,no
-USPBS,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,1.22,,ok,,OK,no
-USINFO,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,1.01,,ok,,OK,no
-LNS14027662,FRED,4,monthly,1992-01-01,2026-11-01,53,70,0,,-1.35,,ok,,OK,no
-LNS14000036,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,0.34,,ok,,OK,no
-CES6054150001,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,0.55,,ok,,OK,no
-JTS540099HIR,FRED,4,monthly,2000-12-01,2026-10-01,84,100,0,,0.0,,ok,,OK,no
-GDPC1,FRED,4,quarterly,1947-01-01,2026-07-01,176,225,0,,,,ok,,OK,no
-GDPNOW,FRED,4,quarterly,2011-07-01,2026-10-01,84,150,0,,,,ok,,OK,no
-CPIAUCSL,FRED,4,monthly,1959-01-01,2026-11-01,53,85,0,,-2.34,,ok,,OK,no
-PCEPILFE,FRED,4,monthly,1959-01-01,2026-11-01,53,105,0,,0.06,,ok,,OK,no
+LNS11300060,FRED,4,monthly,1948-01-01,2026-11-01,53,70,0,,-1.35,,ok,,OK,yes
+MANEMP,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,1.52,,ok,,OK,yes
+USCONS,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,0.15,,ok,,OK,yes
+USTRADE,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-0.62,,ok,,OK,yes
+USLAH,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-1.57,,ok,,OK,yes
+CES6562000001,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-1.49,,ok,,OK,yes
+USGOVT,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,-0.79,,ok,,OK,yes
+USPBS,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,1.22,,ok,,OK,yes
+USINFO,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,1.01,,ok,,OK,yes
+LNS14027662,FRED,4,monthly,1992-01-01,2026-11-01,53,70,0,,-1.35,,ok,,OK,yes
+LNS14000036,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,0.34,,ok,,OK,yes
+CES6054150001,FRED,4,monthly,1990-01-01,2026-11-01,53,70,0,,0.55,,ok,,OK,yes
+JTS540099HIR,FRED,4,monthly,2000-12-01,2026-10-01,84,100,0,,0.0,,ok,,OK,yes
+GDPC1,FRED,4,quarterly,1947-01-01,2026-07-01,176,225,0,,,,ok,,OK,yes
+GDPNOW,FRED,4,quarterly,2011-07-01,2026-10-01,84,150,0,,,,ok,,OK,yes
+CPIAUCSL,FRED,4,monthly,1959-01-01,2026-11-01,53,85,0,,-2.34,,ok,,OK,yes
+PCEPILFE,FRED,4,monthly,1959-01-01,2026-11-01,53,105,0,,0.06,,ok,,OK,yes
 RSAFS,FRED,4,monthly,1992-01-01,2026-11-01,53,85,0,,-0.38,,ok,,OK,no
-NYFED_RECPROB,Other,4,monthly,1959-01-01,2026-11-01,53,80,0,,1.93,,n/a,,OK,no
-FED_EBP,Other,4,monthly,1973-01-01,2026-11-01,53,80,0,,1.9,,n/a,,OK,no
-FED_EBP:recession_prob_pct,Other,4,monthly,1973-01-01,2026-11-01,53,80,0,,1.81,,n/a,,OK,no
-CENSUS_AI_USE,Other,4,biweekly,2025-11-30,2026-12-13,11,35,0,,-0.51,,n/a,,OK,no
-NYFED_HHDC:card_pct,Other,5,quarterly,2003-01-01,2026-07-01,176,235,0,,,,n/a,,OK,no
-NYFED_HHDC:auto_pct,Other,5,quarterly,2003-01-01,2026-07-01,176,235,0,,,,n/a,,OK,no
+NYFED_RECPROB,Other,4,monthly,1959-01-01,2026-11-01,53,80,0,,1.93,,n/a,,OK,yes
+FED_EBP,Other,4,monthly,1973-01-01,2026-11-01,53,80,0,,1.9,,n/a,,OK,yes
+FED_EBP:recession_prob_pct,Other,4,monthly,1973-01-01,2026-11-01,53,80,0,,1.81,,n/a,,OK,yes
+CENSUS_AI_USE,Other,4,biweekly,2025-11-30,2026-12-13,11,35,0,,-0.51,,n/a,,OK,yes
+NYFED_HHDC:card_pct,Other,5,quarterly,2003-01-01,2026-07-01,176,235,0,,,,n/a,,OK,yes
+NYFED_HHDC:auto_pct,Other,5,quarterly,2003-01-01,2026-07-01,176,235,0,,,,n/a,,OK,yes
 DOL:national_weekly_eta539.csv:ic_nsa,DOL,1,weekly,1971-01-02,2026-11-14,40,42,0,,-0.61,,FAILED,last fetch FAILED,WARN,yes
 DOL:national_weekly_eta539.csv:ic_sa,DOL,1,weekly,1971-01-02,2026-11-14,40,42,0,,0.0,,FAILED,last fetch FAILED,WARN,yes
 DOL:national_weekly_eta539.csv:cc_nsa,DOL,1,weekly,1971-01-02,2026-11-14,40,42,0,,-0.04,,FAILED,last fetch FAILED,WARN,yes
 DOL:national_weekly_eta539.csv:cc_sa,DOL,1,weekly,1971-01-02,2026-11-14,40,42,0,,-4.38,,FAILED,last fetch FAILED,WARN,yes
-DOL:national_weekly.csv:ic_sa,DOL,1,weekly,1971-01-02,2026-12-12,12,14,0,,-1.57,,ok,,OK,yes
-DOL:national_weekly.csv:cc_sa,DOL,1,weekly,1971-01-02,2026-12-05,19,21,0,,1.27,,ok,,OK,yes
-DOL:claims_rates_weekly.csv:ic_rate_sa,DOL,1,weekly,1971-01-02,2026-12-12,12,14,0,,-1.55,,n/a,,OK,yes
-DOL:claims_rates_weekly.csv:cc_rate_sa,DOL,1,weekly,1971-01-02,2026-12-05,19,21,0,,1.26,,n/a,,OK,yes
+DOL:national_weekly.csv:ic_sa,DOL,1,weekly,1971-01-02,2026-12-19,5,14,0,,0.0,,ok,,OK,yes
+DOL:national_weekly.csv:cc_sa,DOL,1,weekly,1971-01-02,2026-12-12,12,21,0,,-0.67,,ok,,OK,yes
+DOL:claims_rates_weekly.csv:ic_rate_sa,DOL,1,weekly,1971-01-02,2026-12-19,5,14,0,,0.01,,n/a,,OK,yes
+DOL:claims_rates_weekly.csv:cc_rate_sa,DOL,1,weekly,1971-01-02,2026-12-12,12,21,0,,-0.67,,n/a,,OK,yes
 DOL:ar539.csv:ic_state_ui,DOL,4,weekly,1995-01-07,2026-12-05,19,14,0,,,53/53 (2026-12-05),FAILED,stale: 19 days old (limit 14); last fetch FAILED,WARN,yes
 DOL:ar5159.csv:fp_state_ui_total,DOL,2,monthly,1995-01-31,2026-10-31,54,75,0,,,45/53 (2026-11-30),FAILED,last fetch FAILED,WARN,yes
 DOL:ar218.csv:actual_avg_weeks,DOL,2,quarterly,1995-03-31,2026-09-30,85,200,0,,,53/53 (2026-09-30),FAILED,last fetch FAILED,WARN,yes
