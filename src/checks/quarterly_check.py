@@ -92,7 +92,15 @@ def one_measure(m):
             return None
         full = finished(q) == finished(b) == "complete"
         if m["basis"] == "end":
-            if freq == "M" and finished(b) == "gap" and max(inside[b]) % 3:
+            if finished(q) == "partial" and b == back(q, 4):       # the same month or date a year earlier
+                if freq == "M":
+                    old = [v[1] for p, v in inside[b].items() if p == max(inside[q])]
+                else:
+                    limit = max(inside[q])
+                    old = [v[1] for p, v in sorted(inside[b].items()) if p <= limit]
+                if not old:
+                    return None
+            elif freq == "M" and finished(b) == "gap" and max(inside[b]) % 3:
                 return None
         elif not full:
             if freq == "M":
@@ -127,7 +135,7 @@ def main(path):
     for r in rows(path):
         file[r["measure_id"]][r["quarter"]] = r
     checked, wrong, skipped, largest = 0, [], 0, 0.0
-    settings = rows(ROOT / "config" / "quarterly_measures.csv")
+    settings = [m for m in rows(ROOT / "config" / "quarterly_measures.csv") if m["in_file"] == "yes"]
     if set(file) != {m["measure_id"] for m in settings}:
         wrong.append("the measures in the file and in the settings differ")
     for m in settings:

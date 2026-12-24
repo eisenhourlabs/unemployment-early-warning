@@ -89,14 +89,14 @@ h3 { font-size: 0.85rem; margin: 0; color: var(--text-2); font-weight: 600; }
 }
 .badge:hover .badge-detail, .badge:focus .badge-detail { display: block; }
 
-.timecontrol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.timecontrol, .showcontrol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .tc-label { color: var(--text-2); font-size: 0.9rem; margin-right: 2px; }
 .tc-sep { width: 1px; height: 20px; background: var(--border); margin-inline: 4px; }
-.timecontrol > button, .tc-custom button, .btn {
+.timecontrol > button, .showcontrol > button, .tc-custom button, .btn {
   font: inherit; font-size: 0.85rem; border: 1px solid var(--border); background: var(--surface);
   color: var(--text); border-radius: 6px; padding: 4px 10px; cursor: pointer; min-height: 32px;
 }
-.timecontrol > button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.timecontrol > button[aria-pressed="true"], .showcontrol > button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .tc-custom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; margin-top: 4px; font-size: 0.85rem; }
 .tc-custom[hidden] { display: none; }
 .tc-custom input { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px;
@@ -354,3 +354,35 @@ svg.tile-spark polyline { vector-effect: non-scaling-stroke; }
 .sum-more summary { cursor: pointer; font-weight: 600; }
 .sum-more .why { max-width: 85ch; margin-top: 8px; }
 .number-tiles { margin-bottom: 4px; }
+
+/* ---- FP&A tools (redesign stage 5): Level / QoQ / YoY control, quarterly table, compare tool ---- */
+.showcontrol { margin-top: 6px; }
+.showcontrol[hidden], [data-level-only][hidden], .show-note[hidden] { display: none; }
+.show-help { color: var(--text-2); font-size: 0.85rem; }
+.show-note { margin: 0 0 6px; color: var(--text-2); font-size: 0.85rem; }
+.fpa-section { margin-bottom: 14px; }
+.fpa-section .why { max-width: 95ch; }
+.quarter-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.quarter-table th, .quarter-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.quarter-table .num { text-align: right; white-space: nowrap; }
+.quarter-table thead th { color: var(--text-2); font-size: 0.82rem; }
+.quarter-table .group th { padding-top: 14px; color: var(--text-2); }
+.quarter-table .name { min-width: 190px; }
+.quarter-table thead .sofar { white-space: normal; max-width: 120px; }
+.quarter-table .sofar { background: var(--bg); }
+.quarter-table .sofar.first { border-left: 1px dashed var(--muted); }
+.quarter-table small { display: block; color: var(--text-2); }
+.compare-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.compare-buttons .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-compare-table][hidden] { display: none; }
+@media (max-width: 759px) {
+  .quarter-table thead { display: none; }
+  .quarter-table, .quarter-table tbody { display: block; }
+  .quarter-table tr { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .quarter-table th, .quarter-table td { border: 0; padding: 3px 6px; }
+  .quarter-table .num { text-align: left; white-space: normal; }
+  .quarter-table .name, .quarter-table .group th, .quarter-table td[colspan] { grid-column: 1 / -1; font-weight: 600; }
+  .quarter-table td[colspan] { font-weight: 400; }
+  .quarter-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.72rem; color: var(--text-2); }
+  .quarter-table .sofar.first { border-left: 0; grid-column-start: 1; }
+}

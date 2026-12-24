@@ -3,6 +3,7 @@
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import pandas as pd
@@ -68,6 +69,15 @@ class Rules(unittest.TestCase):
         self.assertEqual((r.qoq_change, r.status), (90, "partial"))
         self.assertEqual(row(qy.quarterly(s, "D", "end", "diff"), "2025Q2").qoq_change, 10)
 
+    def test_quarter_end_measure_to_date_uses_the_same_date_a_year_earlier(self):
+        days = pd.date_range("2025-01-01", "2026-02-10", freq="D")
+        s = pd.Series(range(len(days)), index=days, dtype=float)
+        r = row(qy.quarterly(s, "D", "end", "diff"), "2026Q1")
+        self.assertEqual((r.yoy_change, r.yoy_compares), (365, "latest with same date a year earlier"))
+        r = row(qy.quarterly(months("2025-01-01", range(1, 15)), "M", "end", "diff"), "2026Q1")
+        self.assertEqual((r.yoy_change, r.yoy_compares), (12, "Feb with Feb"))
+        self.assertEqual((r.qoq_change, r.qoq_compares), (2, "latest with quarter end"))
+
     def test_not_seasonally_adjusted_has_no_qoq(self):
         r = row(qy.quarterly(months("2025-01-01", range(1, 16)), "M", "average", "pct", "not seasonally adjusted"), "2026Q1")
         self.assertTrue(pd.isna(r.qoq_change) and not pd.isna(r.yoy_change))
@@ -89,7 +99,10 @@ class File(unittest.TestCase):
 
     def test_licences_columns_and_unique_rows(self):
         cat = pd.read_csv(ROOT / "config" / "series_catalog.csv", dtype=str).set_index("series_id")
-        for sid in set(qy.measures().series_id) - {"labor_flows_monthly"}:
+        ms = qy.measures()
+        self.assertEqual(set(self.d.measure_id), set(ms[ms.in_file == "yes"].measure_id))
+        self.assertNotIn("UMCSENT", set(self.d.measure_id))
+        for sid in set(ms[ms.in_file == "yes"].series_id) - {"labor_flows_monthly"}:
             self.assertIn(cat.loc[sid].license, ("public", "attribution-required"), sid)
             if cat.loc[sid].license == "attribution-required":
                 self.assertTrue((qy.measures().set_index("series_id").loc[[sid]].credit != "").all(), sid)
@@ -118,6 +131,68 @@ class File(unittest.TestCase):
                 qy.write_files(Path(tmp) / n, small)
             for f in ("quarterly.csv", "quarterly.xlsx"):
                 self.assertEqual((Path(tmp) / "a" / f).read_bytes(), (Path(tmp) / "b" / f).read_bytes())
+
+
+class Labels(unittest.TestCase):
+    """Shutdown estimates, a refused DOL file and missing months stay visible in the file and the table."""
+
+    def table(self, estimates=None, delay=0, note=None):
+        import common
+        with mock.patch.object(common, "_EST", estimates if estimates is not None else common.estimates()), \
+                mock.patch.object(common.fallback, "preview_delay", lambda: delay), \
+                mock.patch.object(qy, "dol_note", lambda source, what: note):
+            return qy.build_table()
+
+    def test_estimated_weeks_are_counted_and_said(self):
+        weeks = sorted(pd.read_csv(ROOT / "data" / "processed" / "ICSA.csv", parse_dates=["date"]).date)[-2:]
+        est = pd.DataFrame([{"measure": "ic", "week_ended": w, "estimate_sa": 200000.0, "estimate_nsa": 210000.0,
+                             "areas_reported": 50} for w in weeks])
+        d = self.table(est, delay=2)
+        mine = d[d.measure_id == "ICSA"]
+        self.assertEqual(mine.estimated_periods.sum(), 2)
+        self.assertEqual(d[d.measure_id == "IC_RATE"].estimated_periods.sum(), 2)
+        page = qy.page_table(d)
+        self.assertTrue(any("estimated from state filings" in n for n in page["notes"]))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(qy, "FIRST", Path(tmp) / "f.csv"):
+            qy.record_first(d)
+            first = pd.read_csv(Path(tmp) / "f.csv")
+            newest = mine[mine.estimated_periods > 0].quarter.max()
+            self.assertNotIn(newest, set(first[first.measure_id == "ICSA"].quarter))
+
+    def test_a_refused_file_is_noted_on_its_newest_quarter(self):
+        d = self.table(note="Exhaustion rate: last updated Dec 16, 2026.")
+        for mid in ("EXHAUSTION", "WEEKS_PAID", "WEEKS_ENTITLED"):
+            self.assertIn("last updated", d[d.measure_id == mid].note.iloc[-1])
+        self.assertFalse(d[d.measure_id == "UNRATE"].note.str.contains("last updated").any())
+
+    def test_table_marks_narrowed_comparisons(self):
+        d = self.table()
+        rows = {r["id"]: r for g in qy.page_table(d)["groups"] for r in g["rows"]}
+        self.assertEqual(len(rows), 12)
+        for r in rows.values():
+            for c in r["cells"][3:] + (r["sofar"] or [])[1:]:
+                self.assertEqual(c["text"].endswith("*"), bool(c["small"]), r["id"])
+
+
+class Compare(unittest.TestCase):
+    def test_low_rule(self):
+        import compare
+        ix = pd.date_range("1999-01-01", "2024-12-01", freq="MS")
+        ur, rec = pd.Series(5.0, index=ix), pd.Series(0, index=ix)
+        for a, b in (("1999-01", "1999-02"), ("2001-04", "2001-11"), ("2008-01", "2009-06"), ("2020-03", "2020-04")):
+            rec[a:b] = 1
+        ur["2000-05":"2000-09"] = 4.0
+        ur["2023-01":"2023-03"] = 3.0
+        eps = compare.episodes(ur, rec)
+        self.assertEqual(str(eps["2001"]["low"])[:7], "2000-09")         # tie of Jul, Aug, Sep: the latest
+        self.assertEqual(str(eps["2001"]["recession"])[:7], "2001-04")
+        self.assertEqual(str(eps["Today"]["low"])[:7], "2023-03")
+        self.assertIsNone(eps["Today"]["recession"])
+
+    def test_unfinished_month_of_claims_is_left_out(self):
+        import compare
+        weeks = pd.date_range("2026-10-03", "2026-12-12", freq="W-SAT")
+        self.assertEqual(str(compare.by_month(pd.Series(1.0, index=weeks)).index[-1])[:7], "2026-11")
 
 
 if __name__ == "__main__":

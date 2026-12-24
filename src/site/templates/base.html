@@ -57,6 +57,15 @@
     </form>
   </div>
   {%- endif %}
+  {%- if show_control %}
+  <div class="showcontrol" role="group" aria-label="What the charts on this page show">
+    <span class="tc-label">Show:</span>
+    <button type="button" data-show="level" aria-pressed="true">Level</button>
+    <button type="button" data-show="qoq" aria-pressed="false">QoQ</button>
+    <button type="button" data-show="yoy" aria-pressed="false">YoY</button>
+    <span class="show-help">QoQ: change from the quarter before. YoY: change from the same quarter a year earlier.</span>
+  </div>
+  {%- endif %}
 </div>
 
 <main class="wrap">

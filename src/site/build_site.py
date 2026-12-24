@@ -42,11 +42,13 @@ import plotly
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import about
+import compare
 import downloads
 import duration
 import job_losses
 import leading
 import outlook
+import quarterly
 import states
 import summary
 from common import PROCESSED, ROOT, claims_weekly, fmt_date, fmt_month, fred, is_estimate, is_preliminary
@@ -182,7 +184,7 @@ def page_data(charts: list[dict], built: datetime, default_range: str = DEFAULT_
         "defaultRange": default_range,
         "recessionViews": RECESSION_VIEWS + list(views),
         "charts": [{k: c.get(k) for k in ("id", "title", "figure", "table", "fixed", "zero", "downloadable", "ahead",
-                                          "whatif_ahead")} for c in charts],
+                                          "whatif_ahead", "quarterly") if c.get(k) is not None or k != "quarterly"} for c in charts],
     }, separators=(",", ":"), allow_nan=False)
 
 
@@ -211,6 +213,10 @@ def main() -> None:
     du = duration.build(built)
     le = leading.build(built)
     st = states.build(built)
+    # Quarterly figures (redesign stage 5): the Level / QoQ / YoY view of the charts, the Data page table and the file
+    quarters = quarterly.build_table(charts_too=True)
+    for page in (ou, jl, du, le):
+        page["show_control"] = quarterly.add_to_charts(page["charts"], quarters) > 0
     pages = [
         ("summary.html", "index.html",
          {**frame, **su, "page": "summary", "title": "Summary", "next_releases": next_releases(calendar),
@@ -251,6 +257,11 @@ def main() -> None:
     # Every download file (CSV / XLSX) and the Data page's table
     dl = downloads.build(OUT)
     rows = dl["rows"]
+    offered = quarterly.offered(quarters)
+    quarterly.write_files(OUT / "data" / "quarterly", offered)
+    dl["quarterly"] = {**quarterly.page_table(offered), "n_measures": offered.measure_id.nunique()}
+    dl["compare"] = compare.build(OUT)
+    dl["n_files"] += 3
     pages.append(("data.html", "data.html",
                   {**frame, **dl, "page": "data", "title": "Data & Downloads", "has_charts": False,
                    "pages": sorted({r["page_label"] for r in rows}), "sources": sorted({r["source"] for r in rows}),

@@ -27,6 +27,7 @@ FIRST = ROOT / "data" / "quarterly" / "first_published.csv"
 COLUMNS = ["measure_id", "measure", "quarter", "quarter_start", "value", "unit", "basis", "status", "periods",
            "periods_present", "periods_expected", "qoq_change", "qoq_compares", "yoy_change", "yoy_compares",
            "change_unit", "data_through", "preliminary_periods", "estimated_periods", "first_published", "note"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 PERIOD_WORD = {"M": "months", "W": "weeks", "D": "days", "Q": "quarter"}
 
 
@@ -89,24 +90,26 @@ def expected(q: pd.Period, freq: str, weekday: int) -> int | None:
     return {"M": 3, "Q": 1, "D": None}[freq]
 
 
-def status_of(x: pd.Series, q: pd.Period, freq: str, last: pd.Timestamp, weekday: int) -> str:
+def status_of(x: dict, q: pd.Period, freq: str, last: pd.Timestamp, weekday: int) -> str:
     """complete / partial (its last figure is not out yet) / gap (over, but a figure is missing).
     x: the quarter's figures by position; last: the newest date of the whole series."""
     end = q.end_time.normalize()
     if freq == "D":
         over = last >= pd.offsets.BDay().rollback(end)
-        missing = len(x) == 0 or x.index.min() > 6              # the series starts part-way through the quarter
+        missing = not x or min(x) > 6                           # the series starts part-way through the quarter
     elif freq == "W":
         over = last > end - pd.Timedelta(days=7)
         missing = len(x) < expected(q, freq, weekday)
     else:
-        over = last.to_period("Q") > q or freq == "Q" or (last.to_period("M") == end.to_period("M"))
+        over = last.to_period("Q") > q or freq == "Q" or last.to_period("M") == end.to_period("M")
         missing = len(x) < expected(q, freq, weekday)
     return "partial" if not over else "gap" if missing else "complete"
 
 
-def summarise(x: pd.Series, basis: str) -> float:
-    return {"average": x.mean, "sum": x.sum, "end": lambda: x.iloc[-1], "published": lambda: x.iloc[-1]}[basis]()
+def summarise(values: list[float], basis: str) -> float:
+    if basis == "average":
+        return sum(values) / len(values)
+    return sum(values) if basis == "sum" else values[-1]
 
 
 def period_names(q: pd.Period, pos: list[int], freq: str) -> str:
@@ -114,39 +117,51 @@ def period_names(q: pd.Period, pos: list[int], freq: str) -> str:
     if not pos:
         return ""
     if freq == "M":
-        month = lambda p: (q.start_time + pd.DateOffset(months=p)).strftime("%b")
+        name = lambda p: MONTHS[(q.quarter - 1) * 3 + p]
         joined = pos[-1] - pos[0] == len(pos) - 1
-        return month(pos[0]) if len(pos) == 1 else (f"{month(pos[0])}-{month(pos[-1])}" if joined
-                                                     else " and ".join(month(p) for p in pos))
+        return name(pos[0]) if len(pos) == 1 else (f"{name(pos[0])}-{name(pos[-1])}" if joined
+                                                    else " and ".join(name(p) for p in pos))
     if freq == "W":
         return f"weeks {pos[0] + 1}-{pos[-1] + 1}" if len(pos) > 1 else f"week {pos[0] + 1}"
-    return f"days to {(q.start_time + pd.Timedelta(days=pos[-1])).strftime('%b')} {(q.start_time + pd.Timedelta(days=pos[-1])).day}"
+    day = q.start_time + pd.Timedelta(days=pos[-1])
+    return f"days to {MONTHS[day.month - 1]} {day.day}"
 
 
 def compare(now, then, q, b, basis, change, freq):
     """(change, what is compared) between quarter q and an earlier quarter b. now / then: (figures, status)."""
     (x, sx), (y, sy) = now, then
-    if not len(x) or not len(y):
-        return None, "no figure to compare with"
+    nothing = (None, "no figure to compare with")
+    if not x or not y:
+        return nothing
     if basis == "end":
-        # quarter-end measures: the latest value against the earlier quarter's last value
-        text = "quarter ends" if sx != "partial" else "latest with quarter end"
-        if freq == "M" and sy == "gap" and y.index[-1] != 2:
-            return None, "no figure to compare with"
+        text = "quarter ends"
+        if sx == "partial" and b == q - 4:
+            # quarter to date, YoY: the same month or date a year earlier (decision 2026-12-23, after real figures)
+            here = max(x)
+            y = {p: v for p, v in y.items() if (p == here if freq == "M" else p <= here)}
+            text = (f"{period_names(q, [here], freq)} with {period_names(b, [here], freq)}" if freq == "M"
+                    else "latest with same date a year earlier")
+            if not y:
+                return nothing
+        else:
+            if freq == "M" and sy == "gap" and max(y) != 2:
+                return nothing
+            if sx == "partial":
+                text = "latest with quarter end"
     elif sx == sy == "complete":
         text = "full quarters"
     else:
         if freq == "D":
             if sy == "gap" or sx == "gap":
-                return None, "no figure to compare with"
-            y = y[y.index <= x.index[-1]]
+                return nothing
+            y = {p: v for p, v in y.items() if p <= max(x)}
         else:
-            both = x.index.intersection(y.index)
-            x, y = x[both], y[both]
-        if not len(x) or not len(y):
+            both = [p for p in x if p in y]
+            x, y = {p: x[p] for p in both}, {p: y[p] for p in both}
+        if not x or not y:
             return None, "no months in common"
-        text = f"{period_names(q, list(x.index), freq)} with {period_names(b, list(y.index), freq)}"
-    new, old = summarise(x, basis), summarise(y, basis)
+        text = f"{period_names(q, list(x), freq)} with {period_names(b, list(y), freq)}"
+    new, old = summarise(list(x.values()), basis), summarise(list(y.values()), basis)
     if change == "pct":
         return ((new / old - 1) * 100 if old > 0 else None), text
     return new - old, text
@@ -157,39 +172,38 @@ def quarterly(s: pd.Series, freq: str, basis: str, change: str, qoq: str = "yes"
     """One row per quarter, from the series' first quarter to its latest, unrounded."""
     s = s.dropna().sort_index()
     q_of, last, weekday = s.index.to_period("Q"), s.index[-1], s.index[-1].weekday()
-    pos = pd.Series(positions(s.index, freq), index=s.index)
-    parts = {}
-    by_quarter = dict(list(s.groupby(q_of)))
-    for q in pd.period_range(q_of[0], q_of[-1], freq="Q"):
-        mine = by_quarter.get(q, s.iloc[:0])
-        x = pd.Series(mine.values, index=pos[mine.index].values, dtype=float)
-        parts[q] = (x, status_of(x, q, freq, last, weekday), mine.index)
+    figures, days = {}, {}                                     # quarter -> {position: figure}, and its dates
+    for q, p, v, d in zip(q_of, positions(s.index, freq), s.tolist(), s.index):
+        figures.setdefault(q, {})[int(p)] = v
+        days.setdefault(q, []).append(d)
+    parts = {q: (figures.get(q, {}), status_of(figures.get(q, {}), q, freq, last, weekday))
+             for q in pd.period_range(q_of[0], q_of[-1], freq="Q")}
+    label = sources.to_dict() if sources is not None else {}
     rows = []
-    for q, (x, status, days) in parts.items():
-        row = {"quarter": q, "value": summarise(x, basis) if len(x) else None, "status": status,
+    for q, (x, status) in parts.items():
+        dates = days.get(q, [])
+        row = {"quarter": q, "value": summarise(list(x.values()), basis) if x else None, "status": status,
                "periods": "", "periods_present": len(x), "periods_expected": expected(q, freq, weekday),
-               "data_through": days[-1] if len(x) else None}
-        if len(x):
-            row["periods"] = (f"Q{q.quarter} {q.year}" if freq == "Q" else
-                              f"{period_names(q, list(x.index), freq)} {'' if freq == 'M' else 'of '}"
-                              f"{q.year if freq == 'M' else f'Q{q.quarter} {q.year}'}")
+               "data_through": dates[-1] if dates else None}
+        if x:
+            row["periods"] = (f"Q{q.quarter} {q.year}" if freq == "Q" else f"{period_names(q, list(x), freq)} {q.year}"
+                              if freq == "M" else f"{period_names(q, list(x), freq)} of Q{q.quarter} {q.year}")
         for key, back in (("qoq", 1), ("yoy", 4)):
             if key == "qoq" and qoq != "yes":
                 row["qoq_change"], row["qoq_compares"] = None, f"not shown: {qoq}"
                 continue
             then = parts.get(q - back)
             row[f"{key}_change"], row[f"{key}_compares"] = (
-                compare((x, status), then[:2], q, q - back, basis, change, freq) if then
+                compare((x, status), then, q, q - back, basis, change, freq) if then
                 else (None, "no figure to compare with"))
-        flags = sources.reindex(days) if sources is not None else pd.Series(dtype=object)
-        row["estimated_periods"] = int(sum(is_estimate(v) for v in flags))
-        row["preliminary_periods"] = int(sum(is_preliminary(v) and not is_estimate(v) for v in flags))
-        missing = [p for p in range(3) if p not in x.index] if freq == "M" and status == "gap" else []
-        started = q == q_of[0]
-        row["note"] = ("The series starts in this quarter." if missing and started or status == "gap" and started else
+        flags = [label.get(d) for d in dates]
+        row["estimated_periods"] = sum(is_estimate(v) for v in flags)
+        row["preliminary_periods"] = sum(is_preliminary(v) and not is_estimate(v) for v in flags)
+        missing = [p for p in range(3) if p not in x] if freq == "M" and status == "gap" else []
+        row["note"] = ("The series starts in this quarter." if status == "gap" and q == q_of[0] else
                        "No figure for " + ", ".join(f"{period_names(q, [p], 'M')} {q.year}" for p in missing) + "."
                        if missing else "")
-        if freq == "M" and status == "partial" and len(x) and x.index[-1] + 1 > len(x):
+        if freq == "M" and status == "partial" and x and max(x) + 1 > len(x):
             row["note"] = "A month of this quarter was not published."
         rows.append(row)
     return pd.DataFrame(rows)
@@ -198,12 +212,15 @@ def quarterly(s: pd.Series, freq: str, basis: str, change: str, qoq: str = "yes"
 # ===========================================================================
 # All measures together
 # ===========================================================================
-def build_table() -> pd.DataFrame:
-    """Every measure and quarter, in the file's columns (values rounded to 4 decimals)."""
+def build_table(charts_too: bool = False) -> pd.DataFrame:
+    """Every measure and quarter, in the file's columns (values rounded to 4 decimals).
+    charts_too: also the measures that may be charted but not downloaded (in_file = no in the settings)."""
     claims, out = claims_weekly(), []
     first = pd.read_csv(FIRST, dtype={"quarter": str}) if FIRST.exists() else pd.DataFrame(
         columns=["measure_id", "quarter", "first_published", "data_through"])
     for m in measures().itertuples(index=False):
+        if m.in_file != "yes" and not charts_too:
+            continue
         t = quarterly(read_series(m, claims), m.frequency, m.basis, m.change, m.qoq, week_sources(m, claims))
         t["measure_id"], t["measure"], t["unit"], t["change_unit"] = m.measure_id, m.measure, m.unit, m.change_unit
         t["basis"] = {"average": f"average of {PERIOD_WORD[m.frequency]}", "sum": "sum of months", "end": "last value in the quarter",
@@ -222,6 +239,12 @@ def build_table() -> pd.DataFrame:
     return d[COLUMNS]
 
 
+def offered(d: pd.DataFrame) -> pd.DataFrame:
+    """Only the measures the file may hold (in_file = yes in the settings)."""
+    ms = measures()
+    return d[d.measure_id.isin(ms[ms.in_file == "yes"].measure_id)].reset_index(drop=True)
+
+
 def record_first(d: pd.DataFrame) -> pd.DataFrame:
     """Add the newest finished quarter of each measure to first_published.csv. Rows already there are never changed.
     A quarter with weeks estimated from state filings waits for the published figures."""
@@ -236,6 +259,109 @@ def record_first(d: pd.DataFrame) -> pd.DataFrame:
     FIRST.parent.mkdir(parents=True, exist_ok=True)
     all_rows.to_csv(FIRST, index=False, lineterminator="\n")
     return new
+
+
+# ===========================================================================
+# The table on the page, and the QoQ / YoY view of the charts
+# ===========================================================================
+MINUS = "\u2212"
+CHANGE_WORD = {"Percent": "%", "Percentage points": " pts", "Weeks": " wks", "Thousands a month": "k"}
+VALUE_FORM = {"Percent": "{}%", "Thousands a month": "{}k", "Billions of 2017 dollars, annual rate": "${}bn"}
+
+
+def number(v: float, decimals: int, sign: bool = False) -> str:
+    text = f"{abs(v):,.{decimals}f}"
+    nought = float(text.replace(",", "")) == 0
+    return text if nought else (MINUS if v < 0 else "+" if sign else "") + text
+
+
+def usual(text: str) -> bool:
+    return text in ("full quarters", "quarter ends", "latest with quarter end", "latest with same date a year earlier")
+
+
+def page_table(d: pd.DataFrame) -> dict:
+    """The short table on the page: the quarter under way ("so far"), the last finished calendar quarter with its
+    changes, and the two before it. Each cell says so when its quarter is not complete."""
+    ms = measures()
+    ms = ms[ms.page_order != ""].sort_values("page_order", key=lambda c: c.astype(int))
+    now = pd.Period(d[d.measure_id.isin(ms.measure_id)].quarter.max(), "Q")
+    head = [now - 3, now - 2, now - 1]
+    at = d.set_index(["measure_id", "quarter"])
+    groups, notes, marked, estimated = [], [], False, 0
+
+    def value(r, m):
+        if r is None or pd.isna(r.value):
+            return {"text": "not published yet", "small": ""}
+        dec = int(m.page_decimals)
+        small = ""
+        if r.status != "complete":
+            small = (f"{r.periods_present} of {r.periods_expected} weeks" if m.frequency == "W" else
+                     r.periods.rsplit(" ", 1)[0] if m.frequency == "M" else r.periods.split(" of ")[0].replace("days to", "to"))
+            if r.estimated_periods:
+                small += f", {r.estimated_periods} estimated"
+        text = number(r.value, dec, sign=m.unit == "Thousands a month")
+        return {"text": VALUE_FORM.get(m.unit, "{}").format(text), "small": small}
+
+    def change(r, m, key):
+        nonlocal marked
+        v = None if r is None else getattr(r, f"{key}_change")
+        if v is None or pd.isna(v):
+            return {"text": "\u2014", "small": ""}
+        text = getattr(r, f"{key}_compares")
+        # A star where a missing month narrows the comparison: fewer months compared than the quarter's figure holds
+        months = text.split(" with ")[0] if " with " in text else ""
+        star = (not usual(text) and m.frequency == "M" and m.basis != "end"
+                and (r.status == "complete" or months != r.periods.rsplit(" ", 1)[0]))
+        marked = marked or star
+        return {"text": number(v, int(m.page_decimals) if m.change != "pct" else 1, sign=True)
+                + CHANGE_WORD.get(m.change_unit, "") + ("*" if star else ""), "small": text if star else ""}
+
+    for m in ms.itertuples(index=False):
+        row = lambda q: at.loc[(m.measure_id, str(q))] if (m.measure_id, str(q)) in at.index else None
+        last, current = row(now - 1), row(now)
+        estimated += sum(int(r.estimated_periods) for r in (last, current) if r is not None)
+        cells = [value(row(q), m) for q in head] + [change(last, m, "qoq"), change(last, m, "yoy")]
+        if not groups or groups[-1]["name"] != m.group:
+            groups.append({"name": m.group if m.group != "Rates and recession gauges" else "Interest rates", "key": m.group, "rows": []})
+        groups[-1]["rows"].append({"id": m.measure_id, "name": m.measure, "cells": cells,
+                                   "sofar": None if current is None else
+                                   [value(current, m), change(current, m, "qoq"), change(current, m, "yoy")]})
+        for r in (last, current):
+            if r is not None and "last updated" in str(r.note):
+                notes.append(r.note)
+    if estimated:
+        notes.insert(0, f"{estimated} claims weeks are estimated from state filings, because the Labor Department's "
+                        "weekly release is delayed. Official figures will replace them.")
+    name = lambda q: f"Q{q.quarter} {q.year}"
+    return {"head": [name(q) for q in head], "last": name(now - 1), "current": name(now), "current_id": str(now),
+            "before": name(now - 1), "year_ago": name(now - 4), "groups": groups, "notes": notes, "marked": marked}
+
+
+def add_to_charts(charts: list[dict], d: pd.DataFrame) -> int:
+    """Give each chart named in the settings its quarterly figures, for the Level / QoQ / YoY control (site.js).
+    Returns how many of these charts have it."""
+    ms, n = measures(), 0
+    for c in charts:
+        mine = ms[ms.chart == c["id"]]
+        if mine.empty:
+            continue
+        series = []
+        for m in mine.itertuples(index=False):
+            t = d[d.measure_id == m.measure_id]
+            rows = []
+            for r in t.itertuples():
+                q = pd.Period(r.quarter, "Q")
+                pick = lambda v: None if pd.isna(v) else float(v)
+                rows.append([r.quarter, (q.start_time + pd.Timedelta(days=45)).strftime("%Y-%m-%d"), pick(r.value),
+                             pick(r.qoq_change), pick(r.yoy_change), r.status, r.periods,
+                             "" if r.qoq_compares == "full quarters" else r.qoq_compares,
+                             "" if r.yoy_compares == "full quarters" else r.yoy_compares])
+            series.append({"id": m.measure_id, "name": m.measure, "unit": m.unit, "change_unit": m.change_unit,
+                           "basis": t.basis.iloc[0], "rows": rows})
+        c["quarterly"] = {"series": series, "no_qoq": "" if mine.qoq.iloc[0] == "yes" else mine.qoq.iloc[0],
+                          "suffix": CHANGE_WORD.get(mine.change_unit.iloc[0], "")}
+        n += 1
+    return n
 
 
 # ===========================================================================
@@ -260,6 +386,7 @@ COLUMN_HELP = [
 
 def sheets(d: pd.DataFrame) -> list[tuple]:
     ms = measures()
+    ms = ms[ms.in_file == "yes"]
     cat = pd.read_csv(ROOT / "config" / "series_catalog.csv", dtype=str, keep_default_na=False).set_index("series_id")
     info = [["measure_id", "measure", "unit", "basis", "change_unit", "QoQ shown", "source series", "source", "link", "credit", "note"]]
     basis = d.drop_duplicates("measure_id").set_index("measure_id").basis

@@ -30,6 +30,7 @@ Exit code 1 if any check fails.
 import functools
 import http.server
 import json
+import re
 import sys
 import tempfile
 import threading
@@ -353,7 +354,8 @@ def check_data_page(browser, url, base):
     for href in [l for l in links if l.endswith(".xlsx")]:
         names = load_workbook(SITE / href, read_only=True).sheetnames
         want = (["Data", "Columns", "About"] if ("/dol/" in href or "/states/" in href or "/derived/" in href or "dol_weekly" in href)
-                else ["Daily", "Weekly (Sat)", "Weekly (Fri)", "Monthly", "Quarterly", "Dictionary"] if "everything" in href else ["Data", "About"])
+                else ["Daily", "Weekly (Sat)", "Weekly (Fri)", "Monthly", "Quarterly", "Dictionary"] if "everything" in href
+                else ["Data", "By quarter", "Measures", "Columns", "Revisions", "About"] if "/quarterly/" in href else ["Data", "About"])
         if names != want:
             bad_xlsx.append(f"{href}: {names}")
     check(not bad_xlsx, f"every XLSX opens with the expected sheets {bad_xlsx[:3]}")
@@ -1465,6 +1467,210 @@ def check_wp9b(browser, base) -> None:
     page.context.close()
 
 
+def check_quarterly_page(browser, base) -> None:
+    """Redesign stage 5, Data page: the quarterly table matches the file, the file matches the source data by a second
+    calculation, the quarter to date is marked, and the compare tool lines up as the rule says."""
+    import csv
+    import quarterly_check
+    print("\n=== FP&A tools: quarterly table and compare tool ===")
+    path = SITE / "data" / "quarterly" / "quarterly.csv"
+    check(quarterly_check.main(path) == 0, "Quarterly file: a second calculation from the source data agrees")
+    with open(path, newline="") as f:
+        file = {(r["measure_id"], r["quarter"]): r for r in csv.DictReader(f)}
+    ids = {m for m, _ in file}
+    check(not ids & {"UMCSENT", "GDPNOW", "UNRATEMD", "FEDTARMD", "CENSUS_AI_USE"}, "Quarterly file: nothing that may not be shared")
+    number = lambda t: float(re.sub(r"[^0-9.\-]", "", t.replace("\u2212", "-")))
+    for width in (1280, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + "data.html")
+        page.wait_for_selector("#compare-chart[data-ready]")
+        now = page.get_attribute(".quarter-table", "data-current")
+        y, q = int(now[:4]), int(now[5])
+        name = lambda back: "{}Q{}".format(*divmod(y * 4 + q - 1 - back, 4)[:1], (y * 4 + q - 1 - back) % 4 + 1)
+        wrong, seen, partial = [], 0, 0
+        for tr in page.locator(".quarter-table tr[data-measure]").all():
+            mid = tr.get_attribute("data-measure")
+            cells = tr.locator("td.num").evaluate_all("els => els.map(e => [e.childNodes[0].textContent, e.querySelector('small') ? e.querySelector('small').textContent : ''])")
+            wanted = [(name(3), "value"), (name(2), "value"), (name(1), "value"), (name(1), "qoq_change"), (name(1), "yoy_change")]
+            if len(cells) > 6:
+                wanted += [(now, "value"), (now, "qoq_change"), (now, "yoy_change")]
+            for (quarter, column), (text, small) in zip(wanted, cells):
+                row = file.get((mid, quarter))
+                if row is None or row[column] == "":
+                    if any(c.isdigit() for c in text):
+                        wrong.append((mid, quarter, column, text))
+                    continue
+                seen += 1
+                shown = number(text)
+                decimals = len(text.split(".")[1].rstrip("%*ptswkbn ")) if "." in text else 0
+                if abs(shown - float(row[column])) > 0.5 * 10 ** -decimals + 0.0002:
+                    wrong.append((mid, quarter, column, text, row[column]))
+                if column == "value" and row["status"] != "complete":
+                    partial += 1
+                    if not small:
+                        wrong.append((mid, quarter, "not marked as part of a quarter"))
+        check(not wrong and seen >= 60, f"{width}px: {seen} table figures match the file {wrong[:3]}")
+        check(partial > 0 and "is not finished" in page.locator("#quarterly .why").inner_text(), f"{width}px: quarter to date marked ({partial} cells)")
+        text = page.locator("#quarterly").inner_text()
+        check("quarter over quarter" in text and "year over year" in text and "nothing is annualised" in text, f"{width}px: QoQ, YoY and 'not annualised' explained")
+        check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{width}px: no sideways scrolling")
+        # compare tool: every line is zero-based at month 0, ends where the data end, and has its table
+        spec = json.loads(page.locator("#compare-data").text_content())
+        zero = -spec["from"]
+        for v in spec["views"]:
+            page.click(f"[data-compare='{v['id']}']")
+            page.wait_for_selector(f"#compare-chart[data-ready='{v['id']}']")
+            check(page.locator("[data-compare-table]:visible").count() == 1, f"{width}px: {v['name']}: one table shown")
+            near = max(abs(line[zero]) for line in v["lines"].values())
+            check(near < (10 if v["unit"] == "%" else 1), f"{width}px: {v['name']}: lines meet at the low (largest distance {near:.2f})")
+        page.click("[data-compare='ur']")
+        page.wait_for_selector("#compare-chart[data-ready='ur']")
+        top = "() => document.getElementById('compare-chart').layout.yaxis.range[1]"
+        before = page.evaluate(top)
+        notes = page.evaluate("() => document.getElementById('compare-chart').layout.annotations.map(a => a.text)")
+        check(any(n.startswith("2020") and "+" in n for n in notes), f"{width}px: 2020 off the scale is stated on the chart {notes}")
+        page.check("#compare-fit")
+        page.wait_for_timeout(300)
+        check(page.evaluate(top) > before * 1.5, f"{width}px: the box fits 2020 on the scale")
+        page.uncheck("#compare-fit")
+        words = page.locator("#compare").inner_text()
+        check("not a forecast" in words and "does not mean a" in words, f"{width}px: compare tool says it is not a forecast")
+        if width == 1280:
+            # the line-up rule, worked out here from the downloaded data
+            with open(ROOT / "data" / "processed" / "UNRATE.csv", newline="") as f:
+                ur = [(r["date"], float(r["value"]) if r["value"] else None) for r in csv.DictReader(f)]
+            with open(ROOT / "data" / "processed" / "USREC.csv", newline="") as f:
+                rec = {r["date"]: r["value"].startswith("1") for r in csv.DictReader(f)}
+            dates_ = [d for d, _ in ur]
+            lows = {}
+            for ep in ("2001", "2008", "2020", "Today"):
+                stop = len(ur) if ep == "Today" else next(i for i, d in enumerate(dates_) if d[:4] == ep and rec.get(d))
+                begin = max(i for i in range(stop) if rec.get(dates_[i])) + 1
+                best = None
+                for i in range(begin, stop):
+                    three = [v for _, v in ur[max(0, i - 2):i + 1] if v is not None]
+                    if len(three) >= 2 and (best is None or round(sum(three) / len(three), 6) <= best[0]):
+                        best = (round(sum(three) / len(three), 6), dates_[i])
+                lows[ep] = best[1]
+                ends_ = [i for i, v in enumerate(spec["views"][0]["lines"][ep]) if v is not None][-1] + spec["from"]
+                got = spec["views"][0]["lines"][ep][zero + 1]
+                nxt = ur[dates_.index(best[1]) + 1][1]
+                check(got is None or abs(got - (nxt - best[0])) < 0.002, f"compare tool: {ep} starts at {best[1][:7]}")
+                if ep == "Today":
+                    last = max(i for i, (_, v) in enumerate(ur) if v is not None)
+                    check(ends_ == last - dates_.index(best[1]), f"compare tool: today's line stops at the latest month ({ends_})")
+            page.click("#theme-toggle")
+            page.wait_for_timeout(400)
+            check(page.evaluate("() => document.getElementById('compare-chart').layout.paper_bgcolor") == "#1a1a19", "compare tool follows dark mode")
+            page.screenshot(path=str(SHOTS / "data_fpa_dark.png"), full_page=False)
+            page.click("#theme-toggle")
+            with page.expect_download() as d:
+                page.click("#compare-png")
+            check(d.value.suggested_filename == "compare_ur.png", "compare tool: image download")
+        for part in ("quarterly", "compare"):
+            page.locator("#" + part).screenshot(path=str(SHOTS / f"data_{part}_{width}.png"))
+        check(not errors, f"{width}px: no script errors {errors[:2]}")
+        page.close()
+
+
+SWITCH_PAGES = {"outlook.html": 1, "job-losses.html": 5, "duration.html": 10, "leading.html": 6}
+
+
+def check_switch(browser, base, href) -> None:
+    """Redesign stage 5: the Level / QoQ / YoY control on every chart that has it, on a desktop and a phone."""
+    import csv
+    print(f"\n=== FP&A tools: Level / QoQ / YoY on {href} ===")
+    with open(SITE / "data" / "quarterly" / "quarterly.csv", newline="") as f:
+        file = {(r["measure_id"], r["quarter"]): r for r in csv.DictReader(f)}
+    for width in (1280, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(base + href + "?range=5y")
+        page.wait_for_selector("body[data-ready='true']")
+        # (Outlook's small score chart sits in the score panel, not in a chart card: it has no title of its own)
+        specs = {c["id"]: c for c in json.loads(page.locator("#page-data").text_content())["charts"]
+                 if page.locator(f"#card-{c['id']} [data-show-note]").count()}
+        have = [i for i, c in specs.items() if c.get("quarterly")]
+        check(len(have) == SWITCH_PAGES[href], f"{width}px: {len(have)} charts have the switch {have}")
+        state = """ids => ids.map(id => { const g = document.getElementById('chart-' + id);
+            return { id: id, types: g.data.map(t => t.type || 'scatter'), traces: g.data.length,
+                     x: g.data.map(t => t.x), y: g.data.map(t => t.y), shape: g.data.map(t => t.marker && t.marker.pattern ? t.marker.pattern.shape : null),
+                     custom: g.data.map(t => t.customdata), range: g.layout.yaxis.range, xr: g.layout.xaxis.range,
+                     bands: (g.layout.shapes || []).filter(s => s.name === 'recession').length,
+                     title: document.getElementById(id + '-title').textContent }; })"""
+        level = {s["id"]: s for s in page.evaluate(state, list(specs))}
+        for mode, col in (("qoq", 3), ("yoy", 4)):
+            page.click(f"[data-show='{mode}']")
+            page.wait_for_selector(f"body[data-show='{mode}']")
+            check(f"show={mode}" in page.url and "range=5y" in page.url, f"{width}px {mode}: the address keeps the view ({page.url.split('?')[1]})")
+            now = {s["id"]: s for s in page.evaluate(state, list(specs))}
+            bad = []
+            for i, c in specs.items():
+                s, qd = now[i], c.get("quarterly")
+                if not qd or (mode == "qoq" and qd["no_qoq"]):
+                    if s["traces"] != level[i]["traces"] or s["title"] != level[i]["title"]:
+                        bad.append((i, "should stay on Level"))
+                    if "Level" not in page.locator(f"#card-{i} [data-show-note]").inner_text():
+                        bad.append((i, "no note"))
+                    continue
+                if set(s["types"]) != {"bar"} or s["traces"] != len(qd["series"]):
+                    bad.append((i, "not bars"))
+                    continue
+                for k, series in enumerate(qd["series"]):
+                    rows = [r for r in series["rows"] if r[col] is not None]
+                    if s["y"][k] != [r[col] for r in rows]:
+                        bad.append((i, "bars differ from the page data"))
+                    if (series["rows"][-1][5] == "partial") != (s["shape"][k][-1] == "/") and series["rows"][-1][col] is not None:
+                        bad.append((i, "quarter to date not striped"))
+                    if series["id"] != "UMCSENT":
+                        for r in rows:
+                            if abs(float(file[(series["id"], r[0])][f"{mode}_change"]) - r[col]) > 1e-9:
+                                bad.append((i, r[0], "differs from the file"))
+                if not s["range"][0] <= 0 <= s["range"][1]:
+                    bad.append((i, "zero is out of view"))
+                if s["bands"] != level[i]["bands"]:
+                    bad.append((i, "recession shading lost"))
+                visible = [v for xs, ys in zip(s["x"], s["y"]) for x, v in zip(xs, ys) if s["xr"][0][:10] <= x <= s["xr"][1][:10]]
+                if visible and (min(visible) < s["range"][0] or max(visible) > s["range"][1]):
+                    bad.append((i, "a bar is cut off"))
+                if page.locator(f"#card-{i} .whatif-toggle:visible").count():
+                    bad.append((i, "what-if box still shown"))
+            check(not bad, f"{width}px {mode}: every chart shows the right thing {bad[:4]}")
+            check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{width}px {mode}: no sideways scrolling")
+            if width == 1280:
+                first = next(i for i in have if specs[i]["downloadable"] and not (mode == "qoq" and specs[i]["quarterly"]["no_qoq"]))
+                page.click(f"[data-csv-menu='{first}']")
+                with page.expect_download() as d:
+                    page.click(f"[data-csv='{first}'][data-scope='full']")
+                got = list(csv.DictReader(open(d.value.path(), newline="", encoding="utf-8")))
+                same = all(r["value"] == "" or abs(float(r["value"]) - float(file[(r["measure_id"], r["quarter"])]["value"])) < 1e-9 for r in got)
+                check(same and len(got) > 50 and d.value.suggested_filename == f"{first}_{mode}_full_history.csv", f"{mode}: CSV holds the quarterly rows ({d.value.suggested_filename})")
+            page.click(".timecontrol > button[data-range='2008-09']")
+            page.wait_for_timeout(500)
+            check(page.evaluate(f"() => document.getElementById('chart-{have[0]}').layout.xaxis.range[0]") < "2009", f"{width}px {mode}: the time control still works")
+            page.click(".timecontrol > button[data-range='5y']")
+            page.wait_for_timeout(500)
+            page.locator(f"#card-{have[-1]}").screenshot(path=str(SHOTS / f"switch_{Path(href).stem}_{mode}_{width}.png"))
+        page.reload()
+        page.wait_for_selector("body[data-ready='true']")
+        check(page.locator("[data-show='yoy'][aria-pressed='true']").count() == 1 and
+              any(":" in page.locator(f"#{i}-title").inner_text() and "a year earlier" in page.locator(f"#{i}-title").inner_text() for i in have), f"{width}px: a shared link opens on YoY")
+        page.click("#theme-toggle")
+        page.wait_for_timeout(500)
+        check(page.evaluate(f"() => document.getElementById('chart-{have[0]}').data[0].type") == "bar", f"{width}px: dark mode keeps the view")
+        page.click("#theme-toggle")
+        page.click("[data-show='level']")
+        page.wait_for_selector("body[data-show='level']")
+        back = {s["id"]: s for s in page.evaluate(state, list(specs))}
+        lost = [i for i in specs if back[i]["traces"] != level[i]["traces"] or back[i]["title"] != level[i]["title"] or back[i]["y"] != level[i]["y"]]
+        check(not lost and "show=" not in page.url, f"{width}px: Level comes back unchanged {lost}")
+        check(not errors, f"{width}px: no script errors {errors[:2]}")
+        page.close()
+
+
 def TODAY_OF(page) -> str:
     return json.loads(page.locator("#page-data").text_content())["today"]
 
@@ -1487,6 +1693,8 @@ def main() -> int:
         if "outlook.html" in links:
             jobs += [lambda f=f: f(browser, base)
                      for f in (check_phase3, check_wp7, check_wp5, check_wp4, check_wp6, check_wp9b)]
+        jobs.append(lambda: check_quarterly_page(browser, base))
+        jobs += [lambda h=h: check_switch(browser, base, h) for h in SWITCH_PAGES]
         for href in links:
             if href == "data.html":
                 jobs.append(lambda h=href: check_data_page(browser, base + h, base))
