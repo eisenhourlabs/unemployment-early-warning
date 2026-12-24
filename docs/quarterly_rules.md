@@ -46,7 +46,8 @@ General rules
    typical quarter and at most 2.5% outside 2020; in 2020 Q1 by 22%, because the first surge week ended on March 21.
 2. A full quarter against a full quarter uses all figures in both.
 3. If either quarter is incomplete, only months (or weeks, or days) present in BOTH are compared: Oct-Nov with Jul-Aug
-   for QoQ, and with Oct-Nov a year earlier for YoY. Quarter-end measures compare latest value with the earlier quarter end.
+   for QoQ, and with Oct-Nov a year earlier for YoY. Quarter-end measures compare the latest value with the end of the
+   previous quarter for QoQ, and with the same month or date a year earlier for YoY (changed 2026-12-23, see decisions.md).
 4. A month never published stays missing. The quarter is marked "gap", averages the other months, and rule 3 applies.
    Nothing is filled in.
 5. Late series: the quarter stays "partial" until its last month is out, even after the calendar quarter ends.
