@@ -1,0 +1,5 @@
+series_id,title,units,source_url,first_date,last_date,next_release,last_changed
+CENSUS_AI_USE,"Businesses that used AI in any business function in the last two weeks (Census Bureau, BTOS)",Percent of businesses,https://www.census.gov/hfp/btos/data_downloads,2025-11-30,2026-12-13,2027-01-07,2026-12-23
+FED_EBP,"Excess bond premium, and the 12-month recession probability based on it (Federal Reserve Board staff)",Percentage points (value); percent (recession_prob_pct),https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html,1973-01-01,2026-11-01,2027-01-07,2026-12-23
+NYFED_HHDC,Balances newly 90+ days late: credit cards and auto loans (New York Fed Consumer Credit Panel / Equifax),Percent of balance,https://www.newyorkfed.org/microeconomics/hhdc,2003-01-01,2026-07-01,2027-02-09,2026-12-23
+NYFED_RECPROB,"Probability of a US recession 12 months ahead, from the yield curve (New York Fed)",Percent,https://www.newyorkfed.org/research/capital_markets/ycfaq,1959-01-01,2026-11-01,2027-01-05,2026-12-23

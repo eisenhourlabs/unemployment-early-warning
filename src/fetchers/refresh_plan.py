@@ -6,6 +6,7 @@ The rules (approved plan, 2026-12-23):
         a series is downloaded only if FRED lists a release of it on or after the day we last downloaded it. Because
         that includes the same day, a series is looked at once more after its release, which catches late postings.
         Daily series (Treasury yields) don't start a refresh by themselves; they come along whenever one happens.
+        Nor do series the site does not show yet (catalog status "collected"): there would be nothing to publish.
   DOL   oui.doleta.gov is asked at most once a week for the weekly files and once a month for the monthly and
         quarterly ones (see may_ask_dol). After a refusal (403) nothing more is asked until the next Thursday.
 
@@ -78,21 +79,21 @@ def last_success(log: pd.DataFrame, series_id: str) -> pd.Timestamp | None:
 
 def due_series(series: dict[str, dict], last_ok: dict, releases: dict[int, str], now: datetime) -> list[str]:
     """FRED series to download now.
-    series    {id: {"frequency": ..., "release_id": int or None}}
+    series    {id: {"frequency": ..., "release_id": int or None, "hidden": True if not on the site yet}}
     last_ok   {id: time of the last successful download} (missing = never)
     releases  {release_id: latest release date 'YYYY-MM-DD'}"""
     thursday = last_thursday(now)
-    due, daily = [], []
+    due, along = [], []       # along = only if something else is due
     for sid, info in series.items():
         done = last_ok.get(sid)
         if done is None or done < thursday:
             due.append(sid)
         elif "daily" in str(info.get("frequency", "")).lower():
-            daily.append(sid)
+            along.append(sid)
         elif (released := releases.get(info.get("release_id"))) and \
                 released >= done.astimezone(EASTERN).date().isoformat():
-            due.append(sid)
-    return due + daily if due else []
+            (along if info.get("hidden") else due).append(sid)
+    return due + along if due else []
 
 
 # ===========================================================================
@@ -125,6 +126,7 @@ def main(args: list[str]) -> int:
     from fred_fetcher import LOG_FILE, PROCESSED, load_api_key, series_to_fetch
     now = datetime.now(timezone.utc)
     ids = list(series_to_fetch())
+    shown = series_to_fetch(statuses=("active",))
     if "--all" in args:
         due = ids
     else:
@@ -136,7 +138,8 @@ def main(args: list[str]) -> int:
         for sid in ids:
             row = meta.loc[sid] if sid in meta.index else {}
             rel = row.get("release_id")
-            series[sid] = {"frequency": row.get("frequency", ""), "release_id": int(rel) if pd.notna(rel) else None}
+            series[sid] = {"frequency": row.get("frequency", ""), "release_id": int(rel) if pd.notna(rel) else None,
+                           "hidden": sid not in shown}
         try:
             since = min((t for s, t in last_ok.items() if s in series), default=pd.Timestamp(now))
             since = max(since, pd.Timestamp(now) - pd.Timedelta(days=8))

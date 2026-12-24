@@ -1,11 +1,11 @@
 """
 Data-quality checks and series-health summary. Runs at the end of the refresh workflow.
 
-For every active series (FRED and Chicago Fed from the catalog; DOL columns from
+For every active or collected series (FRED and Chicago Fed from the catalog; DOL columns from
 config/quality_dol_columns.csv) it checks:
   stale    days since the latest observation > allowed age (config/quality_rules.csv, max_age_days)
   gaps     missing or blank periods between first and last date, except known gaps in the rules file
-           (daily series are skipped: holidays are normal gaps)
+           (daily series are skipped: holidays are normal gaps; so are surveys taken every two weeks)
   outlier  robust z-score of the latest period-to-period change against the trailing 3 years of changes:
            z = (latest change - median) / (1.4826 x MAD); flagged when |z| > 6 (report only)
   fetch    the latest result for the series in data/fetch_log.csv
@@ -15,7 +15,8 @@ It also warns when DOL's published seasonal factors are running out (min_future_
 
 Status per series: FAIL = a Tier 1 series is missing, or a Tier 1 FRED series is stale (the only things that fail the
 run; a stale DOL file is a WARN here, because the DOL fetchers fail the run themselves once DOL has been away too long);
-WARN = any other flag; OK = no flags. Output: data/processed/series_health.csv (plus a printed summary).
+WARN = any other flag; OK = no flags. on_site = "no" marks
+series collected for later pages (catalog status "collected"). Output: data/processed/series_health.csv (plus a printed summary).
 
 Run:  python src/checks/data_quality.py
 """
@@ -38,6 +39,8 @@ CATALOG = ROOT / "config" / "series_catalog.csv"
 RULES = ROOT / "config" / "quality_rules.csv"
 DOL_COLUMNS = ROOT / "config" / "quality_dol_columns.csv"
 FETCH_LOG = ROOT / "data" / "fetch_log.csv"
+OTHER_COLUMNS = {"NYFED_RECPROB": ["value"], "FED_EBP": ["value", "recession_prob_pct"], "CENSUS_AI_USE": ["value"],
+                 "NYFED_HHDC": ["card_pct", "auto_pct"]}
 OUTPUT = PROCESSED / "series_health.csv"
 TODAY = pd.Timestamp(date.today())
 
@@ -74,6 +77,8 @@ def known_gaps(rules, series_id: str) -> set[str]:
 
 def norm_freq(text: str) -> str:
     t = str(text).lower()
+    if "two weeks" in t:
+        return "biweekly"
     for f in ("daily", "weekly", "quarterly", "monthly"):
         if f in t:
             return f
@@ -97,6 +102,14 @@ def inventory() -> list[dict]:
         freq = norm_freq(meta.frequency.get(sid, "")) if "frequency" in meta else "monthly"
         items.append({"series_id": sid, "source": "FRED", "tier": tier, "frequency": freq,
                       "path": PROCESSED / f"{sid}.csv", "column": "value", "date_col": "date", "fetch_id": sid})
+
+    for sid, columns in OTHER_COLUMNS.items():      # sources that are not on FRED (src/fetchers/other_sources.py)
+        row = cat.get(sid, {})
+        if row.get("status") in ("active", "collected"):
+            for c in columns:
+                items.append({"series_id": sid if c == "value" else f"{sid}:{c}", "source": "Other",
+                              "tier": row["tier"], "frequency": norm_freq(row["frequency"]),
+                              "path": PROCESSED / f"{sid}.csv", "column": c, "date_col": "date", "fetch_id": sid})
 
     if cat.get("CHI_LMI", {}).get("status") == "active":
         for p in sorted(PROCESSED.glob("CFLMI*.csv")):
@@ -124,7 +137,7 @@ def to_period(dates: pd.Series, freq: str) -> pd.Series:
 
 def find_gaps(df: pd.DataFrame, freq: str, known: set[str]) -> list[str]:
     """Periods between first and last date that are missing or blank (minus known gaps)."""
-    if freq == "daily" or df.empty:
+    if freq in ("daily", "biweekly") or df.empty:
         return []
     # Only look between the first and last real values (warm-up blanks and a not-yet-published latest
     # field, e.g. continued claims for the advance week, are not gaps).
@@ -264,6 +277,8 @@ def main() -> int:
     rules = load_rules()
     log = pd.read_csv(FETCH_LOG) if FETCH_LOG.exists() else pd.DataFrame(columns=["series_id", "status"])
     results = pd.DataFrame([check(item, rules, log) for item in inventory()] + [seasonal_factor_check(rules)])
+    hidden = {sid for sid, r in catalog().items() if r["status"] == "collected"}
+    results["on_site"] = ["no" if s.split(":")[0] in hidden else "yes" for s in results.series_id]
     results.to_csv(OUTPUT, index=False)
 
     counts = results.status.value_counts().to_dict()

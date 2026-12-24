@@ -17,10 +17,17 @@ LICENCE_TEXT = {
     "public": "Public",
     "citation-required": "Copyright; charted with the required citation, not offered for download",
     "check-terms": "Terms of use not yet confirmed; not shown or offered for download",
+    "attribution-required": "Copyright; may be charted and copied with the publisher's credit",
     "restricted": "Licence does not allow republishing; not used",
     "reference-only": "Public; shown as a reference marker (with its release date) and not offered for download",
 }
 DOL_LINK = "https://oui.doleta.gov/unemploy/claims.asp"
+# Sources that are neither on FRED nor from DOL (catalog fetcher "other")
+OTHER_LINKS = {"NYFED_RECPROB": "https://www.newyorkfed.org/research/capital_markets/ycfaq",
+               "FED_EBP": "https://www.federalreserve.gov/econres/notes/feds-notes/"
+                          "updating-the-recession-risk-and-the-excess-bond-premium-20161006.html",
+               "CENSUS_AI_USE": "https://www.census.gov/hfp/btos/data",
+               "NYFED_HHDC": "https://www.newyorkfed.org/microeconomics/hhdc"}
 CHICAGO_LMI_LINK = "https://www.chicagofed.org/research/data/chicago-fed-labor-market-indicators/index"
 
 
@@ -37,6 +44,8 @@ def source_rows() -> list[dict]:
             via = "" if "FRED" in r["source"] else " via FRED"
         elif r["fetcher"] == "local-only":   # Chicago Fed LMI: listed, never shown (licence)
             link, via = CHICAGO_LMI_LINK, ""
+        elif r["fetcher"] == "other":
+            link, via = OTHER_LINKS[sid], ""
         else:
             link, via = DOL_LINK, ""
         name = r["name"] + (" (by state)" if sid.startswith("STATE_") else "")
