@@ -1,6 +1,6 @@
 {
- "last_attempt": "2026-12-24",
+ "last_attempt": "2026-12-25",
  "ok": true,
- "result": "new live run",
+ "result": "skipped: no new inputs",
  "last_run": "2026-12-24_ic2026-12-19_ur2026-11.json"
 }

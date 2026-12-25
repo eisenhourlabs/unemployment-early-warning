@@ -1,20 +1,20 @@
 series_id,title,units,frequency,seasonal_adjustment,last_updated,first_date,last_date,last_value,release_id
 ADPMNUSNERSA,Total Nonfarm Private Payroll Employment,Persons,Monthly,Seasonally Adjusted,2026-12-02 07:28:37-06,2010-01-01,2026-11-01,133028000.0,194
-AKCCLAIMS,Continued Claims (Insured Unemployment) in Alaska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:27-06,1990-01-06,2026-12-05,5469.0,469
-AKICLAIMS,Initial Claims in Alaska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:31-06,1990-01-06,2026-12-12,517.0,469
+AKCCLAIMS,Continued Claims (Insured Unemployment) in Alaska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:26-06,1990-01-06,2026-12-12,5561.0,469
+AKICLAIMS,Initial Claims in Alaska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:31-06,1990-01-06,2026-12-19,502.0,469
 AKUR,Unemployment Rate in Alaska,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:47:16-06,1990-01-01,2026-11-01,4.3,112
-ALCCLAIMS,Continued Claims (Insured Unemployment) in Alabama,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:37-06,1990-01-06,2026-12-05,6582.0,469
-ALICLAIMS,Initial Claims in Alabama,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:32-06,1990-01-06,2026-12-12,1509.0,469
+ALCCLAIMS,Continued Claims (Insured Unemployment) in Alabama,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:27-06,1990-01-06,2026-12-12,6777.0,469
+ALICLAIMS,Initial Claims in Alabama,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:31-06,1990-01-06,2026-12-19,1544.0,469
 ALUR,Unemployment Rate in Alabama,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:47:07-06,1990-01-01,2026-11-01,3.6,112
-ARCCLAIMS,Continued Claims (Insured Unemployment) in Arkansas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:25-06,1990-01-06,2026-12-05,5061.0,469
-ARICLAIMS,Initial Claims in Arkansas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:29-06,1990-01-06,2026-12-12,1390.0,469
+ARCCLAIMS,Continued Claims (Insured Unemployment) in Arkansas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:35-06,1990-01-06,2026-12-12,5037.0,469
+ARICLAIMS,Initial Claims in Arkansas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:41-06,1990-01-06,2026-12-19,1365.0,469
 ARUR,Unemployment Rate in Arkansas,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:43:34-06,1990-01-01,2026-11-01,3.8,112
 AWHMAN,"Average Weekly Hours of Production and Nonsupervisory Employees, Manufacturing",Hours,Monthly,Seasonally Adjusted,2026-12-04 07:49:32-06,1990-01-01,2026-11-01,41.9,50
-AZCCLAIMS,Continued Claims (Insured Unemployment) in Arizona,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:42-06,1990-01-06,2026-12-05,15649.0,469
-AZICLAIMS,Initial Claims in Arizona,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:45-06,1990-01-06,2026-12-12,2117.0,469
+AZCCLAIMS,Continued Claims (Insured Unemployment) in Arizona,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:39-06,1990-01-06,2026-12-12,13487.0,469
+AZICLAIMS,Initial Claims in Arizona,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:43-06,1990-01-06,2026-12-19,1666.0,469
 AZUR,Unemployment Rate in Arizona,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:46:02-06,1990-01-01,2026-11-01,4.9,112
-CACCLAIMS,Continued Claims (Insured Unemployment) in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:44-06,1990-01-06,2026-12-05,336805.0,469
-CAICLAIMS,Initial Claims in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:36-06,1990-01-06,2026-12-12,39820.0,469
+CACCLAIMS,Continued Claims (Insured Unemployment) in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:45-06,1990-01-06,2026-12-12,364422.0,469
+CAICLAIMS,Initial Claims in California,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:47-06,1990-01-06,2026-12-19,42830.0,469
 CAUR,Unemployment Rate in California,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:45:20-06,1990-01-01,2026-11-01,5.0,112
 CC4WSA,4-Week Moving Average of Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-24 07:34:30-06,1967-01-28,2026-12-12,1672000.0,180
 CCNSA,Continued Claims (Insured Unemployment),Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-24 07:34:29-06,1990-01-06,2026-12-12,1716019.0,180
@@ -57,21 +57,21 @@ CFLMIPROBPLUS01PPADVANCE,CFLMI Real-Time Unemployment Rate 1-Month Forecast Prob
 CFLMIPROBPLUS01PPFINAL,CFLMI Real-Time Unemployment Rate 1-Month Forecast Probability: +0.1 pp (final),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,12.3,
 CFLMIPROBPLUS02PPADVANCE,CFLMI Real-Time Unemployment Rate 1-Month Forecast Probability: +0.2 pp (advance),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,8.7,
 CFLMIPROBPLUS02PPFINAL,CFLMI Real-Time Unemployment Rate 1-Month Forecast Probability: +0.2 pp (final),%,Monthly,SA,"November 5, 2026",2025-09-13,2026-10-17,4.4,
-COCCLAIMS,Continued Claims (Insured Unemployment) in Colorado,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:51-06,1990-01-06,2026-12-05,32848.0,469
-COICLAIMS,Initial Claims in Colorado,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:43-06,1990-01-06,2026-12-12,3829.0,469
+COCCLAIMS,Continued Claims (Insured Unemployment) in Colorado,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:51-06,1990-01-06,2026-12-12,33709.0,469
+COICLAIMS,Initial Claims in Colorado,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:47-06,1990-01-06,2026-12-19,3979.0,469
 COUR,Unemployment Rate in Colorado,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:45:52-06,1990-01-01,2026-11-01,4.4,112
 CPIAUCSL,Consumer Price Index for All Urban Consumers: All Items in U.S. City Average,Index 1982-1984=100,Monthly,Seasonally Adjusted,2026-12-10 08:03:39-06,1959-01-01,2026-11-01,337.196,10
-CTCCLAIMS,Continued Claims (Insured Unemployment) in Connecticut,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:28-06,1990-01-06,2026-12-05,22568.0,469
-CTICLAIMS,Initial Claims in Connecticut,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:28-06,1990-01-06,2026-12-12,2931.0,469
+CTCCLAIMS,Continued Claims (Insured Unemployment) in Connecticut,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:45-06,1990-01-06,2026-12-12,23600.0,469
+CTICLAIMS,Initial Claims in Connecticut,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:59-06,1990-01-06,2026-12-19,4867.0,469
 CTUR,Unemployment Rate in Connecticut,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:44:22-06,1990-01-01,2026-11-01,5.1,112
-DCCCLAIMS,Continued Claims (Insured Unemployment) in the District of Columbia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:47-06,1990-01-06,2026-12-05,6286.0,469
-DCICLAIMS,Initial Claims in the District of Columbia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:54-06,1990-01-06,2026-12-12,586.0,469
+DCCCLAIMS,Continued Claims (Insured Unemployment) in the District of Columbia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:56-06,1990-01-06,2026-12-12,6447.0,469
+DCICLAIMS,Initial Claims in the District of Columbia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:57-06,1990-01-06,2026-12-19,599.0,469
 DCUR,Unemployment Rate in the District of Columbia,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:48:25-06,1990-01-01,2026-11-01,5.2,112
-DECCLAIMS,Continued Claims (Insured Unemployment) in Delaware,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:57-06,1990-01-06,2026-12-05,4578.0,469
-DEICLAIMS,Initial Claims in Delaware,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:01-06,1990-01-06,2026-12-12,588.0,469
+DECCLAIMS,Continued Claims (Insured Unemployment) in Delaware,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:49-06,1990-01-06,2026-12-12,4778.0,469
+DEICLAIMS,Initial Claims in Delaware,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:56-06,1990-01-06,2026-12-19,648.0,469
 DEUR,Unemployment Rate in Delaware,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:48:22-06,1990-01-01,2026-11-01,4.6,112
-DFEDTARL,Federal Funds Target Range - Lower Limit,Percent,"Daily, 7-Day",Not Seasonally Adjusted,2026-12-24 07:01:25-06,2008-12-16,2026-12-24,4.0,101
-DFEDTARU,Federal Funds Target Range - Upper Limit,Percent,"Daily, 7-Day",Not Seasonally Adjusted,2026-12-24 07:01:26-06,2008-12-16,2026-12-24,4.25,101
+DFEDTARL,Federal Funds Target Range - Lower Limit,Percent,"Daily, 7-Day",Not Seasonally Adjusted,2026-12-25 07:01:43-06,2008-12-16,2026-12-25,4.0,101
+DFEDTARU,Federal Funds Target Range - Upper Limit,Percent,"Daily, 7-Day",Not Seasonally Adjusted,2026-12-25 07:01:43-06,2008-12-16,2026-12-25,4.25,101
 DGS10,"Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",Percent,Daily,Not Seasonally Adjusted,2026-12-23 15:16:40-06,1990-01-01,2026-12-22,5.02,18
 DGS2,"Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity, Quoted on an Investment Basis",Percent,Daily,Not Seasonally Adjusted,2026-12-23 15:16:37-06,1990-01-01,2026-12-22,4.85,18
 DRCCLACBS,"Delinquency Rate on Credit Card Loans, All Commercial Banks",Percent,"Quarterly, End of Period",Seasonally Adjusted,2026-12-01 13:05:03-06,1991-01-01,2026-07-01,2.83,231
@@ -79,33 +79,33 @@ DRTSCILM,Net Percentage of Domestic Banks Tightening Standards for Commercial an
 DRTSCLCC,Net Percentage of Domestic Banks Tightening Standards for Credit Card Loans,Percent,Quarterly,Not Seasonally Adjusted,2026-11-02 13:02:18-06,1996-01-01,2026-10-01,4.0,191
 DSPIC96,Real Disposable Personal Income,Billions of Chained 2017 Dollars,Monthly,Seasonally Adjusted Annual Rate,2026-12-23 07:42:53-06,1959-01-01,2026-11-01,18509.0,54
 FEDTARMD,"FOMC Summary of Economic Projections for the Fed Funds Rate, Median",Percent,Annual,Not Seasonally Adjusted,2026-12-09 14:09:29-06,2015-01-01,2029-01-01,3.6,326
-FLCCLAIMS,Continued Claims (Insured Unemployment) in Florida,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:56-06,1990-01-06,2026-12-05,25267.0,469
-FLICLAIMS,Initial Claims in Florida,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:04-06,1990-01-06,2026-12-12,4835.0,469
+FLCCLAIMS,Continued Claims (Insured Unemployment) in Florida,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:02-06,1990-01-06,2026-12-12,27281.0,469
+FLICLAIMS,Initial Claims in Florida,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:01-06,1990-01-06,2026-12-19,4566.0,469
 FLUR,Unemployment Rate in Florida,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:50:33-06,1990-01-01,2026-11-01,4.1,112
-GACCLAIMS,Continued Claims (Insured Unemployment) in Georgia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:25-06,1990-01-06,2026-12-05,22842.0,469
+GACCLAIMS,Continued Claims (Insured Unemployment) in Georgia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:29-06,1990-01-06,2026-12-12,16063.0,469
 GACDFSA066MSFRBPHI,Current General Activity; Diffusion Index for Federal Reserve District 3: Philadelphia,Index,Monthly,Seasonally Adjusted,2026-12-17 07:48:34-06,1990-01-01,2026-12-01,2.3,351
 GACDISA066MSFRBNY,Current General Business Conditions; Diffusion Index for New York,Index,Monthly,Seasonally Adjusted,2026-12-15 07:33:29-06,2001-07-01,2026-12-01,15.9,321
-GAICLAIMS,Initial Claims in Georgia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:26-06,1990-01-06,2026-12-12,4334.0,469
+GAICLAIMS,Initial Claims in Georgia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:28-06,1990-01-06,2026-12-19,2341.0,469
 GAUR,Unemployment Rate in Georgia,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:50:30-06,1990-01-01,2026-11-01,3.4,112
 GDPC1,Real Gross Domestic Product,Billions of Chained 2017 Dollars,Quarterly,Seasonally Adjusted Annual Rate,2026-12-23 07:57:12-06,1947-01-01,2026-07-01,24663.36,53
 GDPNOW,GDPNow,Percent Change at Annual Rate,Quarterly,Seasonally Adjusted Annual Rate,2026-12-23 12:38:38-06,2011-07-01,2026-10-01,0.7758,386
-HICCLAIMS,Continued Claims (Insured Unemployment) in Hawaii,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:26-06,1990-01-06,2026-12-05,6396.0,469
-HIICLAIMS,Initial Claims in Hawaii,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:30-06,1990-01-06,2026-12-12,1163.0,469
+HICCLAIMS,Continued Claims (Insured Unemployment) in Hawaii,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:29-06,1990-01-06,2026-12-12,6539.0,469
+HIICLAIMS,Initial Claims in Hawaii,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:32-06,1990-01-06,2026-12-19,1136.0,469
 HIUR,Unemployment Rate in Hawaii,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:50:33-06,1990-01-01,2026-11-01,2.7,112
-IACCLAIMS,Continued Claims (Insured Unemployment) in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:34-06,1990-01-06,2026-12-05,8223.0,469
-IAICLAIMS,Initial Claims in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:32-06,1990-01-06,2026-12-12,3027.0,469
+IACCLAIMS,Continued Claims (Insured Unemployment) in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:32-06,1990-01-06,2026-12-12,9565.0,469
+IAICLAIMS,Initial Claims in Iowa,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:36-06,1990-01-06,2026-12-19,3697.0,469
 IAUR,Unemployment Rate in Iowa,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:49:34-06,1990-01-01,2026-11-01,3.3,112
 IC4WSA,4-Week Moving Average of Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-24 07:34:30-06,1967-01-28,2026-12-19,184500.0,180
 ICNSA,Initial Claims,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-24 07:34:31-06,1990-01-06,2026-12-19,218957.0,180
 ICSA,Initial Claims,Number,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-24 07:34:32-06,1967-01-07,2026-12-19,181000.0,180
-IDCCLAIMS,Continued Claims (Insured Unemployment) in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:39-06,1990-01-06,2026-12-05,7258.0,469
-IDICLAIMS,Initial Claims in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:34-06,1990-01-06,2026-12-12,1429.0,469
+IDCCLAIMS,Continued Claims (Insured Unemployment) in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:40-06,1990-01-06,2026-12-12,7738.0,469
+IDICLAIMS,Initial Claims in Idaho,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:44-06,1990-01-06,2026-12-19,1827.0,469
 IDUR,Unemployment Rate in Idaho,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:49:27-06,1990-01-01,2026-11-01,3.7,112
-ILCCLAIMS,Continued Claims (Insured Unemployment) in Illinois,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:39-06,1990-01-06,2026-12-05,90421.0,469
-ILICLAIMS,Initial Claims in Illinois,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:38-06,1990-01-06,2026-12-12,12848.0,469
+ILCCLAIMS,Continued Claims (Insured Unemployment) in Illinois,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:46-06,1990-01-06,2026-12-12,99757.0,469
+ILICLAIMS,Initial Claims in Illinois,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:45-06,1990-01-06,2026-12-19,14744.0,469
 ILUR,Unemployment Rate in Illinois,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:48:58-06,1990-01-01,2026-11-01,4.3,112
-INCCLAIMS,Continued Claims (Insured Unemployment) in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:46-06,1990-01-06,2026-12-05,18191.0,469
-INICLAIMS,Initial Claims in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:45-06,1990-01-06,2026-12-12,2747.0,469
+INCCLAIMS,Continued Claims (Insured Unemployment) in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:46-06,1990-01-06,2026-12-12,18412.0,469
+INICLAIMS,Initial Claims in Indiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:47-06,1990-01-06,2026-12-19,3353.0,469
 INUR,Unemployment Rate in Indiana,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:49:50-06,1990-01-01,2026-11-01,3.5,112
 IURNSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-24 07:34:31-06,1990-01-06,2026-12-12,1.1,180
 IURSA,Insured Unemployment Rate,Percent,"Weekly, Ending Saturday",Seasonally Adjusted,2026-12-24 07:34:31-06,1990-01-06,2026-12-12,1.1,180
@@ -117,11 +117,11 @@ JTSQUR,Quits: Total Nonfarm,Rate,Monthly,Seasonally Adjusted,2026-12-01 09:10:58
 KSCCLAIMS,Continued Claims (Insured Unemployment) in Kansas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:23-06,1990-01-06,2026-12-05,7057.0,469
 KSICLAIMS,Initial Claims in Kansas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:27-06,1990-01-06,2026-12-12,1732.0,469
 KSUR,Unemployment Rate in Kansas,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:52:44-06,1990-01-01,2026-11-01,3.9,112
-KYCCLAIMS,Continued Claims (Insured Unemployment) in Kentucky,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:53-06,1990-01-06,2026-12-05,9601.0,469
-KYICLAIMS,Initial Claims in Kentucky,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:55-06,1990-01-06,2026-12-12,2589.0,469
+KYCCLAIMS,Continued Claims (Insured Unemployment) in Kentucky,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:04-06,1990-01-06,2026-12-12,8703.0,469
+KYICLAIMS,Initial Claims in Kentucky,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:55-06,1990-01-06,2026-12-19,1970.0,469
 KYUR,Unemployment Rate in Kentucky,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:51:43-06,1990-01-01,2026-11-01,4.3,112
-LACCLAIMS,Continued Claims (Insured Unemployment) in Louisiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:52-06,1990-01-06,2026-12-05,4862.0,469
-LAICLAIMS,Initial Claims in Louisiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:53-06,1990-01-06,2026-12-12,805.0,469
+LACCLAIMS,Continued Claims (Insured Unemployment) in Louisiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:56-06,1990-01-06,2026-12-12,4936.0,469
+LAICLAIMS,Initial Claims in Louisiana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:59-06,1990-01-06,2026-12-19,1070.0,469
 LAUR,Unemployment Rate in Louisiana,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:22-06,1990-01-01,2026-11-01,3.8,112
 LNS11300060,Labor Force Participation Rate - 25-54 Yrs.,Percent,Monthly,Seasonally Adjusted,2026-12-04 07:49:16-06,1948-01-01,2026-11-01,83.5,50
 LNS12032194,"Employment Level - Part-Time for Economic Reasons, All Industries",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:49:26-06,1955-05-01,2026-11-01,4456.0,50
@@ -130,89 +130,89 @@ LNS13025703,"Of Total Unemployed, Percent Unemployed 27 Weeks & over",Percent,Mo
 LNS13026638,Unemployment Level - Permanent Job Losers,Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:49:48-06,1994-01-01,2026-11-01,1722.0,50
 LNS14000036,Unemployment Rate - 20-24 Yrs.,Percent,Monthly,Seasonally Adjusted,2026-12-04 07:49:14-06,1990-01-01,2026-11-01,7.7,50
 LNS14027662,"Unemployment Rate - Bachelor's Degree and Higher, 25 Yrs. & over",Percent,Monthly,Seasonally Adjusted,2026-12-04 07:48:23-06,1992-01-01,2026-11-01,2.4,50
-MACCLAIMS,Continued Claims (Insured Unemployment) in Massachusetts,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:58-06,1990-01-06,2026-12-05,70841.0,469
-MAICLAIMS,Initial Claims in Massachusetts,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:01-06,1990-01-06,2026-12-12,6929.0,469
+MACCLAIMS,Continued Claims (Insured Unemployment) in Massachusetts,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:55-06,1990-01-06,2026-12-12,73557.0,469
+MAICLAIMS,Initial Claims in Massachusetts,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:05-06,1990-01-06,2026-12-19,7583.0,469
 MANEMP,"All Employees, Manufacturing",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:32-06,1990-01-01,2026-11-01,12697.0,50
 MAUR,Unemployment Rate in Massachusetts,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:52:03-06,1990-01-01,2026-11-01,4.1,112
-MDCCLAIMS,Continued Claims (Insured Unemployment) in Maryland,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:32-06,1990-01-06,2026-12-05,20445.0,469
-MDICLAIMS,Initial Claims in Maryland,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:30-06,1990-01-06,2026-12-12,2194.0,469
+MDCCLAIMS,Continued Claims (Insured Unemployment) in Maryland,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:32-06,1990-01-06,2026-12-12,20445.0,469
+MDICLAIMS,Initial Claims in Maryland,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:34-06,1990-01-06,2026-12-19,2194.0,469
 MDUR,Unemployment Rate in Maryland,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:52:00-06,1990-01-01,2026-11-01,3.7,112
 MECCLAIMS,Continued Claims (Insured Unemployment) in Maine,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:23-06,1990-01-06,2026-12-05,6281.0,469
 MEICLAIMS,Initial Claims in Maine,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:24-06,1990-01-06,2026-12-12,1104.0,469
 MEUR,Unemployment Rate in Maine,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:51:41-06,1990-01-01,2026-11-01,3.3,112
-MICCLAIMS,Continued Claims (Insured Unemployment) in Michigan,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:32-06,1990-01-06,2026-12-05,50177.0,469
-MIICLAIMS,Initial Claims in Michigan,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:33-06,1990-01-06,2026-12-12,7972.0,469
+MICCLAIMS,Continued Claims (Insured Unemployment) in Michigan,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:34-06,1990-01-06,2026-12-12,46584.0,469
+MIICLAIMS,Initial Claims in Michigan,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:39-06,1990-01-06,2026-12-19,9542.0,469
 MIUR,Unemployment Rate in Michigan,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:05-06,1990-01-01,2026-11-01,4.9,112
-MNCCLAIMS,Continued Claims (Insured Unemployment) in Minnesota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:34-06,1990-01-06,2026-12-05,52343.0,469
-MNICLAIMS,Initial Claims in Minnesota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:42-06,1990-01-06,2026-12-12,6717.0,469
+MNCCLAIMS,Continued Claims (Insured Unemployment) in Minnesota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:40-06,1990-01-06,2026-12-12,54545.0,469
+MNICLAIMS,Initial Claims in Minnesota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:40-06,1990-01-06,2026-12-19,7079.0,469
 MNUR,Unemployment Rate in Minnesota,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:52:05-06,1990-01-01,2026-11-01,4.7,112
-MOCCLAIMS,Continued Claims (Insured Unemployment) in Missouri,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:35-06,1990-01-06,2026-12-05,15028.0,469
-MOICLAIMS,Initial Claims in Missouri,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:46-06,1990-01-06,2026-12-12,1639.0,469
+MOCCLAIMS,Continued Claims (Insured Unemployment) in Missouri,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:50-06,1990-01-06,2026-12-12,14214.0,469
+MOICLAIMS,Initial Claims in Missouri,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:45-06,1990-01-06,2026-12-19,2569.0,469
 MOUR,Unemployment Rate in Missouri,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:52:53-06,1990-01-01,2026-11-01,3.6,112
 MSCCLAIMS,Continued Claims (Insured Unemployment) in Mississippi,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:27-06,1990-01-06,2026-12-05,5978.0,469
 MSICLAIMS,Initial Claims in Mississippi,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:28-06,1990-01-06,2026-12-12,1179.0,469
 MSUR,Unemployment Rate in Mississippi,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:21-06,1990-01-01,2026-11-01,3.5,112
-MTCCLAIMS,Continued Claims (Insured Unemployment) in Montana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:54-06,1990-01-06,2026-12-05,7714.0,469
-MTICLAIMS,Initial Claims in Montana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:50-06,1990-01-06,2026-12-12,956.0,469
+MTCCLAIMS,Continued Claims (Insured Unemployment) in Montana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:53-06,1990-01-06,2026-12-12,8099.0,469
+MTICLAIMS,Initial Claims in Montana,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:53-06,1990-01-06,2026-12-19,1024.0,469
 MTUR,Unemployment Rate in Montana,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:09-06,1990-01-01,2026-11-01,3.0,112
-NCCCLAIMS,Continued Claims (Insured Unemployment) in North Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:48-06,1990-01-06,2026-12-05,16335.0,469
-NCICLAIMS,Initial Claims in North Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:54-06,1990-01-06,2026-12-12,2798.0,469
+NCCCLAIMS,Continued Claims (Insured Unemployment) in North Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:55-06,1990-01-06,2026-12-12,16803.0,469
+NCICLAIMS,Initial Claims in North Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:57-06,1990-01-06,2026-12-19,2458.0,469
 NCUR,Unemployment Rate in North Carolina,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:52:12-06,1990-01-01,2026-11-01,3.4,112
-NDCCLAIMS,Continued Claims (Insured Unemployment) in North Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:54-06,1990-01-06,2026-12-05,3150.0,469
-NDICLAIMS,Initial Claims in North Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:02-06,1990-01-06,2026-12-12,994.0,469
+NDCCLAIMS,Continued Claims (Insured Unemployment) in North Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:00-06,1990-01-06,2026-12-12,3760.0,469
+NDICLAIMS,Initial Claims in North Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:59-06,1990-01-06,2026-12-19,990.0,469
 NDUR,Unemployment Rate in North Dakota,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:08-06,1990-01-01,2026-11-01,2.3,112
 NECCLAIMS,Continued Claims (Insured Unemployment) in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:03-06,1990-01-06,2026-12-05,4564.0,469
 NEICLAIMS,Initial Claims in Nebraska,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:02-06,1990-01-06,2026-12-12,974.0,469
 NEUR,Unemployment Rate in Nebraska,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:03-06,1990-01-01,2026-11-01,2.8,112
 NFCI,Chicago Fed National Financial Conditions Index,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-23 07:37:16-06,1990-01-05,2026-12-18,-0.438,221
 NFCICREDIT,Chicago Fed National Financial Conditions Credit Subindex,Index,"Weekly, Ending Friday",Not Seasonally Adjusted,2026-12-23 07:37:48-06,1990-01-05,2026-12-18,0.009,221
-NHCCLAIMS,Continued Claims (Insured Unemployment) in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:26-06,1990-01-06,2026-12-05,3554.0,469
-NHICLAIMS,Initial Claims in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:26-06,1990-01-06,2026-12-12,437.0,469
+NHCCLAIMS,Continued Claims (Insured Unemployment) in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:30-06,1990-01-06,2026-12-12,3624.0,469
+NHICLAIMS,Initial Claims in New Hampshire,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:30-06,1990-01-06,2026-12-19,427.0,469
 NHUR,Unemployment Rate in New Hampshire,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:53:07-06,1990-01-01,2026-11-01,2.3,112
-NJCCLAIMS,Continued Claims (Insured Unemployment) in New Jersey,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:29-06,1990-01-06,2026-12-05,93040.0,469
-NJICLAIMS,Initial Claims in New Jersey,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:30-06,1990-01-06,2026-12-12,10403.0,469
+NJCCLAIMS,Continued Claims (Insured Unemployment) in New Jersey,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:39-06,1990-01-06,2026-12-12,92516.0,469
+NJICLAIMS,Initial Claims in New Jersey,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:35-06,1990-01-06,2026-12-19,12641.0,469
 NJUR,Unemployment Rate in New Jersey,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:48-06,1990-01-01,2026-11-01,4.1,112
-NMCCLAIMS,Continued Claims (Insured Unemployment) in New Mexico,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:29-06,1990-01-06,2026-12-05,8887.0,469
-NMICLAIMS,Initial Claims in New Mexico,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:37-06,1990-01-06,2026-12-12,781.0,469
+NMCCLAIMS,Continued Claims (Insured Unemployment) in New Mexico,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:33-06,1990-01-06,2026-12-12,9097.0,469
+NMICLAIMS,Initial Claims in New Mexico,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:42-06,1990-01-06,2026-12-19,739.0,469
 NMUR,Unemployment Rate in New Mexico,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:14-06,1990-01-01,2026-11-01,4.7,112
-NVCCLAIMS,Continued Claims (Insured Unemployment) in Nevada,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:36-06,1990-01-06,2026-12-05,24535.0,469
-NVICLAIMS,Initial Claims in Nevada,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:42-06,1990-01-06,2026-12-12,3220.0,469
+NVCCLAIMS,Continued Claims (Insured Unemployment) in Nevada,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:46-06,1990-01-06,2026-12-12,25682.0,469
+NVICLAIMS,Initial Claims in Nevada,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:48-06,1990-01-06,2026-12-19,3724.0,469
 NVUR,Unemployment Rate in Nevada,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:57-06,1990-01-01,2026-11-01,4.6,112
-NYCCLAIMS,Continued Claims (Insured Unemployment) in New York,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:41-06,1990-01-06,2026-12-05,150184.0,469
-NYICLAIMS,Initial Claims in New York,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:44-06,1990-01-06,2026-12-12,14054.0,469
+NYCCLAIMS,Continued Claims (Insured Unemployment) in New York,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:57-06,1990-01-06,2026-12-12,149762.0,469
+NYICLAIMS,Initial Claims in New York,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:58-06,1990-01-06,2026-12-19,9952.0,469
 NYUR,Unemployment Rate in New York,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:43-06,1990-01-01,2026-11-01,4.1,112
-OHCCLAIMS,Continued Claims (Insured Unemployment) in Ohio,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:52-06,1990-01-06,2026-12-05,43133.0,469
-OHICLAIMS,Initial Claims in Ohio,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:42-06,1990-01-06,2026-12-12,7039.0,469
+OHCCLAIMS,Continued Claims (Insured Unemployment) in Ohio,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:49-06,1990-01-06,2026-12-12,45445.0,469
+OHICLAIMS,Initial Claims in Ohio,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:04-06,1990-01-06,2026-12-19,7914.0,469
 OHUR,Unemployment Rate in Ohio,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:55:07-06,1990-01-01,2026-11-01,3.4,112
-OKCCLAIMS,Continued Claims (Insured Unemployment) in Oklahoma,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:52-06,1990-01-06,2026-12-05,8760.0,469
-OKICLAIMS,Initial Claims in Oklahoma,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:57-06,1990-01-06,2026-12-12,961.0,469
+OKCCLAIMS,Continued Claims (Insured Unemployment) in Oklahoma,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:47-06,1990-01-06,2026-12-12,8572.0,469
+OKICLAIMS,Initial Claims in Oklahoma,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:57-06,1990-01-06,2026-12-19,1467.0,469
 OKUR,Unemployment Rate in Oklahoma,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:55:41-06,1990-01-01,2026-11-01,4.0,112
-ORCCLAIMS,Continued Claims (Insured Unemployment) in Oregon,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:46-06,1990-01-06,2026-12-05,34676.0,469
-ORICLAIMS,Initial Claims in Oregon,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:56-06,1990-01-06,2026-12-12,5129.0,469
+ORCCLAIMS,Continued Claims (Insured Unemployment) in Oregon,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:51-06,1990-01-06,2026-12-12,34983.0,469
+ORICLAIMS,Initial Claims in Oregon,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:55-06,1990-01-06,2026-12-19,5773.0,469
 ORUR,Unemployment Rate in Oregon,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:40-06,1990-01-01,2026-11-01,4.7,112
-PACCLAIMS,Continued Claims (Insured Unemployment) in Pennsylvania,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:58-06,1990-01-06,2026-12-05,86919.0,469
-PAICLAIMS,Initial Claims in Pennsylvania,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:02-06,1990-01-06,2026-12-12,11145.0,469
+PACCLAIMS,Continued Claims (Insured Unemployment) in Pennsylvania,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:03-06,1990-01-06,2026-12-12,86391.0,469
+PAICLAIMS,Initial Claims in Pennsylvania,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:06-06,1990-01-06,2026-12-19,12433.0,469
 PAUR,Unemployment Rate in Pennsylvania,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:59-06,1990-01-01,2026-11-01,3.4,112
 PAYEMS,"All Employees, Total Nonfarm",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:38-06,1948-01-01,2026-11-01,159209.0,50
 PCEPILFE,Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index),Index 2017=100,Monthly,Seasonally Adjusted,2026-12-23 07:42:35-06,1959-01-01,2026-11-01,131.71,54
 PERMIT,New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units,Thousands of Units,Monthly,Seasonally Adjusted Annual Rate,2026-12-23 09:03:32-06,1990-01-01,2026-11-01,1214.0,27
 PSAVERT,Personal Saving Rate,Percent,Monthly,Seasonally Adjusted Annual Rate,2026-12-23 07:42:48-06,1959-01-01,2026-11-01,4.2,54
 RECPROUSM156N,Smoothed U.S. Recession Probabilities,Percent,Monthly,Not Seasonally Adjusted,2026-12-01 07:02:42-06,1967-06-01,2026-10-01,1.18,261
-RICCLAIMS,Continued Claims (Insured Unemployment) in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:31-06,1990-01-06,2026-12-05,8682.0,469
-RIICLAIMS,Initial Claims in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:29-06,1990-01-06,2026-12-12,1064.0,469
+RICCLAIMS,Continued Claims (Insured Unemployment) in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:31-06,1990-01-06,2026-12-12,9093.0,469
+RIICLAIMS,Initial Claims in Rhode Island,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:31-06,1990-01-06,2026-12-19,1252.0,469
 RIUR,Unemployment Rate in Rhode Island,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:54:08-06,1990-01-01,2026-11-01,3.4,112
 RSAFS,Advance Retail Sales: Retail Trade and Food Services,Millions of Dollars,Monthly,Seasonally Adjusted,2026-12-16 07:37:29-06,1992-01-01,2026-11-01,748738.0,9
 SAHMREALTIME,Real-time Sahm Rule Recession Indicator,Percentage Points,Monthly,Seasonally Adjusted,2026-12-04 07:55:26-06,1959-12-01,2026-11-01,-0.03,456
-SCCCLAIMS,Continued Claims (Insured Unemployment) in South Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:31-06,1990-01-06,2026-12-05,13673.0,469
-SCICLAIMS,Initial Claims in South Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:38-06,1990-01-06,2026-12-12,1931.0,469
+SCCCLAIMS,Continued Claims (Insured Unemployment) in South Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:33-06,1990-01-06,2026-12-12,13876.0,469
+SCICLAIMS,Initial Claims in South Carolina,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:37-06,1990-01-06,2026-12-19,2140.0,469
 SCUR,Unemployment Rate in South Carolina,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:55:09-06,1990-01-01,2026-11-01,3.9,112
-SDCCLAIMS,Continued Claims (Insured Unemployment) in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:37-06,1990-01-06,2026-12-05,1723.0,469
-SDICLAIMS,Initial Claims in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:39-06,1990-01-06,2026-12-12,396.0,469
+SDCCLAIMS,Continued Claims (Insured Unemployment) in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:35-06,1990-01-06,2026-12-12,1936.0,469
+SDICLAIMS,Initial Claims in South Dakota,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:41-06,1990-01-06,2026-12-19,509.0,469
 SDUR,Unemployment Rate in South Dakota,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:55:06-06,1990-01-01,2026-11-01,2.0,112
-T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-23 16:03:30-06,1990-01-01,2026-12-23,0.57,304
+T10Y3M,10-Year Treasury Constant Maturity Minus 3-Month Treasury Constant Maturity,Percent,Daily,Not Seasonally Adjusted,2026-12-24 16:03:35-06,1990-01-01,2026-12-24,0.58,304
 TEMPHELPS,"All Employees, Temporary Help Services",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:17-06,1990-01-01,2026-11-01,2510.1,50
-TNCCLAIMS,Continued Claims (Insured Unemployment) in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:43-06,1990-01-06,2026-12-05,12708.0,469
-TNICLAIMS,Initial Claims in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:44-06,1990-01-06,2026-12-12,4668.0,469
+TNCCLAIMS,Continued Claims (Insured Unemployment) in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:44-06,1990-01-06,2026-12-12,14862.0,469
+TNICLAIMS,Initial Claims in Tennessee,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:43-06,1990-01-06,2026-12-19,3113.0,469
 TNUR,Unemployment Rate in Tennessee,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:57:32-06,1990-01-01,2026-11-01,3.5,112
 TXCCLAIMS,Continued Claims (Insured Unemployment) in Texas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:45-06,1990-01-06,2026-12-05,109902.0,469
 TXICLAIMS,Initial Claims in Texas,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:48-06,1990-01-06,2026-12-12,7639.0,469
@@ -233,23 +233,23 @@ USPBS,"All Employees, Professional and Business Services",Thousands of Persons,M
 USPRIV,"All Employees, Total Private",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:50:37-06,1990-01-01,2026-11-01,135892.0,50
 USREC,NBER based Recession Indicators for the United States from the Period following the Peak through the Trough,+1 or 0,Monthly,Not Seasonally Adjusted,2026-12-01 18:02:58-06,1854-12-01,2026-11-01,0.0,242
 USTRADE,"All Employees, Retail Trade",Thousands of Persons,Monthly,Seasonally Adjusted,2026-12-04 07:49:59-06,1990-01-01,2026-11-01,15475.1,50
-UTCCLAIMS,Continued Claims (Insured Unemployment) in Utah,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:53-06,1990-01-06,2026-12-05,13207.0,469
-UTICLAIMS,Initial Claims in Utah,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:54-06,1990-01-06,2026-12-12,2026.0,469
+UTCCLAIMS,Continued Claims (Insured Unemployment) in Utah,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:49-06,1990-01-06,2026-12-12,13689.0,469
+UTICLAIMS,Initial Claims in Utah,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:54-06,1990-01-06,2026-12-19,1845.0,469
 UTUR,Unemployment Rate in Utah,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:57:38-06,1990-01-01,2026-11-01,3.4,112
-VACCLAIMS,Continued Claims (Insured Unemployment) in Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:46-06,1990-01-06,2026-12-05,18712.0,469
-VAICLAIMS,Initial Claims in Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:53-06,1990-01-06,2026-12-12,2559.0,469
+VACCLAIMS,Continued Claims (Insured Unemployment) in Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:54-06,1990-01-06,2026-12-12,19050.0,469
+VAICLAIMS,Initial Claims in Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:49-06,1990-01-06,2026-12-19,2473.0,469
 VAUR,Unemployment Rate in Virginia,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:57:27-06,1990-01-01,2026-11-01,3.6,112
-VTCCLAIMS,Continued Claims (Insured Unemployment) in Vermont,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:57-06,1990-01-06,2026-12-05,2879.0,469
-VTICLAIMS,Initial Claims in Vermont,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:03-06,1990-01-06,2026-12-12,614.0,469
+VTCCLAIMS,Continued Claims (Insured Unemployment) in Vermont,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:05-06,1990-01-06,2026-12-12,3026.0,469
+VTICLAIMS,Initial Claims in Vermont,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:56-06,1990-01-06,2026-12-19,555.0,469
 VTUR,Unemployment Rate in Vermont,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:57:12-06,1990-01-01,2026-11-01,2.6,112
-WACCLAIMS,Continued Claims (Insured Unemployment) in Washington,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:50-06,1990-01-06,2026-12-05,78385.0,469
-WAICLAIMS,Initial Claims in Washington,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:39:04-06,1990-01-06,2026-12-12,5815.0,469
+WACCLAIMS,Continued Claims (Insured Unemployment) in Washington,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:03-06,1990-01-06,2026-12-12,79321.0,469
+WAICLAIMS,Initial Claims in Washington,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:40:03-06,1990-01-06,2026-12-19,6872.0,469
 WAUR,Unemployment Rate in Washington,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:58:30-06,1990-01-01,2026-11-01,4.6,112
-WICCLAIMS,Continued Claims (Insured Unemployment) in Wisconsin,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:25-06,1990-01-06,2026-12-05,19404.0,469
-WIICLAIMS,Initial Claims in Wisconsin,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:24-06,1990-01-06,2026-12-12,3215.0,469
+WICCLAIMS,Continued Claims (Insured Unemployment) in Wisconsin,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:28-06,1990-01-06,2026-12-12,23195.0,469
+WIICLAIMS,Initial Claims in Wisconsin,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:33-06,1990-01-06,2026-12-19,4732.0,469
 WIUR,Unemployment Rate in Wisconsin,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:57:37-06,1990-01-01,2026-11-01,3.3,112
-WVCCLAIMS,Continued Claims (Insured Unemployment) in West Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:25-06,1990-01-06,2026-12-05,6939.0,469
-WVICLAIMS,Initial Claims in West Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-18 07:38:27-06,1990-01-06,2026-12-12,1481.0,469
+WVCCLAIMS,Continued Claims (Insured Unemployment) in West Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:29-06,1990-01-06,2026-12-12,6815.0,469
+WVICLAIMS,Initial Claims in West Virginia,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-25 07:39:36-06,1990-01-06,2026-12-19,1316.0,469
 WVUR,Unemployment Rate in West Virginia,Percent,Monthly,Seasonally Adjusted,2026-12-18 09:58:41-06,1990-01-01,2026-11-01,3.9,112
 WYCCLAIMS,Continued Claims (Insured Unemployment) in Wyoming,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:24-06,1990-01-06,2026-12-05,1797.0,469
 WYICLAIMS,Initial Claims in Wyoming,Number,"Weekly, Ending Saturday",Not Seasonally Adjusted,2026-12-21 07:38:27-06,1990-01-06,2026-12-12,432.0,469
