@@ -1,0 +1,1189 @@
+measure,change_in,episode,months_since_low,month,value,change_since_low
+Unemployment rate,points,Today,-12,2022-05-01,3.6,0.1
+Unemployment rate,points,Today,-11,2022-06-01,3.6,0.1
+Unemployment rate,points,Today,-10,2022-07-01,3.5,-0.0
+Unemployment rate,points,Today,-9,2022-08-01,3.6,0.1
+Unemployment rate,points,Today,-8,2022-09-01,3.5,-0.0
+Unemployment rate,points,Today,-7,2022-10-01,3.6,0.1
+Unemployment rate,points,Today,-6,2022-11-01,3.6,0.1
+Unemployment rate,points,Today,-5,2022-12-01,3.5,-0.0
+Unemployment rate,points,Today,-4,2023-01-01,3.5,-0.0
+Unemployment rate,points,Today,-3,2023-02-01,3.6,0.1
+Unemployment rate,points,Today,-2,2023-03-01,3.5,-0.0
+Unemployment rate,points,Today,-1,2023-04-01,3.4,-0.1
+Unemployment rate,points,Today,0,2023-05-01,3.6,0.1
+Unemployment rate,points,Today,1,2023-06-01,3.6,0.1
+Unemployment rate,points,Today,2,2023-07-01,3.5,-0.0
+Unemployment rate,points,Today,3,2023-08-01,3.7,0.2
+Unemployment rate,points,Today,4,2023-09-01,3.7,0.2
+Unemployment rate,points,Today,5,2023-10-01,3.9,0.4
+Unemployment rate,points,Today,6,2023-11-01,3.7,0.2
+Unemployment rate,points,Today,7,2023-12-01,3.8,0.3
+Unemployment rate,points,Today,8,2024-01-01,3.7,0.2
+Unemployment rate,points,Today,9,2024-02-01,3.9,0.4
+Unemployment rate,points,Today,10,2024-03-01,3.9,0.4
+Unemployment rate,points,Today,11,2024-04-01,3.9,0.4
+Unemployment rate,points,Today,12,2024-05-01,3.9,0.4
+Unemployment rate,points,Today,13,2024-06-01,4.1,0.6
+Unemployment rate,points,Today,14,2024-07-01,4.2,0.7
+Unemployment rate,points,Today,15,2024-08-01,4.2,0.7
+Unemployment rate,points,Today,16,2024-09-01,4.1,0.6
+Unemployment rate,points,Today,17,2024-10-01,4.1,0.6
+Unemployment rate,points,Today,18,2024-11-01,4.2,0.7
+Unemployment rate,points,Today,19,2024-12-01,4.1,0.6
+Unemployment rate,points,Today,20,2025-01-01,4.0,0.5
+Unemployment rate,points,Today,21,2025-02-01,4.2,0.7
+Unemployment rate,points,Today,22,2025-03-01,4.2,0.7
+Unemployment rate,points,Today,23,2025-04-01,4.2,0.7
+Unemployment rate,points,Today,24,2025-05-01,4.3,0.8
+Unemployment rate,points,Today,25,2025-06-01,4.1,0.6
+Unemployment rate,points,Today,26,2025-07-01,4.3,0.8
+Unemployment rate,points,Today,27,2025-08-01,4.3,0.8
+Unemployment rate,points,Today,28,2025-09-01,4.4,0.9
+Unemployment rate,points,Today,30,2025-11-01,4.5,1.0
+Unemployment rate,points,Today,31,2025-12-01,4.4,0.9
+Unemployment rate,points,Today,32,2026-01-01,4.3,0.8
+Unemployment rate,points,Today,33,2026-02-01,4.4,0.9
+Unemployment rate,points,Today,34,2026-03-01,4.3,0.8
+Unemployment rate,points,Today,35,2026-04-01,4.3,0.8
+Unemployment rate,points,Today,36,2026-05-01,4.3,0.8
+Unemployment rate,points,Today,37,2026-06-01,4.2,0.7
+Unemployment rate,points,Today,38,2026-07-01,4.1,0.6
+Unemployment rate,points,Today,39,2026-08-01,4.1,0.6
+Unemployment rate,points,Today,40,2026-09-01,4.2,0.7
+Unemployment rate,points,Today,41,2026-10-01,4.1,0.6
+Unemployment rate,points,Today,42,2026-11-01,4.0,0.5
+Unemployment rate,points,2001,-12,1999-12-01,4.0,0.1
+Unemployment rate,points,2001,-11,2000-01-01,4.0,0.1
+Unemployment rate,points,2001,-10,2000-02-01,4.1,0.2
+Unemployment rate,points,2001,-9,2000-03-01,4.0,0.1
+Unemployment rate,points,2001,-8,2000-04-01,3.8,-0.1
+Unemployment rate,points,2001,-7,2000-05-01,4.0,0.1
+Unemployment rate,points,2001,-6,2000-06-01,4.0,0.1
+Unemployment rate,points,2001,-5,2000-07-01,4.0,0.1
+Unemployment rate,points,2001,-4,2000-08-01,4.1,0.2
+Unemployment rate,points,2001,-3,2000-09-01,3.9,0.0
+Unemployment rate,points,2001,-2,2000-10-01,3.9,0.0
+Unemployment rate,points,2001,-1,2000-11-01,3.9,0.0
+Unemployment rate,points,2001,0,2000-12-01,3.9,0.0
+Unemployment rate,points,2001,1,2001-01-01,4.2,0.3
+Unemployment rate,points,2001,2,2001-02-01,4.2,0.3
+Unemployment rate,points,2001,3,2001-03-01,4.3,0.4
+Unemployment rate,points,2001,4,2001-04-01,4.4,0.5
+Unemployment rate,points,2001,5,2001-05-01,4.3,0.4
+Unemployment rate,points,2001,6,2001-06-01,4.5,0.6
+Unemployment rate,points,2001,7,2001-07-01,4.6,0.7
+Unemployment rate,points,2001,8,2001-08-01,4.9,1.0
+Unemployment rate,points,2001,9,2001-09-01,5.0,1.1
+Unemployment rate,points,2001,10,2001-10-01,5.3,1.4
+Unemployment rate,points,2001,11,2001-11-01,5.5,1.6
+Unemployment rate,points,2001,12,2001-12-01,5.7,1.8
+Unemployment rate,points,2001,13,2002-01-01,5.7,1.8
+Unemployment rate,points,2001,14,2002-02-01,5.7,1.8
+Unemployment rate,points,2001,15,2002-03-01,5.7,1.8
+Unemployment rate,points,2001,16,2002-04-01,5.9,2.0
+Unemployment rate,points,2001,17,2002-05-01,5.8,1.9
+Unemployment rate,points,2001,18,2002-06-01,5.8,1.9
+Unemployment rate,points,2001,19,2002-07-01,5.8,1.9
+Unemployment rate,points,2001,20,2002-08-01,5.7,1.8
+Unemployment rate,points,2001,21,2002-09-01,5.7,1.8
+Unemployment rate,points,2001,22,2002-10-01,5.7,1.8
+Unemployment rate,points,2001,23,2002-11-01,5.9,2.0
+Unemployment rate,points,2001,24,2002-12-01,6.0,2.1
+Unemployment rate,points,2001,25,2003-01-01,5.8,1.9
+Unemployment rate,points,2001,26,2003-02-01,5.9,2.0
+Unemployment rate,points,2001,27,2003-03-01,5.9,2.0
+Unemployment rate,points,2001,28,2003-04-01,6.0,2.1
+Unemployment rate,points,2001,29,2003-05-01,6.1,2.2
+Unemployment rate,points,2001,30,2003-06-01,6.3,2.4
+Unemployment rate,points,2001,31,2003-07-01,6.2,2.3
+Unemployment rate,points,2001,32,2003-08-01,6.1,2.2
+Unemployment rate,points,2001,33,2003-09-01,6.1,2.2
+Unemployment rate,points,2001,34,2003-10-01,6.0,2.1
+Unemployment rate,points,2001,35,2003-11-01,5.8,1.9
+Unemployment rate,points,2001,36,2003-12-01,5.7,1.8
+Unemployment rate,points,2001,37,2004-01-01,5.7,1.8
+Unemployment rate,points,2001,38,2004-02-01,5.6,1.7
+Unemployment rate,points,2001,39,2004-03-01,5.8,1.9
+Unemployment rate,points,2001,40,2004-04-01,5.6,1.7
+Unemployment rate,points,2001,41,2004-05-01,5.6,1.7
+Unemployment rate,points,2001,42,2004-06-01,5.6,1.7
+Unemployment rate,points,2001,43,2004-07-01,5.5,1.6
+Unemployment rate,points,2001,44,2004-08-01,5.4,1.5
+Unemployment rate,points,2001,45,2004-09-01,5.4,1.5
+Unemployment rate,points,2001,46,2004-10-01,5.5,1.6
+Unemployment rate,points,2001,47,2004-11-01,5.4,1.5
+Unemployment rate,points,2001,48,2004-12-01,5.4,1.5
+Unemployment rate,points,2008,-12,2006-05-01,4.6,0.167
+Unemployment rate,points,2008,-11,2006-06-01,4.6,0.167
+Unemployment rate,points,2008,-10,2006-07-01,4.7,0.267
+Unemployment rate,points,2008,-9,2006-08-01,4.7,0.267
+Unemployment rate,points,2008,-8,2006-09-01,4.5,0.067
+Unemployment rate,points,2008,-7,2006-10-01,4.4,-0.033
+Unemployment rate,points,2008,-6,2006-11-01,4.5,0.067
+Unemployment rate,points,2008,-5,2006-12-01,4.4,-0.033
+Unemployment rate,points,2008,-4,2007-01-01,4.6,0.167
+Unemployment rate,points,2008,-3,2007-02-01,4.5,0.067
+Unemployment rate,points,2008,-2,2007-03-01,4.4,-0.033
+Unemployment rate,points,2008,-1,2007-04-01,4.5,0.067
+Unemployment rate,points,2008,0,2007-05-01,4.4,-0.033
+Unemployment rate,points,2008,1,2007-06-01,4.6,0.167
+Unemployment rate,points,2008,2,2007-07-01,4.7,0.267
+Unemployment rate,points,2008,3,2007-08-01,4.6,0.167
+Unemployment rate,points,2008,4,2007-09-01,4.7,0.267
+Unemployment rate,points,2008,5,2007-10-01,4.7,0.267
+Unemployment rate,points,2008,6,2007-11-01,4.7,0.267
+Unemployment rate,points,2008,7,2007-12-01,5.0,0.567
+Unemployment rate,points,2008,8,2008-01-01,5.0,0.567
+Unemployment rate,points,2008,9,2008-02-01,4.9,0.467
+Unemployment rate,points,2008,10,2008-03-01,5.1,0.667
+Unemployment rate,points,2008,11,2008-04-01,5.0,0.567
+Unemployment rate,points,2008,12,2008-05-01,5.4,0.967
+Unemployment rate,points,2008,13,2008-06-01,5.6,1.167
+Unemployment rate,points,2008,14,2008-07-01,5.8,1.367
+Unemployment rate,points,2008,15,2008-08-01,6.1,1.667
+Unemployment rate,points,2008,16,2008-09-01,6.1,1.667
+Unemployment rate,points,2008,17,2008-10-01,6.5,2.067
+Unemployment rate,points,2008,18,2008-11-01,6.8,2.367
+Unemployment rate,points,2008,19,2008-12-01,7.3,2.867
+Unemployment rate,points,2008,20,2009-01-01,7.8,3.367
+Unemployment rate,points,2008,21,2009-02-01,8.3,3.867
+Unemployment rate,points,2008,22,2009-03-01,8.7,4.267
+Unemployment rate,points,2008,23,2009-04-01,9.0,4.567
+Unemployment rate,points,2008,24,2009-05-01,9.4,4.967
+Unemployment rate,points,2008,25,2009-06-01,9.5,5.067
+Unemployment rate,points,2008,26,2009-07-01,9.5,5.067
+Unemployment rate,points,2008,27,2009-08-01,9.6,5.167
+Unemployment rate,points,2008,28,2009-09-01,9.8,5.367
+Unemployment rate,points,2008,29,2009-10-01,10.0,5.567
+Unemployment rate,points,2008,30,2009-11-01,9.9,5.467
+Unemployment rate,points,2008,31,2009-12-01,9.9,5.467
+Unemployment rate,points,2008,32,2010-01-01,9.8,5.367
+Unemployment rate,points,2008,33,2010-02-01,9.8,5.367
+Unemployment rate,points,2008,34,2010-03-01,9.9,5.467
+Unemployment rate,points,2008,35,2010-04-01,9.9,5.467
+Unemployment rate,points,2008,36,2010-05-01,9.6,5.167
+Unemployment rate,points,2008,37,2010-06-01,9.4,4.967
+Unemployment rate,points,2008,38,2010-07-01,9.4,4.967
+Unemployment rate,points,2008,39,2010-08-01,9.5,5.067
+Unemployment rate,points,2008,40,2010-09-01,9.5,5.067
+Unemployment rate,points,2008,41,2010-10-01,9.4,4.967
+Unemployment rate,points,2008,42,2010-11-01,9.8,5.367
+Unemployment rate,points,2008,43,2010-12-01,9.3,4.867
+Unemployment rate,points,2008,44,2011-01-01,9.1,4.667
+Unemployment rate,points,2008,45,2011-02-01,9.0,4.567
+Unemployment rate,points,2008,46,2011-03-01,9.0,4.567
+Unemployment rate,points,2008,47,2011-04-01,9.1,4.667
+Unemployment rate,points,2008,48,2011-05-01,9.0,4.567
+Unemployment rate,points,2020,-12,2019-02-01,3.8,0.233
+Unemployment rate,points,2020,-11,2019-03-01,3.8,0.233
+Unemployment rate,points,2020,-10,2019-04-01,3.7,0.133
+Unemployment rate,points,2020,-9,2019-05-01,3.6,0.033
+Unemployment rate,points,2020,-8,2019-06-01,3.6,0.033
+Unemployment rate,points,2020,-7,2019-07-01,3.7,0.133
+Unemployment rate,points,2020,-6,2019-08-01,3.6,0.033
+Unemployment rate,points,2020,-5,2019-09-01,3.5,-0.067
+Unemployment rate,points,2020,-4,2019-10-01,3.6,0.033
+Unemployment rate,points,2020,-3,2019-11-01,3.6,0.033
+Unemployment rate,points,2020,-2,2019-12-01,3.6,0.033
+Unemployment rate,points,2020,-1,2020-01-01,3.6,0.033
+Unemployment rate,points,2020,0,2020-02-01,3.5,-0.067
+Unemployment rate,points,2020,1,2020-03-01,4.4,0.833
+Unemployment rate,points,2020,2,2020-04-01,14.8,11.233
+Unemployment rate,points,2020,3,2020-05-01,13.2,9.633
+Unemployment rate,points,2020,4,2020-06-01,11.0,7.433
+Unemployment rate,points,2020,5,2020-07-01,10.2,6.633
+Unemployment rate,points,2020,6,2020-08-01,8.4,4.833
+Unemployment rate,points,2020,7,2020-09-01,7.8,4.233
+Unemployment rate,points,2020,8,2020-10-01,6.9,3.333
+Unemployment rate,points,2020,9,2020-11-01,6.7,3.133
+Unemployment rate,points,2020,10,2020-12-01,6.7,3.133
+Unemployment rate,points,2020,11,2021-01-01,6.4,2.833
+Unemployment rate,points,2020,12,2021-02-01,6.2,2.633
+Unemployment rate,points,2020,13,2021-03-01,6.1,2.533
+Unemployment rate,points,2020,14,2021-04-01,6.1,2.533
+Unemployment rate,points,2020,15,2021-05-01,5.8,2.233
+Unemployment rate,points,2020,16,2021-06-01,5.9,2.333
+Unemployment rate,points,2020,17,2021-07-01,5.4,1.833
+Unemployment rate,points,2020,18,2021-08-01,5.1,1.533
+Unemployment rate,points,2020,19,2021-09-01,4.7,1.133
+Unemployment rate,points,2020,20,2021-10-01,4.5,0.933
+Unemployment rate,points,2020,21,2021-11-01,4.1,0.533
+Unemployment rate,points,2020,22,2021-12-01,3.9,0.333
+Unemployment rate,points,2020,23,2022-01-01,4.0,0.433
+Unemployment rate,points,2020,24,2022-02-01,3.9,0.333
+Unemployment rate,points,2020,25,2022-03-01,3.7,0.133
+Unemployment rate,points,2020,26,2022-04-01,3.7,0.133
+Unemployment rate,points,2020,27,2022-05-01,3.6,0.033
+Unemployment rate,points,2020,28,2022-06-01,3.6,0.033
+Unemployment rate,points,2020,29,2022-07-01,3.5,-0.067
+Unemployment rate,points,2020,30,2022-08-01,3.6,0.033
+Unemployment rate,points,2020,31,2022-09-01,3.5,-0.067
+Unemployment rate,points,2020,32,2022-10-01,3.6,0.033
+Unemployment rate,points,2020,33,2022-11-01,3.6,0.033
+Unemployment rate,points,2020,34,2022-12-01,3.5,-0.067
+Unemployment rate,points,2020,35,2023-01-01,3.5,-0.067
+Unemployment rate,points,2020,36,2023-02-01,3.6,0.033
+Unemployment rate,points,2020,37,2023-03-01,3.5,-0.067
+Unemployment rate,points,2020,38,2023-04-01,3.4,-0.167
+Unemployment rate,points,2020,39,2023-05-01,3.6,0.033
+Unemployment rate,points,2020,40,2023-06-01,3.6,0.033
+Unemployment rate,points,2020,41,2023-07-01,3.5,-0.067
+Unemployment rate,points,2020,42,2023-08-01,3.7,0.133
+Unemployment rate,points,2020,43,2023-09-01,3.7,0.133
+Unemployment rate,points,2020,44,2023-10-01,3.9,0.333
+Unemployment rate,points,2020,45,2023-11-01,3.7,0.133
+Unemployment rate,points,2020,46,2023-12-01,3.8,0.233
+Unemployment rate,points,2020,47,2024-01-01,3.7,0.133
+Unemployment rate,points,2020,48,2024-02-01,3.9,0.333
+New claims rate,%,Today,-12,2022-05-01,14.98,-2.048
+New claims rate,%,Today,-11,2022-06-01,15.175,-0.773
+New claims rate,%,Today,-10,2022-07-01,15.39,0.633
+New claims rate,%,Today,-9,2022-08-01,15.2725,-0.135
+New claims rate,%,Today,-8,2022-09-01,13.93,-8.914
+New claims rate,%,Today,-7,2022-10-01,14.104,-7.776
+New claims rate,%,Today,-6,2022-11-01,14.6725,-4.058
+New claims rate,%,Today,-5,2022-12-01,14.494,-5.226
+New claims rate,%,Today,-4,2023-01-01,14.075,-7.965
+New claims rate,%,Today,-3,2023-02-01,14.7825,-3.339
+New claims rate,%,Today,-2,2023-03-01,15.7625,3.069
+New claims rate,%,Today,-1,2023-04-01,14.732,-3.669
+New claims rate,%,Today,0,2023-05-01,15.385,0.6
+New claims rate,%,Today,1,2023-06-01,17.0725,11.635
+New claims rate,%,Today,2,2023-07-01,15.884,3.863
+New claims rate,%,Today,3,2023-08-01,16.5475,8.202
+New claims rate,%,Today,4,2023-09-01,14.766,-3.447
+New claims rate,%,Today,5,2023-10-01,14.0975,-7.818
+New claims rate,%,Today,6,2023-11-01,14.625,-4.369
+New claims rate,%,Today,7,2023-12-01,13.936,-8.874
+New claims rate,%,Today,8,2024-01-01,14.105,-7.769
+New claims rate,%,Today,9,2024-02-01,14.0075,-8.407
+New claims rate,%,Today,10,2024-03-01,14.354,-6.141
+New claims rate,%,Today,11,2024-04-01,13.9675,-8.668
+New claims rate,%,Today,12,2024-05-01,14.75,-3.552
+New claims rate,%,Today,13,2024-06-01,15.598,1.993
+New claims rate,%,Today,14,2024-07-01,15.7,2.66
+New claims rate,%,Today,15,2024-08-01,15.26,-0.217
+New claims rate,%,Today,16,2024-09-01,14.8575,-2.849
+New claims rate,%,Today,17,2024-10-01,15.5775,1.859
+New claims rate,%,Today,18,2024-11-01,14.454,-5.487
+New claims rate,%,Today,19,2024-12-01,14.69,-3.944
+New claims rate,%,Today,20,2025-01-01,14.135,-7.573
+New claims rate,%,Today,21,2025-02-01,14.795,-3.257
+New claims rate,%,Today,22,2025-03-01,14.664,-4.114
+New claims rate,%,Today,23,2025-04-01,14.8075,-3.176
+New claims rate,%,Today,24,2025-05-01,15.202,-0.596
+New claims rate,%,Today,25,2025-06-01,15.675,2.497
+New claims rate,%,Today,26,2025-07-01,14.4925,-5.235
+New claims rate,%,Today,27,2025-08-01,15.024,-1.76
+New claims rate,%,Today,28,2025-09-01,15.3125,0.126
+New claims rate,%,Today,29,2025-10-01,14.8025,-3.208
+New claims rate,%,Today,30,2025-11-01,14.516,-5.082
+New claims rate,%,Today,31,2025-12-01,14.3125,-6.412
+New claims rate,%,Today,32,2026-01-01,13.804,-9.737
+New claims rate,%,Today,33,2026-02-01,14.0625,-8.047
+New claims rate,%,Today,34,2026-03-01,13.5575,-11.349
+New claims rate,%,Today,35,2026-04-01,13.53,-11.529
+New claims rate,%,Today,36,2026-05-01,13.782,-9.881
+New claims rate,%,Today,37,2026-06-01,14.49,-5.252
+New claims rate,%,Today,38,2026-07-01,13.2225,-13.54
+New claims rate,%,Today,39,2026-08-01,13.398,-12.392
+New claims rate,%,Today,40,2026-09-01,13.04,-14.733
+New claims rate,%,Today,41,2026-10-01,12.72,-16.826
+New claims rate,%,Today,42,2026-11-01,12.6025,-17.594
+New claims rate,%,2001,-12,1999-12-01,22.6,-12.883
+New claims rate,%,2001,-11,2000-01-01,23.292,-10.216
+New claims rate,%,2001,-10,2000-02-01,23.7225,-8.556
+New claims rate,%,2001,-9,2000-03-01,22.1875,-14.473
+New claims rate,%,2001,-8,2000-04-01,21.786,-16.021
+New claims rate,%,2001,-7,2000-05-01,22.64,-12.729
+New claims rate,%,2001,-6,2000-06-01,23.34,-10.031
+New claims rate,%,2001,-5,2000-07-01,23.54,-9.26
+New claims rate,%,2001,-4,2000-08-01,24.95,-3.825
+New claims rate,%,2001,-3,2000-09-01,23.952,-7.672
+New claims rate,%,2001,-2,2000-10-01,23.8725,-7.978
+New claims rate,%,2001,-1,2000-11-01,26.51,2.189
+New claims rate,%,2001,0,2000-12-01,27.444,5.789
+New claims rate,%,2001,1,2001-01-01,26.805,3.326
+New claims rate,%,2001,2,2001-02-01,29.2675,12.818
+New claims rate,%,2001,3,2001-03-01,30.524,17.662
+New claims rate,%,2001,4,2001-04-01,31.12,19.959
+New claims rate,%,2001,5,2001-05-01,30.9425,19.275
+New claims rate,%,2001,6,2001-06-01,31.154,20.09
+New claims rate,%,2001,7,2001-07-01,31.065,19.747
+New claims rate,%,2001,8,2001-08-01,31.065,19.747
+New claims rate,%,2001,9,2001-09-01,33.954,30.883
+New claims rate,%,2001,10,2001-10-01,37.4125,44.215
+New claims rate,%,2001,11,2001-11-01,34.825,34.241
+New claims rate,%,2001,12,2001-12-01,32.432,25.017
+New claims rate,%,2001,13,2002-01-01,31.7475,22.378
+New claims rate,%,2001,14,2002-02-01,31.0075,19.525
+New claims rate,%,2001,15,2002-03-01,32.282,24.438
+New claims rate,%,2001,16,2002-04-01,33.415,28.806
+New claims rate,%,2001,17,2002-05-01,31.8375,22.725
+New claims rate,%,2001,18,2002-06-01,30.14,16.182
+New claims rate,%,2001,19,2002-07-01,30.1675,16.288
+New claims rate,%,2001,20,2002-08-01,30.764,18.587
+New claims rate,%,2001,21,2002-09-01,32.005,23.371
+New claims rate,%,2001,22,2002-10-01,31.9875,23.303
+New claims rate,%,2001,23,2002-11-01,30.788,18.679
+New claims rate,%,2001,24,2002-12-01,32.52,25.356
+New claims rate,%,2001,25,2003-01-01,31.1175,19.95
+New claims rate,%,2001,26,2003-02-01,32.3725,24.787
+New claims rate,%,2001,27,2003-03-01,33.666,29.773
+New claims rate,%,2001,28,2003-04-01,34.45,32.795
+New claims rate,%,2001,29,2003-05-01,33.484,29.072
+New claims rate,%,2001,30,2003-06-01,33.3075,28.391
+New claims rate,%,2001,31,2003-07-01,32.52,25.356
+New claims rate,%,2001,32,2003-08-01,31.626,21.91
+New claims rate,%,2001,33,2003-09-01,31.255,20.48
+New claims rate,%,2001,34,2003-10-01,30.215,16.471
+New claims rate,%,2001,35,2003-11-01,28.712,10.677
+New claims rate,%,2001,36,2003-12-01,28.335,9.224
+New claims rate,%,2001,37,2004-01-01,28.53,9.975
+New claims rate,%,2001,38,2004-02-01,28.575,10.149
+New claims rate,%,2001,39,2004-03-01,27.09,4.425
+New claims rate,%,2001,40,2004-04-01,27.6225,6.477
+New claims rate,%,2001,41,2004-05-01,26.664,2.782
+New claims rate,%,2001,42,2004-06-01,27.6825,6.709
+New claims rate,%,2001,43,2004-07-01,27.2,4.849
+New claims rate,%,2001,44,2004-08-01,27.025,4.174
+New claims rate,%,2001,45,2004-09-01,26.745,3.095
+New claims rate,%,2001,46,2004-10-01,26.452,1.965
+New claims rate,%,2001,47,2004-11-01,26.035,0.358
+New claims rate,%,2001,48,2004-12-01,25.755,-0.721
+New claims rate,%,2008,-12,2006-05-01,25.72,8.643
+New claims rate,%,2008,-11,2006-06-01,23.6125,-0.259
+New claims rate,%,2008,-10,2006-07-01,24.534,3.633
+New claims rate,%,2008,-9,2006-08-01,24.1825,2.149
+New claims rate,%,2008,-8,2006-09-01,24.332,2.78
+New claims rate,%,2008,-7,2006-10-01,24.1575,2.043
+New claims rate,%,2008,-6,2006-11-01,24.9775,5.507
+New claims rate,%,2008,-5,2006-12-01,24.808,4.791
+New claims rate,%,2008,-4,2007-01-01,24.1825,2.149
+New claims rate,%,2008,-3,2007-02-01,24.6,3.912
+New claims rate,%,2008,-2,2007-03-01,23.584,-0.379
+New claims rate,%,2008,-1,2007-04-01,24.325,2.751
+New claims rate,%,2008,0,2007-05-01,23.1125,-2.371
+New claims rate,%,2008,1,2007-06-01,23.938,1.116
+New claims rate,%,2008,2,2007-07-01,23.7,0.111
+New claims rate,%,2008,3,2007-08-01,24.2125,2.275
+New claims rate,%,2008,4,2007-09-01,23.712,0.161
+New claims rate,%,2008,5,2007-10-01,24.75,4.546
+New claims rate,%,2008,6,2007-11-01,25.335,7.017
+New claims rate,%,2008,7,2007-12-01,26.254,10.899
+New claims rate,%,2008,8,2008-01-01,25.4675,7.577
+New claims rate,%,2008,9,2008-02-01,26.0675,10.111
+New claims rate,%,2008,10,2008-03-01,27.322,15.41
+New claims rate,%,2008,11,2008-04-01,26.9525,13.849
+New claims rate,%,2008,12,2008-05-01,27.498,16.154
+New claims rate,%,2008,13,2008-06-01,28.7325,21.368
+New claims rate,%,2008,14,2008-07-01,29.77,25.751
+New claims rate,%,2008,15,2008-08-01,32.388,36.809
+New claims rate,%,2008,16,2008-09-01,34.71,46.618
+New claims rate,%,2008,17,2008-10-01,35.495,49.933
+New claims rate,%,2008,18,2008-11-01,38.82,63.979
+New claims rate,%,2008,19,2008-12-01,42.1225,77.929
+New claims rate,%,2008,20,2009-01-01,42.722,80.461
+New claims rate,%,2008,21,2009-02-01,48.1,103.178
+New claims rate,%,2008,22,2009-03-01,49.24,107.993
+New claims rate,%,2008,23,2009-04-01,46.96,98.362
+New claims rate,%,2008,24,2009-05-01,45.78,93.378
+New claims rate,%,2008,25,2009-06-01,44.75,89.027
+New claims rate,%,2008,26,2009-07-01,42.57,79.819
+New claims rate,%,2008,27,2009-08-01,42.018,77.487
+New claims rate,%,2008,28,2009-09-01,41.1425,73.789
+New claims rate,%,2008,29,2009-10-01,39.856,68.355
+New claims rate,%,2008,30,2009-11-01,37.4725,58.287
+New claims rate,%,2008,31,2009-12-01,36.83,55.573
+New claims rate,%,2008,32,2010-01-01,36.872,55.75
+New claims rate,%,2008,33,2010-02-01,37.3275,57.674
+New claims rate,%,2008,34,2010-03-01,36.135,52.637
+New claims rate,%,2008,35,2010-04-01,36.425,53.862
+New claims rate,%,2008,36,2010-05-01,35.808,51.256
+New claims rate,%,2008,37,2010-06-01,35.895,51.623
+New claims rate,%,2008,38,2010-07-01,36.14,52.658
+New claims rate,%,2008,39,2010-08-01,37.47,58.276
+New claims rate,%,2008,40,2010-09-01,35.7775,51.127
+New claims rate,%,2008,41,2010-10-01,35.452,49.752
+New claims rate,%,2008,42,2010-11-01,33.8725,43.08
+New claims rate,%,2008,43,2010-12-01,33.3925,41.052
+New claims rate,%,2008,44,2011-01-01,33.978,43.526
+New claims rate,%,2008,45,2011-02-01,31.9775,35.075
+New claims rate,%,2008,46,2011-03-01,32.335,36.585
+New claims rate,%,2008,47,2011-04-01,33.496,41.49
+New claims rate,%,2008,48,2011-05-01,33.6475,42.129
+New claims rate,%,2020,-12,2019-02-01,15.555,2.309
+New claims rate,%,2020,-11,2019-03-01,14.806,-2.618
+New claims rate,%,2020,-10,2019-04-01,14.6075,-3.923
+New claims rate,%,2020,-9,2019-05-01,15.215,0.072
+New claims rate,%,2020,-8,2019-06-01,15.678,3.118
+New claims rate,%,2020,-7,2019-07-01,14.46,-4.893
+New claims rate,%,2020,-6,2019-08-01,14.632,-3.762
+New claims rate,%,2020,-5,2019-09-01,14.53,-4.433
+New claims rate,%,2020,-4,2019-10-01,14.6625,-3.562
+New claims rate,%,2020,-3,2019-11-01,15.502,1.96
+New claims rate,%,2020,-2,2019-12-01,16.3025,7.225
+New claims rate,%,2020,-1,2020-01-01,14.8375,-2.411
+New claims rate,%,2020,0,2020-02-01,14.472,-4.815
+New claims rate,%,2020,1,2020-03-01,160.7975,957.6
+New claims rate,%,2020,2,2020-04-01,320.12,2005.499
+New claims rate,%,2020,3,2020-05-01,149.198,881.308
+New claims rate,%,2020,4,2020-06-01,102.3025,572.866
+New claims rate,%,2020,5,2020-07-01,94.68,522.731
+New claims rate,%,2020,6,2020-08-01,63.126,315.193
+New claims rate,%,2020,7,2020-09-01,58.2875,283.37
+New claims rate,%,2020,8,2020-10-01,54.282,257.024
+New claims rate,%,2020,9,2020-11-01,51.27,237.214
+New claims rate,%,2020,10,2020-12-01,57.1025,275.576
+New claims rate,%,2020,11,2021-01-01,58.242,283.07
+New claims rate,%,2020,12,2021-02-01,53.12,249.382
+New claims rate,%,2020,13,2021-03-01,47.085,209.688
+New claims rate,%,2020,14,2021-04-01,42.3,178.216
+New claims rate,%,2020,15,2021-05-01,33.696,121.626
+New claims rate,%,2020,16,2021-06-01,29.41,93.436
+New claims rate,%,2020,17,2021-07-01,27.0,77.585
+New claims rate,%,2020,18,2021-08-01,26.255,72.685
+New claims rate,%,2020,19,2021-09-01,25.89,70.284
+New claims rate,%,2020,20,2021-10-01,21.062,38.529
+New claims rate,%,2020,21,2021-11-01,17.5175,15.216
+New claims rate,%,2020,22,2021-12-01,16.015,5.334
+New claims rate,%,2020,23,2022-01-01,17.32,13.917
+New claims rate,%,2020,24,2022-02-01,15.86,4.315
+New claims rate,%,2020,25,2022-03-01,15.57,2.407
+New claims rate,%,2020,26,2022-04-01,15.212,0.053
+New claims rate,%,2020,27,2022-05-01,14.98,-1.473
+New claims rate,%,2020,28,2022-06-01,15.175,-0.191
+New claims rate,%,2020,29,2022-07-01,15.39,1.223
+New claims rate,%,2020,30,2022-08-01,15.2725,0.451
+New claims rate,%,2020,31,2022-09-01,13.93,-8.379
+New claims rate,%,2020,32,2022-10-01,14.104,-7.235
+New claims rate,%,2020,33,2022-11-01,14.6725,-3.496
+New claims rate,%,2020,34,2022-12-01,14.494,-4.67
+New claims rate,%,2020,35,2023-01-01,14.075,-7.426
+New claims rate,%,2020,36,2023-02-01,14.7825,-2.772
+New claims rate,%,2020,37,2023-03-01,15.7625,3.673
+New claims rate,%,2020,38,2023-04-01,14.732,-3.104
+New claims rate,%,2020,39,2023-05-01,15.385,1.19
+New claims rate,%,2020,40,2023-06-01,17.0725,12.29
+New claims rate,%,2020,41,2023-07-01,15.884,4.473
+New claims rate,%,2020,42,2023-08-01,16.5475,8.836
+New claims rate,%,2020,43,2023-09-01,14.766,-2.881
+New claims rate,%,2020,44,2023-10-01,14.0975,-7.278
+New claims rate,%,2020,45,2023-11-01,14.625,-3.808
+New claims rate,%,2020,46,2023-12-01,13.936,-8.34
+New claims rate,%,2020,47,2024-01-01,14.105,-7.228
+New claims rate,%,2020,48,2024-02-01,14.0075,-7.87
+Continuing claims rate,%,Today,-12,2022-05-01,0.9763,-16.339
+Continuing claims rate,%,Today,-11,2022-06-01,0.975,-16.446
+Continuing claims rate,%,Today,-10,2022-07-01,0.9823,-15.82
+Continuing claims rate,%,Today,-9,2022-08-01,0.9997,-14.331
+Continuing claims rate,%,Today,-8,2022-09-01,0.9836,-15.707
+Continuing claims rate,%,Today,-7,2022-10-01,0.9827,-15.789
+Continuing claims rate,%,Today,-6,2022-11-01,1.0151,-13.007
+Continuing claims rate,%,Today,-5,2022-12-01,1.0903,-6.562
+Continuing claims rate,%,Today,-4,2023-01-01,1.104,-5.393
+Continuing claims rate,%,Today,-3,2023-02-01,1.1332,-2.886
+Continuing claims rate,%,Today,-2,2023-03-01,1.1585,-0.72
+Continuing claims rate,%,Today,-1,2023-04-01,1.1682,0.113
+Continuing claims rate,%,Today,0,2023-05-01,1.174,0.608
+Continuing claims rate,%,Today,1,2023-06-01,1.1983,2.692
+Continuing claims rate,%,Today,2,2023-07-01,1.2004,2.867
+Continuing claims rate,%,Today,3,2023-08-01,1.2203,4.573
+Continuing claims rate,%,Today,4,2023-09-01,1.2159,4.195
+Continuing claims rate,%,Today,5,2023-10-01,1.2141,4.04
+Continuing claims rate,%,Today,6,2023-11-01,1.2079,3.509
+Continuing claims rate,%,Today,7,2023-12-01,1.2048,3.247
+Continuing claims rate,%,Today,8,2024-01-01,1.1853,1.574
+Continuing claims rate,%,Today,9,2024-02-01,1.1961,2.502
+Continuing claims rate,%,Today,10,2024-03-01,1.1998,2.815
+Continuing claims rate,%,Today,11,2024-04-01,1.1851,1.557
+Continuing claims rate,%,Today,12,2024-05-01,1.195,2.41
+Continuing claims rate,%,Today,13,2024-06-01,1.2231,4.816
+Continuing claims rate,%,Today,14,2024-07-01,1.2335,5.709
+Continuing claims rate,%,Today,15,2024-08-01,1.2272,5.167
+Continuing claims rate,%,Today,16,2024-09-01,1.2142,4.051
+Continuing claims rate,%,Today,17,2024-10-01,1.2332,5.681
+Continuing claims rate,%,Today,18,2024-11-01,1.2357,5.897
+Continuing claims rate,%,Today,19,2024-12-01,1.2278,5.216
+Continuing claims rate,%,Today,20,2025-01-01,1.2281,5.242
+Continuing claims rate,%,Today,21,2025-02-01,1.223,4.807
+Continuing claims rate,%,Today,22,2025-03-01,1.2264,5.098
+Continuing claims rate,%,Today,23,2025-04-01,1.2294,5.358
+Continuing claims rate,%,Today,24,2025-05-01,1.2505,7.16
+Continuing claims rate,%,Today,25,2025-06-01,1.2791,9.615
+Continuing claims rate,%,Today,26,2025-07-01,1.2741,9.188
+Continuing claims rate,%,Today,27,2025-08-01,1.27,8.838
+Continuing claims rate,%,Today,28,2025-09-01,1.2581,7.815
+Continuing claims rate,%,Today,29,2025-10-01,1.2713,8.948
+Continuing claims rate,%,Today,30,2025-11-01,1.2617,8.125
+Continuing claims rate,%,Today,31,2025-12-01,1.2333,5.688
+Continuing claims rate,%,Today,32,2026-01-01,1.2078,3.508
+Continuing claims rate,%,Today,33,2026-02-01,1.2077,3.492
+Continuing claims rate,%,Today,34,2026-03-01,1.1874,1.758
+Continuing claims rate,%,Today,35,2026-04-01,1.1643,-0.226
+Continuing claims rate,%,Today,36,2026-05-01,1.1578,-0.779
+Continuing claims rate,%,Today,37,2026-06-01,1.1786,1.006
+Continuing claims rate,%,Today,38,2026-07-01,1.1648,-0.176
+Continuing claims rate,%,Today,39,2026-08-01,1.1563,-0.909
+Continuing claims rate,%,Today,40,2026-09-01,1.1126,-4.65
+Continuing claims rate,%,Today,41,2026-10-01,1.1084,-5.01
+Continuing claims rate,%,Today,42,2026-11-01,1.1115,-4.748
+Continuing claims rate,%,2001,-12,1999-12-01,1.7018,-2.965
+Continuing claims rate,%,2001,-11,2000-01-01,1.7038,-2.852
+Continuing claims rate,%,2001,-10,2000-02-01,1.7342,-1.117
+Continuing claims rate,%,2001,-9,2000-03-01,1.6789,-4.27
+Continuing claims rate,%,2001,-8,2000-04-01,1.6165,-7.83
+Continuing claims rate,%,2001,-7,2000-05-01,1.5957,-9.013
+Continuing claims rate,%,2001,-6,2000-06-01,1.6268,-7.241
+Continuing claims rate,%,2001,-5,2000-07-01,1.664,-5.119
+Continuing claims rate,%,2001,-4,2000-08-01,1.6893,-3.68
+Continuing claims rate,%,2001,-3,2000-09-01,1.6912,-3.573
+Continuing claims rate,%,2001,-2,2000-10-01,1.6784,-4.298
+Continuing claims rate,%,2001,-1,2000-11-01,1.7538,-0.003
+Continuing claims rate,%,2001,0,2000-12-01,1.8292,4.3
+Continuing claims rate,%,2001,1,2001-01-01,1.8887,7.693
+Continuing claims rate,%,2001,2,2001-02-01,1.9603,11.773
+Continuing claims rate,%,2001,3,2001-03-01,2.0383,16.218
+Continuing claims rate,%,2001,4,2001-04-01,2.1156,20.629
+Continuing claims rate,%,2001,5,2001-05-01,2.2113,26.086
+Continuing claims rate,%,2001,6,2001-06-01,2.3118,31.817
+Continuing claims rate,%,2001,7,2001-07-01,2.3656,34.884
+Continuing claims rate,%,2001,8,2001-08-01,2.4353,38.855
+Continuing claims rate,%,2001,9,2001-09-01,2.5463,45.185
+Continuing claims rate,%,2001,10,2001-10-01,2.745,56.514
+Continuing claims rate,%,2001,11,2001-11-01,2.8453,62.236
+Continuing claims rate,%,2001,12,2001-12-01,2.7931,59.26
+Continuing claims rate,%,2001,13,2002-01-01,2.7593,57.332
+Continuing claims rate,%,2001,14,2002-02-01,2.7622,57.496
+Continuing claims rate,%,2001,15,2002-03-01,2.8062,60.003
+Continuing claims rate,%,2001,16,2002-04-01,2.8718,63.747
+Continuing claims rate,%,2001,17,2002-05-01,2.8895,64.756
+Continuing claims rate,%,2001,18,2002-06-01,2.8298,61.348
+Continuing claims rate,%,2001,19,2002-07-01,2.7389,56.169
+Continuing claims rate,%,2001,20,2002-08-01,2.7487,56.727
+Continuing claims rate,%,2001,21,2002-09-01,2.7786,58.43
+Continuing claims rate,%,2001,22,2002-10-01,2.7913,59.154
+Continuing claims rate,%,2001,23,2002-11-01,2.7337,55.87
+Continuing claims rate,%,2001,24,2002-12-01,2.734,55.888
+Continuing claims rate,%,2001,25,2003-01-01,2.6897,53.361
+Continuing claims rate,%,2001,26,2003-02-01,2.7073,54.369
+Continuing claims rate,%,2001,27,2003-03-01,2.7892,59.033
+Continuing claims rate,%,2001,28,2003-04-01,2.8664,63.436
+Continuing claims rate,%,2001,29,2003-05-01,2.937,67.463
+Continuing claims rate,%,2001,30,2003-06-01,2.923,66.666
+Continuing claims rate,%,2001,31,2003-07-01,2.8578,62.946
+Continuing claims rate,%,2001,32,2003-08-01,2.8421,62.051
+Continuing claims rate,%,2001,33,2003-09-01,2.8257,61.118
+Continuing claims rate,%,2001,34,2003-10-01,2.7575,57.227
+Continuing claims rate,%,2001,35,2003-11-01,2.6682,52.137
+Continuing claims rate,%,2001,36,2003-12-01,2.5866,47.485
+Continuing claims rate,%,2001,37,2004-01-01,2.4936,42.181
+Continuing claims rate,%,2001,38,2004-02-01,2.4671,40.671
+Continuing claims rate,%,2001,39,2004-03-01,2.4129,37.578
+Continuing claims rate,%,2001,40,2004-04-01,2.38,35.701
+Continuing claims rate,%,2001,41,2004-05-01,2.36,34.563
+Continuing claims rate,%,2001,42,2004-06-01,2.3403,33.44
+Continuing claims rate,%,2001,43,2004-07-01,2.3134,31.909
+Continuing claims rate,%,2001,44,2004-08-01,2.2932,30.756
+Continuing claims rate,%,2001,45,2004-09-01,2.2705,29.457
+Continuing claims rate,%,2001,46,2004-10-01,2.2,25.438
+Continuing claims rate,%,2001,47,2004-11-01,2.1655,23.472
+Continuing claims rate,%,2001,48,2004-12-01,2.1532,22.773
+Continuing claims rate,%,2008,-12,2006-05-01,1.8424,-2.605
+Continuing claims rate,%,2008,-11,2006-06-01,1.8616,-1.593
+Continuing claims rate,%,2008,-10,2006-07-01,1.885,-0.355
+Continuing claims rate,%,2008,-9,2006-08-01,1.8979,0.33
+Continuing claims rate,%,2008,-8,2006-09-01,1.8825,-0.486
+Continuing claims rate,%,2008,-7,2006-10-01,1.873,-0.987
+Continuing claims rate,%,2008,-6,2006-11-01,1.8958,0.218
+Continuing claims rate,%,2008,-5,2006-12-01,1.8998,0.427
+Continuing claims rate,%,2008,-4,2007-01-01,1.9242,1.716
+Continuing claims rate,%,2008,-3,2007-02-01,1.9584,3.528
+Continuing claims rate,%,2008,-2,2007-03-01,1.9201,1.504
+Continuing claims rate,%,2008,-1,2007-04-01,1.8958,0.216
+Continuing claims rate,%,2008,0,2007-05-01,1.8591,-1.721
+Continuing claims rate,%,2008,1,2007-06-01,1.8852,-0.345
+Continuing claims rate,%,2008,2,2007-07-01,1.9235,1.681
+Continuing claims rate,%,2008,3,2007-08-01,1.9316,2.11
+Continuing claims rate,%,2008,4,2007-09-01,1.9196,1.478
+Continuing claims rate,%,2008,5,2007-10-01,1.9316,2.109
+Continuing claims rate,%,2008,6,2007-11-01,1.9731,4.301
+Continuing claims rate,%,2008,7,2007-12-01,2.0449,8.098
+Continuing claims rate,%,2008,8,2008-01-01,2.1041,11.23
+Continuing claims rate,%,2008,9,2008-02-01,2.1383,13.04
+Continuing claims rate,%,2008,10,2008-03-01,2.1899,15.764
+Continuing claims rate,%,2008,11,2008-04-01,2.2222,17.471
+Continuing claims rate,%,2008,12,2008-05-01,2.2594,19.437
+Continuing claims rate,%,2008,13,2008-06-01,2.2925,21.187
+Continuing claims rate,%,2008,14,2008-07-01,2.3758,25.593
+Continuing claims rate,%,2008,15,2008-08-01,2.5267,33.571
+Continuing claims rate,%,2008,16,2008-09-01,2.6342,39.253
+Continuing claims rate,%,2008,17,2008-10-01,2.7864,47.296
+Continuing claims rate,%,2008,18,2008-11-01,3.0594,61.729
+Continuing claims rate,%,2008,19,2008-12-01,3.3773,78.533
+Continuing claims rate,%,2008,20,2009-01-01,3.6308,91.937
+Continuing claims rate,%,2008,21,2009-02-01,3.9564,109.145
+Continuing claims rate,%,2008,22,2009-03-01,4.3064,127.651
+Continuing claims rate,%,2008,23,2009-04-01,4.6262,144.556
+Continuing claims rate,%,2008,24,2009-05-01,4.8814,158.045
+Continuing claims rate,%,2008,25,2009-06-01,4.8879,158.387
+Continuing claims rate,%,2008,26,2009-07-01,4.6131,143.861
+Continuing claims rate,%,2008,27,2009-08-01,4.5445,140.237
+Continuing claims rate,%,2008,28,2009-09-01,4.4971,137.733
+Continuing claims rate,%,2008,29,2009-10-01,4.3738,131.21
+Continuing claims rate,%,2008,30,2009-11-01,4.1423,118.973
+Continuing claims rate,%,2008,31,2009-12-01,3.9005,106.191
+Continuing claims rate,%,2008,32,2010-01-01,3.7187,96.58
+Continuing claims rate,%,2008,33,2010-02-01,3.6839,94.741
+Continuing claims rate,%,2008,34,2010-03-01,3.6362,92.221
+Continuing claims rate,%,2008,35,2010-04-01,3.6721,94.12
+Continuing claims rate,%,2008,36,2010-05-01,3.6437,92.617
+Continuing claims rate,%,2008,37,2010-06-01,3.5724,88.845
+Continuing claims rate,%,2008,38,2010-07-01,3.5638,88.391
+Continuing claims rate,%,2008,39,2010-08-01,3.5194,86.044
+Continuing claims rate,%,2008,40,2010-09-01,3.5245,86.316
+Continuing claims rate,%,2008,41,2010-10-01,3.4622,83.021
+Continuing claims rate,%,2008,42,2010-11-01,3.3338,76.238
+Continuing claims rate,%,2008,43,2010-12-01,3.258,72.227
+Continuing claims rate,%,2008,44,2011-01-01,3.1193,64.897
+Continuing claims rate,%,2008,45,2011-02-01,3.0657,62.061
+Continuing claims rate,%,2008,46,2011-03-01,2.9989,58.534
+Continuing claims rate,%,2008,47,2011-04-01,3.0029,58.745
+Continuing claims rate,%,2008,48,2011-05-01,3.0052,58.865
+Continuing claims rate,%,2020,-12,2019-02-01,1.2593,2.64
+Continuing claims rate,%,2020,-11,2019-03-01,1.2444,1.425
+Continuing claims rate,%,2020,-10,2019-04-01,1.1603,-5.435
+Continuing claims rate,%,2020,-9,2019-05-01,1.1335,-7.619
+Continuing claims rate,%,2020,-8,2019-06-01,1.1356,-7.448
+Continuing claims rate,%,2020,-7,2019-07-01,1.1311,-7.813
+Continuing claims rate,%,2020,-6,2019-08-01,1.1232,-8.46
+Continuing claims rate,%,2020,-5,2019-09-01,1.0964,-10.641
+Continuing claims rate,%,2020,-4,2019-10-01,1.1181,-8.874
+Continuing claims rate,%,2020,-3,2019-11-01,1.1641,-5.12
+Continuing claims rate,%,2020,-2,2019-12-01,1.2224,-0.372
+Continuing claims rate,%,2020,-1,2020-01-01,1.2396,1.03
+Continuing claims rate,%,2020,0,2020-02-01,1.2189,-0.659
+Continuing claims rate,%,2020,1,2020-03-01,2.5544,108.187
+Continuing claims rate,%,2020,2,2020-04-01,11.692,852.926
+Continuing claims rate,%,2020,3,2020-05-01,13.9536,1037.248
+Continuing claims rate,%,2020,4,2020-06-01,12.1358,889.099
+Continuing claims rate,%,2020,5,2020-07-01,11.3347,823.806
+Continuing claims rate,%,2020,6,2020-08-01,9.5899,681.602
+Continuing claims rate,%,2020,7,2020-09-01,8.0918,559.502
+Continuing claims rate,%,2020,8,2020-10-01,5.3717,337.807
+Continuing claims rate,%,2020,9,2020-11-01,4.0593,230.842
+Continuing claims rate,%,2020,10,2020-12-01,3.6746,199.486
+Continuing claims rate,%,2020,11,2021-01-01,3.4789,183.535
+Continuing claims rate,%,2020,12,2021-02-01,3.118,154.126
+Continuing claims rate,%,2020,13,2021-03-01,2.7969,127.952
+Continuing claims rate,%,2020,14,2021-04-01,2.7203,121.713
+Continuing claims rate,%,2020,15,2021-05-01,2.6008,111.973
+Continuing claims rate,%,2020,16,2021-06-01,2.3688,93.063
+Continuing claims rate,%,2020,17,2021-07-01,2.1943,78.844
+Continuing claims rate,%,2020,18,2021-08-01,2.0306,65.501
+Continuing claims rate,%,2020,19,2021-09-01,1.9867,61.918
+Continuing claims rate,%,2020,20,2021-10-01,1.7463,42.329
+Continuing claims rate,%,2020,21,2021-11-01,1.4223,15.917
+Continuing claims rate,%,2020,22,2021-12-01,1.2711,3.6
+Continuing claims rate,%,2020,23,2022-01-01,1.2333,0.515
+Continuing claims rate,%,2020,24,2022-02-01,1.1833,-3.558
+Continuing claims rate,%,2020,25,2022-03-01,1.1178,-8.899
+Continuing claims rate,%,2020,26,2022-04-01,1.023,-16.626
+Continuing claims rate,%,2020,27,2022-05-01,0.9763,-20.433
+Continuing claims rate,%,2020,28,2022-06-01,0.975,-20.535
+Continuing claims rate,%,2020,29,2022-07-01,0.9823,-19.94
+Continuing claims rate,%,2020,30,2022-08-01,0.9997,-18.524
+Continuing claims rate,%,2020,31,2022-09-01,0.9836,-19.832
+Continuing claims rate,%,2020,32,2022-10-01,0.9827,-19.911
+Continuing claims rate,%,2020,33,2022-11-01,1.0151,-17.265
+Continuing claims rate,%,2020,34,2022-12-01,1.0903,-11.135
+Continuing claims rate,%,2020,35,2023-01-01,1.104,-10.024
+Continuing claims rate,%,2020,36,2023-02-01,1.1332,-7.64
+Continuing claims rate,%,2020,37,2023-03-01,1.1585,-5.58
+Continuing claims rate,%,2020,38,2023-04-01,1.1682,-4.787
+Continuing claims rate,%,2020,39,2023-05-01,1.174,-4.316
+Continuing claims rate,%,2020,40,2023-06-01,1.1983,-2.334
+Continuing claims rate,%,2020,41,2023-07-01,1.2004,-2.168
+Continuing claims rate,%,2020,42,2023-08-01,1.2203,-0.545
+Continuing claims rate,%,2020,43,2023-09-01,1.2159,-0.905
+Continuing claims rate,%,2020,44,2023-10-01,1.2141,-1.052
+Continuing claims rate,%,2020,45,2023-11-01,1.2079,-1.558
+Continuing claims rate,%,2020,46,2023-12-01,1.2048,-1.806
+Continuing claims rate,%,2020,47,2024-01-01,1.1853,-3.397
+Continuing claims rate,%,2020,48,2024-02-01,1.1961,-2.515
+Payroll jobs,%,Today,-12,2022-05-01,151924.0,-2.229
+Payroll jobs,%,Today,-11,2022-06-01,152358.0,-1.95
+Payroll jobs,%,Today,-10,2022-07-01,153072.0,-1.49
+Payroll jobs,%,Today,-9,2022-08-01,153362.0,-1.304
+Payroll jobs,%,Today,-8,2022-09-01,153582.0,-1.162
+Payroll jobs,%,Today,-7,2022-10-01,153939.0,-0.933
+Payroll jobs,%,Today,-6,2022-11-01,154242.0,-0.738
+Payroll jobs,%,Today,-5,2022-12-01,154342.0,-0.673
+Payroll jobs,%,Today,-4,2023-01-01,154776.0,-0.394
+Payroll jobs,%,Today,-3,2023-02-01,155066.0,-0.207
+Payroll jobs,%,Today,-2,2023-03-01,155134.0,-0.163
+Payroll jobs,%,Today,-1,2023-04-01,155375.0,-0.008
+Payroll jobs,%,Today,0,2023-05-01,155655.0,0.172
+Payroll jobs,%,Today,1,2023-06-01,155880.0,0.317
+Payroll jobs,%,Today,2,2023-07-01,156043.0,0.422
+Payroll jobs,%,Today,3,2023-08-01,156261.0,0.562
+Payroll jobs,%,Today,4,2023-09-01,156417.0,0.662
+Payroll jobs,%,Today,5,2023-10-01,156576.0,0.765
+Payroll jobs,%,Today,6,2023-11-01,156703.0,0.846
+Payroll jobs,%,Today,7,2023-12-01,156857.0,0.945
+Payroll jobs,%,Today,8,2024-01-01,157032.0,1.058
+Payroll jobs,%,Today,9,2024-02-01,157238.0,1.191
+Payroll jobs,%,Today,10,2024-03-01,157466.0,1.337
+Payroll jobs,%,Today,11,2024-04-01,157530.0,1.378
+Payroll jobs,%,Today,12,2024-05-01,157608.0,1.429
+Payroll jobs,%,Today,13,2024-06-01,157695.0,1.485
+Payroll jobs,%,Today,14,2024-07-01,157748.0,1.519
+Payroll jobs,%,Today,15,2024-08-01,157757.0,1.525
+Payroll jobs,%,Today,16,2024-09-01,157912.0,1.624
+Payroll jobs,%,Today,17,2024-10-01,157945.0,1.646
+Payroll jobs,%,Today,18,2024-11-01,158079.0,1.732
+Payroll jobs,%,Today,19,2024-12-01,158316.0,1.884
+Payroll jobs,%,Today,20,2025-01-01,158268.0,1.853
+Payroll jobs,%,Today,21,2025-02-01,158310.0,1.88
+Payroll jobs,%,Today,22,2025-03-01,158377.0,1.924
+Payroll jobs,%,Today,23,2025-04-01,158485.0,1.993
+Payroll jobs,%,Today,24,2025-05-01,158498.0,2.001
+Payroll jobs,%,Today,25,2025-06-01,158478.0,1.989
+Payroll jobs,%,Today,26,2025-07-01,158542.0,2.03
+Payroll jobs,%,Today,27,2025-08-01,158472.0,1.985
+Payroll jobs,%,Today,28,2025-09-01,158548.0,2.034
+Payroll jobs,%,Today,29,2025-10-01,158408.0,1.944
+Payroll jobs,%,Today,30,2025-11-01,158449.0,1.97
+Payroll jobs,%,Today,31,2025-12-01,158432.0,1.959
+Payroll jobs,%,Today,32,2026-01-01,158592.0,2.062
+Payroll jobs,%,Today,33,2026-02-01,158436.0,1.962
+Payroll jobs,%,Today,34,2026-03-01,158650.0,2.099
+Payroll jobs,%,Today,35,2026-04-01,158798.0,2.195
+Payroll jobs,%,Today,36,2026-05-01,158861.0,2.235
+Payroll jobs,%,Today,37,2026-06-01,158892.0,2.255
+Payroll jobs,%,Today,38,2026-07-01,158882.0,2.249
+Payroll jobs,%,Today,39,2026-08-01,159068.0,2.368
+Payroll jobs,%,Today,40,2026-09-01,159071.0,2.37
+Payroll jobs,%,Today,41,2026-10-01,159215.0,2.463
+Payroll jobs,%,Today,42,2026-11-01,159209.0,2.459
+Payroll jobs,%,2001,-12,1999-12-01,130783.0,-1.327
+Payroll jobs,%,2001,-11,2000-01-01,131011.0,-1.155
+Payroll jobs,%,2001,-10,2000-02-01,131120.0,-1.072
+Payroll jobs,%,2001,-9,2000-03-01,131604.0,-0.707
+Payroll jobs,%,2001,-8,2000-04-01,131884.0,-0.496
+Payroll jobs,%,2001,-7,2000-05-01,132105.0,-0.329
+Payroll jobs,%,2001,-6,2000-06-01,132063.0,-0.361
+Payroll jobs,%,2001,-5,2000-07-01,132228.0,-0.236
+Payroll jobs,%,2001,-4,2000-08-01,132234.0,-0.232
+Payroll jobs,%,2001,-3,2000-09-01,132337.0,-0.154
+Payroll jobs,%,2001,-2,2000-10-01,132352.0,-0.143
+Payroll jobs,%,2001,-1,2000-11-01,132556.0,0.011
+Payroll jobs,%,2001,0,2000-12-01,132716.0,0.132
+Payroll jobs,%,2001,1,2001-01-01,132703.0,0.122
+Payroll jobs,%,2001,2,2001-02-01,132788.0,0.186
+Payroll jobs,%,2001,3,2001-03-01,132751.0,0.158
+Payroll jobs,%,2001,4,2001-04-01,132458.0,-0.063
+Payroll jobs,%,2001,5,2001-05-01,132408.0,-0.101
+Payroll jobs,%,2001,6,2001-06-01,132300.0,-0.182
+Payroll jobs,%,2001,7,2001-07-01,132172.0,-0.279
+Payroll jobs,%,2001,8,2001-08-01,132021.0,-0.393
+Payroll jobs,%,2001,9,2001-09-01,131763.0,-0.587
+Payroll jobs,%,2001,10,2001-10-01,131452.0,-0.822
+Payroll jobs,%,2001,11,2001-11-01,131144.0,-1.054
+Payroll jobs,%,2001,12,2001-12-01,130983.0,-1.176
+Payroll jobs,%,2001,13,2002-01-01,130859.0,-1.269
+Payroll jobs,%,2001,14,2002-02-01,130737.0,-1.361
+Payroll jobs,%,2001,15,2002-03-01,130722.0,-1.373
+Payroll jobs,%,2001,16,2002-04-01,130616.0,-1.453
+Payroll jobs,%,2001,17,2002-05-01,130632.0,-1.441
+Payroll jobs,%,2001,18,2002-06-01,130674.0,-1.409
+Payroll jobs,%,2001,19,2002-07-01,130584.0,-1.477
+Payroll jobs,%,2001,20,2002-08-01,130581.0,-1.479
+Payroll jobs,%,2001,21,2002-09-01,130502.0,-1.539
+Payroll jobs,%,2001,22,2002-10-01,130617.0,-1.452
+Payroll jobs,%,2001,23,2002-11-01,130616.0,-1.453
+Payroll jobs,%,2001,24,2002-12-01,130465.0,-1.567
+Payroll jobs,%,2001,25,2003-01-01,130573.0,-1.485
+Payroll jobs,%,2001,26,2003-02-01,130441.0,-1.585
+Payroll jobs,%,2001,27,2003-03-01,130235.0,-1.74
+Payroll jobs,%,2001,28,2003-04-01,130173.0,-1.787
+Payroll jobs,%,2001,29,2003-05-01,130197.0,-1.769
+Payroll jobs,%,2001,30,2003-06-01,130186.0,-1.777
+Payroll jobs,%,2001,31,2003-07-01,130184.0,-1.779
+Payroll jobs,%,2001,32,2003-08-01,130153.0,-1.802
+Payroll jobs,%,2001,33,2003-09-01,130252.0,-1.727
+Payroll jobs,%,2001,34,2003-10-01,130439.0,-1.586
+Payroll jobs,%,2001,35,2003-11-01,130480.0,-1.555
+Payroll jobs,%,2001,36,2003-12-01,130589.0,-1.473
+Payroll jobs,%,2001,37,2004-01-01,130756.0,-1.347
+Payroll jobs,%,2001,38,2004-02-01,130821.0,-1.298
+Payroll jobs,%,2001,39,2004-03-01,131140.0,-1.057
+Payroll jobs,%,2001,40,2004-04-01,131412.0,-0.852
+Payroll jobs,%,2001,41,2004-05-01,131697.0,-0.637
+Payroll jobs,%,2001,42,2004-06-01,131794.0,-0.564
+Payroll jobs,%,2001,43,2004-07-01,131854.0,-0.519
+Payroll jobs,%,2001,44,2004-08-01,131939.0,-0.454
+Payroll jobs,%,2001,45,2004-09-01,132089.0,-0.341
+Payroll jobs,%,2001,46,2004-10-01,132429.0,-0.085
+Payroll jobs,%,2001,47,2004-11-01,132503.0,-0.029
+Payroll jobs,%,2001,48,2004-12-01,132630.0,0.067
+Payroll jobs,%,2008,-12,2006-05-01,136249.0,-1.179
+Payroll jobs,%,2008,-11,2006-06-01,136337.0,-1.115
+Payroll jobs,%,2008,-10,2006-07-01,136529.0,-0.976
+Payroll jobs,%,2008,-9,2006-08-01,136692.0,-0.858
+Payroll jobs,%,2008,-8,2006-09-01,136826.0,-0.76
+Payroll jobs,%,2008,-7,2006-10-01,136843.0,-0.748
+Payroll jobs,%,2008,-6,2006-11-01,137060.0,-0.591
+Payroll jobs,%,2008,-5,2006-12-01,137249.0,-0.454
+Payroll jobs,%,2008,-4,2007-01-01,137472.0,-0.292
+Payroll jobs,%,2008,-3,2007-02-01,137560.0,-0.228
+Payroll jobs,%,2008,-2,2007-03-01,137784.0,-0.066
+Payroll jobs,%,2008,-1,2007-04-01,137847.0,-0.02
+Payroll jobs,%,2008,0,2007-05-01,137992.0,0.085
+Payroll jobs,%,2008,1,2007-06-01,138070.0,0.142
+Payroll jobs,%,2008,2,2007-07-01,138044.0,0.123
+Payroll jobs,%,2008,3,2007-08-01,138013.0,0.101
+Payroll jobs,%,2008,4,2007-09-01,138099.0,0.163
+Payroll jobs,%,2008,5,2007-10-01,138175.0,0.218
+Payroll jobs,%,2008,6,2007-11-01,138290.0,0.301
+Payroll jobs,%,2008,7,2007-12-01,138395.0,0.378
+Payroll jobs,%,2008,8,2008-01-01,138391.0,0.375
+Payroll jobs,%,2008,9,2008-02-01,138329.0,0.33
+Payroll jobs,%,2008,10,2008-03-01,138259.0,0.279
+Payroll jobs,%,2008,11,2008-04-01,138040.0,0.12
+Payroll jobs,%,2008,12,2008-05-01,137851.0,-0.017
+Payroll jobs,%,2008,13,2008-06-01,137700.0,-0.126
+Payroll jobs,%,2008,14,2008-07-01,137497.0,-0.274
+Payroll jobs,%,2008,15,2008-08-01,137211.0,-0.481
+Payroll jobs,%,2008,16,2008-09-01,136760.0,-0.808
+Payroll jobs,%,2008,17,2008-10-01,136291.0,-1.148
+Payroll jobs,%,2008,18,2008-11-01,135541.0,-1.692
+Payroll jobs,%,2008,19,2008-12-01,134847.0,-2.196
+Payroll jobs,%,2008,20,2009-01-01,134079.0,-2.753
+Payroll jobs,%,2008,21,2009-02-01,133318.0,-3.305
+Payroll jobs,%,2008,22,2009-03-01,132494.0,-3.902
+Payroll jobs,%,2008,23,2009-04-01,131822.0,-4.39
+Payroll jobs,%,2008,24,2009-05-01,131466.0,-4.648
+Payroll jobs,%,2008,25,2009-06-01,131008.0,-4.98
+Payroll jobs,%,2008,26,2009-07-01,130662.0,-5.231
+Payroll jobs,%,2008,27,2009-08-01,130472.0,-5.369
+Payroll jobs,%,2008,28,2009-09-01,130246.0,-5.533
+Payroll jobs,%,2008,29,2009-10-01,130061.0,-5.667
+Payroll jobs,%,2008,30,2009-11-01,130057.0,-5.67
+Payroll jobs,%,2008,31,2009-12-01,129808.0,-5.85
+Payroll jobs,%,2008,32,2010-01-01,129802.0,-5.855
+Payroll jobs,%,2008,33,2010-02-01,129706.0,-5.924
+Payroll jobs,%,2008,34,2010-03-01,129866.0,-5.808
+Payroll jobs,%,2008,35,2010-04-01,130120.0,-5.624
+Payroll jobs,%,2008,36,2010-05-01,130642.0,-5.246
+Payroll jobs,%,2008,37,2010-06-01,130510.0,-5.341
+Payroll jobs,%,2008,38,2010-07-01,130415.0,-5.41
+Payroll jobs,%,2008,39,2010-08-01,130415.0,-5.41
+Payroll jobs,%,2008,40,2010-09-01,130341.0,-5.464
+Payroll jobs,%,2008,41,2010-10-01,130620.0,-5.262
+Payroll jobs,%,2008,42,2010-11-01,130749.0,-5.168
+Payroll jobs,%,2008,43,2010-12-01,130830.0,-5.109
+Payroll jobs,%,2008,44,2011-01-01,130837.0,-5.104
+Payroll jobs,%,2008,45,2011-02-01,131057.0,-4.945
+Payroll jobs,%,2008,46,2011-03-01,131283.0,-4.781
+Payroll jobs,%,2008,47,2011-04-01,131597.0,-4.553
+Payroll jobs,%,2008,48,2011-05-01,131703.0,-4.476
+Payroll jobs,%,2020,-12,2019-02-01,150067.0,-1.297
+Payroll jobs,%,2020,-11,2019-03-01,150295.0,-1.147
+Payroll jobs,%,2020,-10,2019-04-01,150591.0,-0.953
+Payroll jobs,%,2020,-9,2019-05-01,150618.0,-0.935
+Payroll jobs,%,2020,-8,2019-06-01,150838.0,-0.79
+Payroll jobs,%,2020,-7,2019-07-01,150937.0,-0.725
+Payroll jobs,%,2020,-6,2019-08-01,151169.0,-0.572
+Payroll jobs,%,2020,-5,2019-09-01,151365.0,-0.444
+Payroll jobs,%,2020,-4,2019-10-01,151460.0,-0.381
+Payroll jobs,%,2020,-3,2019-11-01,151667.0,-0.245
+Payroll jobs,%,2020,-2,2019-12-01,151794.0,-0.161
+Payroll jobs,%,2020,-1,2020-01-01,152031.0,-0.005
+Payroll jobs,%,2020,0,2020-02-01,152293.0,0.167
+Payroll jobs,%,2020,1,2020-03-01,150895.0,-0.753
+Payroll jobs,%,2020,2,2020-04-01,130426.0,-14.216
+Payroll jobs,%,2020,3,2020-05-01,133040.0,-12.496
+Payroll jobs,%,2020,4,2020-06-01,137671.0,-9.45
+Payroll jobs,%,2020,5,2020-07-01,139255.0,-8.409
+Payroll jobs,%,2020,6,2020-08-01,140821.0,-7.379
+Payroll jobs,%,2020,7,2020-09-01,141770.0,-6.754
+Payroll jobs,%,2020,8,2020-10-01,142460.0,-6.301
+Payroll jobs,%,2020,9,2020-11-01,142733.0,-6.121
+Payroll jobs,%,2020,10,2020-12-01,142548.0,-6.243
+Payroll jobs,%,2020,11,2021-01-01,142863.0,-6.035
+Payroll jobs,%,2020,12,2021-02-01,143380.0,-5.695
+Payroll jobs,%,2020,13,2021-03-01,144232.0,-5.135
+Payroll jobs,%,2020,14,2021-04-01,144587.0,-4.902
+Payroll jobs,%,2020,15,2021-05-01,145065.0,-4.587
+Payroll jobs,%,2020,16,2021-06-01,145820.0,-4.091
+Payroll jobs,%,2020,17,2021-07-01,146762.0,-3.471
+Payroll jobs,%,2020,18,2021-08-01,147314.0,-3.108
+Payroll jobs,%,2020,19,2021-09-01,147771.0,-2.807
+Payroll jobs,%,2020,20,2021-10-01,148572.0,-2.281
+Payroll jobs,%,2020,21,2021-11-01,149230.0,-1.848
+Payroll jobs,%,2020,22,2021-12-01,149816.0,-1.462
+Payroll jobs,%,2020,23,2022-01-01,150006.0,-1.337
+Payroll jobs,%,2020,24,2022-02-01,150825.0,-0.799
+Payroll jobs,%,2020,25,2022-03-01,151315.0,-0.476
+Payroll jobs,%,2020,26,2022-04-01,151623.0,-0.274
+Payroll jobs,%,2020,27,2022-05-01,151924.0,-0.076
+Payroll jobs,%,2020,28,2022-06-01,152358.0,0.21
+Payroll jobs,%,2020,29,2022-07-01,153072.0,0.679
+Payroll jobs,%,2020,30,2022-08-01,153362.0,0.87
+Payroll jobs,%,2020,31,2022-09-01,153582.0,1.015
+Payroll jobs,%,2020,32,2022-10-01,153939.0,1.249
+Payroll jobs,%,2020,33,2022-11-01,154242.0,1.449
+Payroll jobs,%,2020,34,2022-12-01,154342.0,1.515
+Payroll jobs,%,2020,35,2023-01-01,154776.0,1.8
+Payroll jobs,%,2020,36,2023-02-01,155066.0,1.991
+Payroll jobs,%,2020,37,2023-03-01,155134.0,2.035
+Payroll jobs,%,2020,38,2023-04-01,155375.0,2.194
+Payroll jobs,%,2020,39,2023-05-01,155655.0,2.378
+Payroll jobs,%,2020,40,2023-06-01,155880.0,2.526
+Payroll jobs,%,2020,41,2023-07-01,156043.0,2.633
+Payroll jobs,%,2020,42,2023-08-01,156261.0,2.777
+Payroll jobs,%,2020,43,2023-09-01,156417.0,2.879
+Payroll jobs,%,2020,44,2023-10-01,156576.0,2.984
+Payroll jobs,%,2020,45,2023-11-01,156703.0,3.067
+Payroll jobs,%,2020,46,2023-12-01,156857.0,3.169
+Payroll jobs,%,2020,47,2024-01-01,157032.0,3.284
+Payroll jobs,%,2020,48,2024-02-01,157238.0,3.419
+Median weeks unemployed,weeks,Today,-12,2022-05-01,9.1,0.367
+Median weeks unemployed,weeks,Today,-11,2022-06-01,8.0,-0.733
+Median weeks unemployed,weeks,Today,-10,2022-07-01,8.3,-0.433
+Median weeks unemployed,weeks,Today,-9,2022-08-01,8.6,-0.133
+Median weeks unemployed,weeks,Today,-8,2022-09-01,8.1,-0.633
+Median weeks unemployed,weeks,Today,-7,2022-10-01,8.1,-0.633
+Median weeks unemployed,weeks,Today,-6,2022-11-01,8.4,-0.333
+Median weeks unemployed,weeks,Today,-5,2022-12-01,8.1,-0.633
+Median weeks unemployed,weeks,Today,-4,2023-01-01,9.6,0.867
+Median weeks unemployed,weeks,Today,-3,2023-02-01,8.9,0.167
+Median weeks unemployed,weeks,Today,-2,2023-03-01,8.4,-0.333
+Median weeks unemployed,weeks,Today,-1,2023-04-01,8.7,-0.033
+Median weeks unemployed,weeks,Today,0,2023-05-01,9.1,0.367
+Median weeks unemployed,weeks,Today,1,2023-06-01,8.7,-0.033
+Median weeks unemployed,weeks,Today,2,2023-07-01,8.9,0.167
+Median weeks unemployed,weeks,Today,3,2023-08-01,8.9,0.167
+Median weeks unemployed,weeks,Today,4,2023-09-01,9.1,0.367
+Median weeks unemployed,weeks,Today,5,2023-10-01,8.6,-0.133
+Median weeks unemployed,weeks,Today,6,2023-11-01,8.9,0.167
+Median weeks unemployed,weeks,Today,7,2023-12-01,9.4,0.667
+Median weeks unemployed,weeks,Today,8,2024-01-01,9.4,0.667
+Median weeks unemployed,weeks,Today,9,2024-02-01,9.2,0.467
+Median weeks unemployed,weeks,Today,10,2024-03-01,9.5,0.767
+Median weeks unemployed,weeks,Today,11,2024-04-01,8.8,0.067
+Median weeks unemployed,weeks,Today,12,2024-05-01,9.1,0.367
+Median weeks unemployed,weeks,Today,13,2024-06-01,9.8,1.067
+Median weeks unemployed,weeks,Today,14,2024-07-01,9.5,0.767
+Median weeks unemployed,weeks,Today,15,2024-08-01,9.6,0.867
+Median weeks unemployed,weeks,Today,16,2024-09-01,10.0,1.267
+Median weeks unemployed,weeks,Today,17,2024-10-01,10.2,1.467
+Median weeks unemployed,weeks,Today,18,2024-11-01,10.7,1.967
+Median weeks unemployed,weeks,Today,19,2024-12-01,10.2,1.467
+Median weeks unemployed,weeks,Today,20,2025-01-01,10.1,1.367
+Median weeks unemployed,weeks,Today,21,2025-02-01,9.9,1.167
+Median weeks unemployed,weeks,Today,22,2025-03-01,9.7,0.967
+Median weeks unemployed,weeks,Today,23,2025-04-01,10.2,1.467
+Median weeks unemployed,weeks,Today,24,2025-05-01,9.5,0.767
+Median weeks unemployed,weeks,Today,25,2025-06-01,10.1,1.367
+Median weeks unemployed,weeks,Today,26,2025-07-01,10.2,1.467
+Median weeks unemployed,weeks,Today,27,2025-08-01,9.9,1.167
+Median weeks unemployed,weeks,Today,28,2025-09-01,10.1,1.367
+Median weeks unemployed,weeks,Today,30,2025-11-01,9.8,1.067
+Median weeks unemployed,weeks,Today,31,2025-12-01,11.4,2.667
+Median weeks unemployed,weeks,Today,32,2026-01-01,11.0,2.267
+Median weeks unemployed,weeks,Today,33,2026-02-01,11.1,2.367
+Median weeks unemployed,weeks,Today,34,2026-03-01,11.5,2.767
+Median weeks unemployed,weeks,Today,35,2026-04-01,11.0,2.267
+Median weeks unemployed,weeks,Today,36,2026-05-01,11.6,2.867
+Median weeks unemployed,weeks,Today,37,2026-06-01,11.0,2.267
+Median weeks unemployed,weeks,Today,38,2026-07-01,10.5,1.767
+Median weeks unemployed,weeks,Today,39,2026-08-01,11.4,2.667
+Median weeks unemployed,weeks,Today,40,2026-09-01,11.5,2.767
+Median weeks unemployed,weeks,Today,41,2026-10-01,11.9,3.167
+Median weeks unemployed,weeks,Today,42,2026-11-01,12.2,3.467
+Median weeks unemployed,weeks,2001,-12,1999-12-01,5.8,-0.267
+Median weeks unemployed,weeks,2001,-11,2000-01-01,5.8,-0.267
+Median weeks unemployed,weeks,2001,-10,2000-02-01,6.1,0.033
+Median weeks unemployed,weeks,2001,-9,2000-03-01,6.0,-0.067
+Median weeks unemployed,weeks,2001,-8,2000-04-01,6.1,0.033
+Median weeks unemployed,weeks,2001,-7,2000-05-01,5.8,-0.267
+Median weeks unemployed,weeks,2001,-6,2000-06-01,5.7,-0.367
+Median weeks unemployed,weeks,2001,-5,2000-07-01,6.0,-0.067
+Median weeks unemployed,weeks,2001,-4,2000-08-01,6.3,0.233
+Median weeks unemployed,weeks,2001,-3,2000-09-01,5.2,-0.867
+Median weeks unemployed,weeks,2001,-2,2000-10-01,6.1,0.033
+Median weeks unemployed,weeks,2001,-1,2000-11-01,6.1,0.033
+Median weeks unemployed,weeks,2001,0,2000-12-01,6.0,-0.067
+Median weeks unemployed,weeks,2001,1,2001-01-01,5.8,-0.267
+Median weeks unemployed,weeks,2001,2,2001-02-01,6.1,0.033
+Median weeks unemployed,weeks,2001,3,2001-03-01,6.6,0.533
+Median weeks unemployed,weeks,2001,4,2001-04-01,5.9,-0.167
+Median weeks unemployed,weeks,2001,5,2001-05-01,6.3,0.233
+Median weeks unemployed,weeks,2001,6,2001-06-01,6.0,-0.067
+Median weeks unemployed,weeks,2001,7,2001-07-01,6.8,0.733
+Median weeks unemployed,weeks,2001,8,2001-08-01,6.9,0.833
+Median weeks unemployed,weeks,2001,9,2001-09-01,7.2,1.133
+Median weeks unemployed,weeks,2001,10,2001-10-01,7.3,1.233
+Median weeks unemployed,weeks,2001,11,2001-11-01,7.7,1.633
+Median weeks unemployed,weeks,2001,12,2001-12-01,8.2,2.133
+Median weeks unemployed,weeks,2001,13,2002-01-01,8.4,2.333
+Median weeks unemployed,weeks,2001,14,2002-02-01,8.3,2.233
+Median weeks unemployed,weeks,2001,15,2002-03-01,8.4,2.333
+Median weeks unemployed,weeks,2001,16,2002-04-01,8.9,2.833
+Median weeks unemployed,weeks,2001,17,2002-05-01,9.5,3.433
+Median weeks unemployed,weeks,2001,18,2002-06-01,11.0,4.933
+Median weeks unemployed,weeks,2001,19,2002-07-01,8.9,2.833
+Median weeks unemployed,weeks,2001,20,2002-08-01,9.0,2.933
+Median weeks unemployed,weeks,2001,21,2002-09-01,9.5,3.433
+Median weeks unemployed,weeks,2001,22,2002-10-01,9.6,3.533
+Median weeks unemployed,weeks,2001,23,2002-11-01,9.3,3.233
+Median weeks unemployed,weeks,2001,24,2002-12-01,9.6,3.533
+Median weeks unemployed,weeks,2001,25,2003-01-01,9.6,3.533
+Median weeks unemployed,weeks,2001,26,2003-02-01,9.5,3.433
+Median weeks unemployed,weeks,2001,27,2003-03-01,9.7,3.633
+Median weeks unemployed,weeks,2001,28,2003-04-01,10.2,4.133
+Median weeks unemployed,weeks,2001,29,2003-05-01,9.9,3.833
+Median weeks unemployed,weeks,2001,30,2003-06-01,11.5,5.433
+Median weeks unemployed,weeks,2001,31,2003-07-01,10.3,4.233
+Median weeks unemployed,weeks,2001,32,2003-08-01,10.1,4.033
+Median weeks unemployed,weeks,2001,33,2003-09-01,10.2,4.133
+Median weeks unemployed,weeks,2001,34,2003-10-01,10.4,4.333
+Median weeks unemployed,weeks,2001,35,2003-11-01,10.3,4.233
+Median weeks unemployed,weeks,2001,36,2003-12-01,10.4,4.333
+Median weeks unemployed,weeks,2001,37,2004-01-01,10.6,4.533
+Median weeks unemployed,weeks,2001,38,2004-02-01,10.2,4.133
+Median weeks unemployed,weeks,2001,39,2004-03-01,10.2,4.133
+Median weeks unemployed,weeks,2001,40,2004-04-01,9.5,3.433
+Median weeks unemployed,weeks,2001,41,2004-05-01,9.9,3.833
+Median weeks unemployed,weeks,2001,42,2004-06-01,11.0,4.933
+Median weeks unemployed,weeks,2001,43,2004-07-01,8.9,2.833
+Median weeks unemployed,weeks,2001,44,2004-08-01,9.2,3.133
+Median weeks unemployed,weeks,2001,45,2004-09-01,9.6,3.533
+Median weeks unemployed,weeks,2001,46,2004-10-01,9.5,3.433
+Median weeks unemployed,weeks,2001,47,2004-11-01,9.7,3.633
+Median weeks unemployed,weeks,2001,48,2004-12-01,9.5,3.433
+Median weeks unemployed,weeks,2008,-12,2006-05-01,8.5,-0.133
+Median weeks unemployed,weeks,2008,-11,2006-06-01,7.3,-1.333
+Median weeks unemployed,weeks,2008,-10,2006-07-01,8.0,-0.633
+Median weeks unemployed,weeks,2008,-9,2006-08-01,8.4,-0.233
+Median weeks unemployed,weeks,2008,-8,2006-09-01,8.0,-0.633
+Median weeks unemployed,weeks,2008,-7,2006-10-01,7.9,-0.733
+Median weeks unemployed,weeks,2008,-6,2006-11-01,8.3,-0.333
+Median weeks unemployed,weeks,2008,-5,2006-12-01,7.5,-1.133
+Median weeks unemployed,weeks,2008,-4,2007-01-01,8.3,-0.333
+Median weeks unemployed,weeks,2008,-3,2007-02-01,8.5,-0.133
+Median weeks unemployed,weeks,2008,-2,2007-03-01,9.1,0.467
+Median weeks unemployed,weeks,2008,-1,2007-04-01,8.6,-0.033
+Median weeks unemployed,weeks,2008,0,2007-05-01,8.2,-0.433
+Median weeks unemployed,weeks,2008,1,2007-06-01,7.7,-0.933
+Median weeks unemployed,weeks,2008,2,2007-07-01,8.7,0.067
+Median weeks unemployed,weeks,2008,3,2007-08-01,8.8,0.167
+Median weeks unemployed,weeks,2008,4,2007-09-01,8.7,0.067
+Median weeks unemployed,weeks,2008,5,2007-10-01,8.4,-0.233
+Median weeks unemployed,weeks,2008,6,2007-11-01,8.6,-0.033
+Median weeks unemployed,weeks,2008,7,2007-12-01,8.4,-0.233
+Median weeks unemployed,weeks,2008,8,2008-01-01,9.0,0.367
+Median weeks unemployed,weeks,2008,9,2008-02-01,8.7,0.067
+Median weeks unemployed,weeks,2008,10,2008-03-01,8.7,0.067
+Median weeks unemployed,weeks,2008,11,2008-04-01,9.4,0.767
+Median weeks unemployed,weeks,2008,12,2008-05-01,7.9,-0.733
+Median weeks unemployed,weeks,2008,13,2008-06-01,9.0,0.367
+Median weeks unemployed,weeks,2008,14,2008-07-01,9.7,1.067
+Median weeks unemployed,weeks,2008,15,2008-08-01,9.7,1.067
+Median weeks unemployed,weeks,2008,16,2008-09-01,10.2,1.567
+Median weeks unemployed,weeks,2008,17,2008-10-01,10.4,1.767
+Median weeks unemployed,weeks,2008,18,2008-11-01,9.8,1.167
+Median weeks unemployed,weeks,2008,19,2008-12-01,10.5,1.867
+Median weeks unemployed,weeks,2008,20,2009-01-01,10.7,2.067
+Median weeks unemployed,weeks,2008,21,2009-02-01,11.7,3.067
+Median weeks unemployed,weeks,2008,22,2009-03-01,12.3,3.667
+Median weeks unemployed,weeks,2008,23,2009-04-01,13.1,4.467
+Median weeks unemployed,weeks,2008,24,2009-05-01,14.2,5.567
+Median weeks unemployed,weeks,2008,25,2009-06-01,17.2,8.567
+Median weeks unemployed,weeks,2008,26,2009-07-01,16.0,7.367
+Median weeks unemployed,weeks,2008,27,2009-08-01,16.3,7.667
+Median weeks unemployed,weeks,2008,28,2009-09-01,17.8,9.167
+Median weeks unemployed,weeks,2008,29,2009-10-01,18.9,10.267
+Median weeks unemployed,weeks,2008,30,2009-11-01,19.8,11.167
+Median weeks unemployed,weeks,2008,31,2009-12-01,20.1,11.467
+Median weeks unemployed,weeks,2008,32,2010-01-01,20.0,11.367
+Median weeks unemployed,weeks,2008,33,2010-02-01,19.9,11.267
+Median weeks unemployed,weeks,2008,34,2010-03-01,20.4,11.767
+Median weeks unemployed,weeks,2008,35,2010-04-01,22.1,13.467
+Median weeks unemployed,weeks,2008,36,2010-05-01,22.3,13.667
+Median weeks unemployed,weeks,2008,37,2010-06-01,25.2,16.567
+Median weeks unemployed,weeks,2008,38,2010-07-01,22.3,13.667
+Median weeks unemployed,weeks,2008,39,2010-08-01,21.0,12.367
+Median weeks unemployed,weeks,2008,40,2010-09-01,20.3,11.667
+Median weeks unemployed,weeks,2008,41,2010-10-01,21.2,12.567
+Median weeks unemployed,weeks,2008,42,2010-11-01,21.0,12.367
+Median weeks unemployed,weeks,2008,43,2010-12-01,21.9,13.267
+Median weeks unemployed,weeks,2008,44,2011-01-01,21.5,12.867
+Median weeks unemployed,weeks,2008,45,2011-02-01,21.1,12.467
+Median weeks unemployed,weeks,2008,46,2011-03-01,21.5,12.867
+Median weeks unemployed,weeks,2008,47,2011-04-01,20.9,12.267
+Median weeks unemployed,weeks,2008,48,2011-05-01,21.6,12.967
+Median weeks unemployed,weeks,2020,-12,2019-02-01,9.6,0.1
+Median weeks unemployed,weeks,2020,-11,2019-03-01,9.6,0.1
+Median weeks unemployed,weeks,2020,-10,2019-04-01,9.2,-0.3
+Median weeks unemployed,weeks,2020,-9,2019-05-01,9.2,-0.3
+Median weeks unemployed,weeks,2020,-8,2019-06-01,9.6,0.1
+Median weeks unemployed,weeks,2020,-7,2019-07-01,8.9,-0.6
+Median weeks unemployed,weeks,2020,-6,2019-08-01,8.7,-0.8
+Median weeks unemployed,weeks,2020,-5,2019-09-01,9.2,-0.3
+Median weeks unemployed,weeks,2020,-4,2019-10-01,9.0,-0.5
+Median weeks unemployed,weeks,2020,-3,2019-11-01,8.9,-0.6
+Median weeks unemployed,weeks,2020,-2,2019-12-01,9.1,-0.4
+Median weeks unemployed,weeks,2020,-1,2020-01-01,10.0,0.5
+Median weeks unemployed,weeks,2020,0,2020-02-01,9.4,-0.1
+Median weeks unemployed,weeks,2020,1,2020-03-01,6.0,-3.5
+Median weeks unemployed,weeks,2020,2,2020-04-01,2.2,-7.3
+Median weeks unemployed,weeks,2020,3,2020-05-01,7.7,-1.8
+Median weeks unemployed,weeks,2020,4,2020-06-01,13.4,3.9
+Median weeks unemployed,weeks,2020,5,2020-07-01,14.7,5.2
+Median weeks unemployed,weeks,2020,6,2020-08-01,16.2,6.7
+Median weeks unemployed,weeks,2020,7,2020-09-01,17.5,8.0
+Median weeks unemployed,weeks,2020,8,2020-10-01,19.0,9.5
+Median weeks unemployed,weeks,2020,9,2020-11-01,18.3,8.8
+Median weeks unemployed,weeks,2020,10,2020-12-01,16.8,7.3
+Median weeks unemployed,weeks,2020,11,2021-01-01,16.0,6.5
+Median weeks unemployed,weeks,2020,12,2021-02-01,18.4,8.9
+Median weeks unemployed,weeks,2020,13,2021-03-01,20.3,10.8
+Median weeks unemployed,weeks,2020,14,2021-04-01,20.2,10.7
+Median weeks unemployed,weeks,2020,15,2021-05-01,19.5,10.0
+Median weeks unemployed,weeks,2020,16,2021-06-01,19.8,10.3
+Median weeks unemployed,weeks,2020,17,2021-07-01,14.7,5.2
+Median weeks unemployed,weeks,2020,18,2021-08-01,14.2,4.7
+Median weeks unemployed,weeks,2020,19,2021-09-01,13.2,3.7
+Median weeks unemployed,weeks,2020,20,2021-10-01,12.4,2.9
+Median weeks unemployed,weeks,2020,21,2021-11-01,12.4,2.9
+Median weeks unemployed,weeks,2020,22,2021-12-01,11.4,1.9
+Median weeks unemployed,weeks,2020,23,2022-01-01,9.9,0.4
+Median weeks unemployed,weeks,2020,24,2022-02-01,10.0,0.5
+Median weeks unemployed,weeks,2020,25,2022-03-01,8.8,-0.7
+Median weeks unemployed,weeks,2020,26,2022-04-01,8.5,-1.0
+Median weeks unemployed,weeks,2020,27,2022-05-01,9.1,-0.4
+Median weeks unemployed,weeks,2020,28,2022-06-01,8.0,-1.5
+Median weeks unemployed,weeks,2020,29,2022-07-01,8.3,-1.2
+Median weeks unemployed,weeks,2020,30,2022-08-01,8.6,-0.9
+Median weeks unemployed,weeks,2020,31,2022-09-01,8.1,-1.4
+Median weeks unemployed,weeks,2020,32,2022-10-01,8.1,-1.4
+Median weeks unemployed,weeks,2020,33,2022-11-01,8.4,-1.1
+Median weeks unemployed,weeks,2020,34,2022-12-01,8.1,-1.4
+Median weeks unemployed,weeks,2020,35,2023-01-01,9.6,0.1
+Median weeks unemployed,weeks,2020,36,2023-02-01,8.9,-0.6
+Median weeks unemployed,weeks,2020,37,2023-03-01,8.4,-1.1
+Median weeks unemployed,weeks,2020,38,2023-04-01,8.7,-0.8
+Median weeks unemployed,weeks,2020,39,2023-05-01,9.1,-0.4
+Median weeks unemployed,weeks,2020,40,2023-06-01,8.7,-0.8
+Median weeks unemployed,weeks,2020,41,2023-07-01,8.9,-0.6
+Median weeks unemployed,weeks,2020,42,2023-08-01,8.9,-0.6
+Median weeks unemployed,weeks,2020,43,2023-09-01,9.1,-0.4
+Median weeks unemployed,weeks,2020,44,2023-10-01,8.6,-0.9
+Median weeks unemployed,weeks,2020,45,2023-11-01,8.9,-0.6
+Median weeks unemployed,weeks,2020,46,2023-12-01,9.4,-0.1
+Median weeks unemployed,weeks,2020,47,2024-01-01,9.4,-0.1
+Median weeks unemployed,weeks,2020,48,2024-02-01,9.2,-0.3
