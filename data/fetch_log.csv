@@ -17408,3 +17408,16 @@ run_utc,series_id,status
 2026-12-29T00:39:35+00:00,"CALENDAR:Jobs report (unemployment rate, payrolls)",ok
 2026-12-29T00:39:35+00:00,"CALENDAR:JOLTS (job openings, hires, layoffs)",ok
 2026-12-29T00:39:35+00:00,CALENDAR:Chicago Fed Labor Market Indicators,ok
+2026-12-30T22:00:39+00:00,USREC,no change
+2026-12-30T22:00:39+00:00,NFCICREDIT,updated
+2026-12-30T22:00:39+00:00,NFCI,updated
+2026-12-30T22:00:39+00:00,T10Y3M,updated
+2026-12-30T22:00:39+00:00,DFEDTARU,updated
+2026-12-30T22:00:39+00:00,DFEDTARL,updated
+2026-12-30T22:00:39+00:00,DGS2,updated
+2026-12-30T22:00:39+00:00,DGS10,updated
+2026-12-30T22:01:44+00:00,DOL_NATIONAL_WEEKLY,"updated: 2921 weeks; official through IC 2026-11-14 / CC 2026-11-14; preliminary IC weeks ['2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12', '2026-12-19'], CC weeks ['2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12']"
+2026-12-30T22:01:55+00:00,CALENDAR:Weekly jobless claims,ok
+2026-12-30T22:01:55+00:00,"CALENDAR:Jobs report (unemployment rate, payrolls)",ok
+2026-12-30T22:01:55+00:00,"CALENDAR:JOLTS (job openings, hires, layoffs)",ok
+2026-12-30T22:01:55+00:00,CALENDAR:Chicago Fed Labor Market Indicators,ok
